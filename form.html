@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Submission Form</title>
+<style>
+  body{font-family:Arial,Helvetica,sans-serif;background:#f4f4f4;color:#222;margin:0;padding:16px;}
+  .wrap{max-width:560px;margin:0 auto;background:#fff;border-radius:12px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,.08);}
+  .brand{font-size:28px;font-weight:bold;color:#2f9e44;text-align:center;}
+  .brand span{color:#f08c00;}
+  h1{font-size:20px;text-align:center;margin:8px 0 20px;}
+  h2{font-size:16px;color:#2f9e44;border-bottom:2px solid #2f9e44;padding-bottom:4px;margin:24px 0 12px;}
+  label{display:block;font-weight:bold;font-size:14px;margin:12px 0 4px;}
+  label .req{color:#d00;}
+  input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;box-sizing:border-box;padding:10px;font-size:16px;border:1px solid #ccc;border-radius:6px;margin-top:4px;}
+  textarea{resize:vertical;}
+  .help{display:block;font-weight:normal;font-size:12px;color:#666;margin-top:4px;}
+  .check{font-weight:normal;}
+  .check input{width:auto;margin-right:8px;}
+  button{width:100%;background:#f08c00;color:#fff;border:0;border-radius:8px;padding:14px;font-size:18px;font-weight:bold;margin-top:24px;cursor:pointer;}
+  button:disabled{background:#ccc;cursor:default;}
+  #status{margin-top:16px;font-size:15px;text-align:center;}
+  #status.err{color:#d00;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Jellii<span>bean</span></div>
+  <h1>CUSTOMER SUBMISSION FORM</h1>
+  <form id="leadForm">
+    <label>Customer Name <span class="req">*</span><input id="customerName" name="customerName" type="text" required></label>
+    <label>Email<input id="email" name="email" type="email"></label>
+    <label>Phone Number <span class="req">*</span><input id="phoneNumber" name="phoneNumber" type="tel" required></label>
+    <label>Address <span class="req">*</span><input id="address" name="address" type="text" required></label>
+    <h2>Trade-in Information</h2>
+    <label>Vehicle Identification Number (VIN)<input id="vin" name="vin" type="text"></label>
+    <label>Year<input id="year" name="year" type="text" inputmode="numeric"></label>
+    <label>Mileage<input id="mileage" name="mileage" type="text" inputmode="numeric"></label>
+    <label>Make<input id="make" name="make" type="text"></label>
+    <label>Model<input id="model" name="model" type="text"></label>
+    <label>Notes<textarea id="notes" name="notes" rows="3"></textarea><span class="help">Please describe any damages or any records of the vehicle (optional)</span></label>
+    <h2>Test-Drive Appointment Request</h2>
+    <label class="check"><input id="testDriveRequest" name="testDriveRequest" type="checkbox"> Test Drive Request</label>
+    <span class="help">Tell us which vehicle(s) you are interested in. You may also request a test drive and specify your preferred appointment time. If you are interested in an incoming unit (not yet available), please specify.</span>
+    <label>Test Drive Date<input id="testDriveDate" name="testDriveDate" type="date"></label>
+    <label>Test Drive Time<select id="testDriveTime" name="testDriveTime"></select></label>
+    <label>Vehicle of Interest<input id="vehicleOfInterest" name="vehicleOfInterest" type="text"><span class="help">Vin number or stock number (optional)</span></label>
+    <label>Request Notes<input id="requestNotes" name="requestNotes" type="text"><span class="help">Add any additional notes or special requests related to your vehicle interest or test drive.</span></label>
+    <label>Member ID<input id="memberId" name="memberId" type="text" inputmode="numeric"></label>
+    <button id="submitBtn" type="submit">Submit</button>
+    <div id="status"></div>
+  </form>
+</div>
+<script>
+// Jelliibean lead form — static page on GitHub Pages.
+// Posts to the Apps Script web app as a JSON API (Version 8+).
+// Content-Type: text/plain keeps this a "simple" request: no CORS
+// preflight, which Apps Script does not answer. The script parses the
+// body as JSON whatever the content type says.
+// No photo upload on this form (owner's call, Dec 2) — images always [].
+var API_URL = "https://script.google.com/macros/s/AKfycbx8invhFqPX4GMoF7I1JQmm9MyqgpCHzRwmanBP_lkaD6I3t4D664B8Kj1jxQmAwgoM/exec";
+
+// Prefill Member ID from ?member=<id> (also accepts the old
+// ?prefill_Member ID=<id> used by the Airtable-form QRs).
+(function prefillMemberId() {
+  var params = new URLSearchParams(window.location.search);
+  var raw = params.get("member") || params.get("prefill_Member ID") || "";
+  var id = raw.replace(/[^0-9]/g, "");
+  if (id) document.getElementById("memberId").value = id;
+})();
+
+// Test-drive time options: every 30 minutes, 12:00am-11:30pm,
+// same list as the script form's timeOptionsHtml().
+(function buildTimeOptions() {
+  var sel = document.getElementById("testDriveTime");
+  var opt = document.createElement("option");
+  opt.value = "";
+  opt.textContent = "-- Select a time --";
+  sel.appendChild(opt);
+  for (var h = 0; h < 24; h++) {
+    for (var m = 0; m < 60; m += 30) {
+      var hour12 = h % 12 === 0 ? 12 : h % 12;
+      var ampm = h < 12 ? "am" : "pm";
+      var label = hour12 + ":" + (m === 0 ? "00" : "30") + ampm;
+      var o = document.createElement("option");
+      o.value = label;
+      o.textContent = label;
+      sel.appendChild(o);
+    }
+  }
+})();
+
+function to24h(t) {
+  var m = t.match(/^(\d+):(\d+)(am|pm)$/);
+  if (!m) return null;
+  var h = parseInt(m[1], 10);
+  if (m[3] === "pm" && h !== 12) h += 12;
+  if (m[3] === "am" && h === 12) h = 0;
+  return ("0" + h).slice(-2) + ":" + m[2];
+}
+
+function showError(msg) {
+  var s = document.getElementById("status");
+  s.className = "err";
+  s.textContent = msg;
+  var b = document.getElementById("submitBtn");
+  b.disabled = false;
+  b.textContent = "Submit";
+}
+
+document.getElementById("leadForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var btn = document.getElementById("submitBtn");
+  btn.disabled = true;
+  btn.textContent = "Sending...";
+  var dateVal = document.getElementById("testDriveDate").value;
+  var timeVal = document.getElementById("testDriveTime").value;
+  var testDriveDateTime = "";
+  if (dateVal && timeVal) {
+    var t24 = to24h(timeVal);
+    if (t24) testDriveDateTime = new Date(dateVal + "T" + t24 + ":00").toISOString();
+  }
+  // Field names must match handleLeadSubmission in Code.gs exactly.
+  var payload = {
+    action: "submitLead",
+    customerName: document.getElementById("customerName").value,
+    email: document.getElementById("email").value,
+    phoneNumber: document.getElementById("phoneNumber").value,
+    address: document.getElementById("address").value,
+    vin: document.getElementById("vin").value,
+    year: document.getElementById("year").value,
+    mileage: document.getElementById("mileage").value,
+    make: document.getElementById("make").value,
+    model: document.getElementById("model").value,
+    notes: document.getElementById("notes").value,
+    testDriveRequest: document.getElementById("testDriveRequest").checked,
+    testDriveDateTime: testDriveDateTime,
+    vehicleOfInterest: document.getElementById("vehicleOfInterest").value,
+    requestNotes: document.getElementById("requestNotes").value,
+    memberId: document.getElementById("memberId").value,
+    images: []
+  };
+  var responded = false;
+  setTimeout(function () {
+    if (!responded) showError("Please tap Submit again.");
+  }, 120000);
+  fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain" },
+    body: JSON.stringify(payload)
+  }).then(function (res) {
+    return res.json();
+  }).then(function (res) {
+    responded = true;
+    if (res && res.ok) {
+      document.getElementById("leadForm").innerHTML =
+        "<h2>Thank you!</h2><p>Your information has been sent. The salesperson will be in touch soon.</p>";
+    } else {
+      showError((res && res.error) || "Something went wrong. Please try again.");
+    }
+  }).catch(function () {
+    responded = true;
+    showError("Something went wrong. Please try again.");
+  });
+});
+</script>
+</body>
+</html>
