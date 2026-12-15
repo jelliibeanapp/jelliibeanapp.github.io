@@ -21,11 +21,13 @@
   h2{font-size:16px;color:#2f9e44;border-bottom:2px solid #2f9e44;padding-bottom:4px;margin:24px 0 12px;}
   p{font-size:15px;line-height:1.5;}
   .steps{font-size:15px;line-height:1.7;padding-left:20px;}
-  .plan{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:10px 0;}
-  .plan b{font-size:16px;}
-  .plan .price{color:#2f9e44;font-weight:bold;}
+  .plan{border:1px solid #ddd;border-radius:14px;padding:12px 14px;margin:10px 0;display:flex;align-items:center;gap:12px;}
+  .bean{flex:0 0 auto;color:#fff;font-weight:bold;font-size:15px;padding:10px 16px;border-radius:999px 999px 999px 999px/999px 999px 999px 999px;transform:rotate(-8deg);box-shadow:inset -4px -6px 0 rgba(0,0,0,.18),inset 4px 6px 0 rgba(255,255,255,.35);text-shadow:0 1px 2px rgba(0,0,0,.25);}
+  .plan .info{flex:1;}
+  .plan .price{color:#2f9e44;font-weight:bold;font-size:18px;}
   .plan a.price{text-decoration:underline;cursor:pointer;}
-  .plan .trial{color:#2f9e44;font-weight:bold;}
+  .plan .leads{font-size:14px;color:#444;}
+  .plan .trial{color:#2f9e44;font-weight:bold;font-size:13px;}
   .btn{display:block;text-align:center;background:#f08c00;color:#fff;border:0;border-radius:8px;padding:14px;font-size:18px;font-weight:bold;margin:16px 0 0;cursor:pointer;text-decoration:none;}
   .btn.green{background:#2f9e44;}
   .btn.ghost{background:#fff;color:#2f9e44;border:2px solid #2f9e44;}
@@ -48,12 +50,17 @@
   <p>No app for your customers to download. No paper cards to lose. You don't chase &mdash; they scan.</p>
 
   <h2>Plans</h2>
-  <p>Tap a price to sign up and pay.</p>
-  <div class="plan"><b>Individual</b> &mdash; <a class="price" href="https://buy.stripe.com/aFabIV6Kce3tgzR2qbe3e01">$39.99/mo</a><br>1 user, up to 100 leads a month. <span class="trial">Free 14-day trial &mdash; up to 25 leads during the trial.</span></div>
-  <div class="plan"><b>Professional</b> &mdash; <a class="price" href="https://buy.stripe.com/bJecMZ9Wo5wX1EX9SDe3e03">$49.99/mo</a><br>1&ndash;5 users, up to 300 leads a month.</div>
-  <div class="plan"><b>Business</b> &mdash; <a class="price" href="https://buy.stripe.com/fZueV74C49NddnFe8Te3e00">$79.99/mo</a><br>2&ndash;10 users, up to 500 leads a month.</div>
-  <div class="plan"><b>Enterprise</b> &mdash; <a class="price" href="https://buy.stripe.com/dRmeV7ecE9Nd2J1c0Le3e02">$99.99/mo</a><br>10+ users, 1,000+ leads a month.</div>
-  <p>Subscriptions renew monthly until canceled. Cancel anytime.</p>
+  <p>Every plan starts with a <b>free 14-day trial</b>. Tap a price to sign up.</p>
+  <div class="plan"><span class="bean" style="background:#7b2d8b;">🍇 Grape</span><span class="info"><a class="price" href="https://buy.stripe.com/14A7sF0lO9Nd5Vd9SDe3e04">$9.99/mo</a><br><span class="leads">Up to 25 leads a month.</span></span></div>
+  <div class="plan"><span class="bean" style="background:#d90429;">🍒 Cherry</span><span class="info"><a class="price" href="https://buy.stripe.com/7sYeV71pSaRh97p4yje3e0b">$19.99/mo</a><br><span class="leads">Up to 50 leads a month.</span></span></div>
+  <div class="plan"><span class="bean" style="background:#ef476f;">🍓 Strawberry</span><span class="info"><a class="price" href="https://buy.stripe.com/9B67sF3y0aRh97pd4Pe3e0c">$29.99/mo</a><br><span class="leads">Up to 75 leads a month.</span></span></div>
+  <div class="plan"><span class="bean" style="background:#ff9e6d;">🍑 Peach</span><span class="info"><a class="price" href="https://buy.stripe.com/3cI14h5G89Nd0AT7Kve3e0d">$39.99/mo</a><br><span class="leads">Up to 100 leads a month.</span></span></div>
+  <div class="plan"><span class="bean" style="background:#f76707;">🍊 Orange</span><span class="info"><a class="price" href="https://buy.stripe.com/4gM00d1pS6B11EX4yje3e0e">$49.99/mo</a><br><span class="leads">Up to 150 leads a month.</span></span></div>
+  <div class="plan"><span class="bean" style="background:#2f9e44;">🍎 Apple</span><span class="info"><a class="price" href="https://buy.stripe.com/aFa28l4C48J9gzRc0Le3e0f">$79.99/mo</a><br><span class="leads">Up to 200 leads a month.</span></span></div>
+  <div class="plan"><span class="bean" style="background:#fab005;">🥭 Mango</span><span class="info"><a class="price" href="https://buy.stripe.com/28E7sFfgIaRh2J1gh1e3e0g">$89.99/mo</a><br><span class="leads">Up to 250 leads a month.</span></span></div>
+  <div class="plan"><span class="bean" style="background:#e8c832;">🍍 Pineapple</span><span class="info"><a class="price" href="https://buy.stripe.com/28EcMZ2tWe3t0ATc0Le3e0h">$99.99/mo</a><br><span class="leads">Up to 300 leads a month.</span></span></div>
+  <div class="plan"><span class="bean" style="background:#0b7285;">🍉 Watermelon</span><span class="info"><a class="price" href="https://buy.stripe.com/5kQ28lb0scZpgzR4yje3e0i">$149.99/mo</a><br><span class="leads">Up to 500 leads a month.</span></span></div>
+  <p>Every plan includes your own QR code, instant lead emails, and your CRM dashboard. Subscriptions renew monthly until canceled. Cancel anytime.</p>
 
   <a class="btn" href="https://muse.ai/s/jelliibean-signup-ui6zxunxmx0ssk/x3erKiUGIvPdDlcvyxlfqt34UqcObRaurEA1OOLDJb4">Sign up</a>
   <a class="btn green" href="dashboard.html">Member dashboard &mdash; log in</a>
