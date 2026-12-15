@@ -38,7 +38,20 @@
     <button id="loginBtn" type="button">Log in</button>
     <div id="err"></div>
     <p class="muted">First time? Use the preset password from your welcome email, then change it on your dashboard.</p>
-    <p class="muted">Forgot your password? <a href="mailto:legendthompsoncleaning@gmail.com?subject=Reset%20my%20Jelliibean%20password">Contact customer service to reset it</a>.</p>
+    <p class="muted">Forgot your password? <a href="#" id="forgotLink">Email yourself a reset link</a>.</p>
+    <div id="forgotBox" class="hidden">
+      <input id="forgotEmail" type="email" placeholder="The email you signed up with" autocomplete="username">
+      <button id="forgotBtn" type="button" class="green">Send me a reset link</button>
+      <p id="forgotMsg" class="muted"></p>
+    </div>
+  </div>
+
+  <!-- Reset password view (opened from the reset email link) -->
+  <div id="resetView" class="hidden">
+    <h1>Set a new password</h1>
+    <input id="resetPw" type="password" placeholder="New password (at least 6 characters)" autocomplete="new-password">
+    <button id="resetBtn" type="button" class="green">Set new password</button>
+    <p id="resetMsg" class="muted"></p>
   </div>
 
   <!-- Dashboard view -->
@@ -83,6 +96,7 @@ function esc(s) {
 // (e.g. after a session expires).
 function showLogin(message) {
   document.getElementById("dashView").classList.add("hidden");
+  document.getElementById("resetView").classList.add("hidden");
   document.getElementById("loginView").classList.remove("hidden");
   document.getElementById("err").textContent = message || "";
   var pw = document.getElementById("pw");
@@ -230,8 +244,77 @@ document.getElementById("logoutLink").addEventListener("click", function (e) {
   if (token) apiCall({ action: "logout", token: token }).catch(function () {});
 });
 
-// On load: a stored session token opens the dashboard straight away.
-loadDashboard();
+document.getElementById("forgotLink").addEventListener("click", function (e) {
+  e.preventDefault();
+  var box = document.getElementById("forgotBox");
+  box.classList.toggle("hidden");
+  var typed = document.getElementById("email").value;
+  if (typed) document.getElementById("forgotEmail").value = typed;
+});
+
+document.getElementById("forgotBtn").addEventListener("click", function () {
+  var btn = document.getElementById("forgotBtn");
+  var msg = document.getElementById("forgotMsg");
+  var email = document.getElementById("forgotEmail").value;
+  if (!email || email.indexOf("@") < 0) {
+    msg.textContent = "Enter the email you signed up with.";
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = "Sending...";
+  msg.textContent = "";
+  apiCall({ action: "requestReset", email: email }).then(function (res) {
+    msg.textContent = (res && (res.message || res.error)) || "Something went wrong. Try again.";
+    btn.disabled = false;
+    btn.textContent = "Send me a reset link";
+  }).catch(function () {
+    msg.textContent = "Something went wrong. Try again.";
+    btn.disabled = false;
+    btn.textContent = "Send me a reset link";
+  });
+});
+
+// Opened from a reset email (?reset=<token>): show the set-password
+// form instead of login/dashboard.
+var RESET_TOKEN = new URLSearchParams(window.location.search).get("reset") || "";
+
+document.getElementById("resetBtn").addEventListener("click", function () {
+  var btn = document.getElementById("resetBtn");
+  var msg = document.getElementById("resetMsg");
+  var newPw = document.getElementById("resetPw").value;
+  if (newPw.length < 6) {
+    msg.textContent = "Your new password needs at least 6 characters.";
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = "Setting...";
+  msg.textContent = "";
+  apiCall({ action: "resetPassword", token: RESET_TOKEN, newPw: newPw }).then(function (res) {
+    if (res && res.ok) {
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", window.location.pathname);
+      }
+      showLogin("Password set. Log in with your new password.");
+    } else {
+      msg.textContent = (res && res.error) || "Something went wrong. Try again.";
+      btn.disabled = false;
+      btn.textContent = "Set new password";
+    }
+  }).catch(function () {
+    msg.textContent = "Something went wrong. Try again.";
+    btn.disabled = false;
+    btn.textContent = "Set new password";
+  });
+});
+
+// On load: a reset link opens the set-password form; otherwise a
+// stored session token opens the dashboard straight away.
+if (RESET_TOKEN) {
+  document.getElementById("loginView").classList.add("hidden");
+  document.getElementById("resetView").classList.remove("hidden");
+} else {
+  loadDashboard();
+}
 </script>
 </body>
 </html>
