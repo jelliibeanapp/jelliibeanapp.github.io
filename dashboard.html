@@ -48,6 +48,10 @@
   textarea{width:100%;box-sizing:border-box;padding:10px;font-size:15px;border:1px solid #ccc;border-radius:6px;margin-top:8px;font-family:Arial,Helvetica,sans-serif;}
   .savebtn{width:auto;padding:10px 16px;font-size:15px;margin-top:8px;}
   .savemsg{font-size:13px;color:#2f9e44;margin-left:8px;}
+  .pw-wrap{position:relative;}
+  .pw-wrap input{padding-right:48px;}
+  .pw-eye{position:absolute;right:4px;top:3px;width:40px;height:40px;padding:8px;background:transparent;color:#666;border-radius:6px;line-height:0;}
+  .pw-eye svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 </style>
 </head>
 <body>
@@ -60,7 +64,7 @@
     <h1>Log in to your dashboard</h1>
     <p id="memberHint" class="muted hidden"></p>
     <input id="email" type="email" placeholder="Your email" autocomplete="username">
-    <input id="pw" type="password" placeholder="Your password" autocomplete="current-password">
+    <div class="pw-wrap"><input id="pw" type="password" placeholder="Your password" autocomplete="current-password"><button type="button" class="pw-eye" data-target="pw" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
     <button id="loginBtn" type="button">Log in</button>
     <div id="err"></div>
     <p class="muted">First time? Use the preset password from your welcome email, then change it on your dashboard.</p>
@@ -75,7 +79,7 @@
   <!-- Reset password view (opened from the reset email link) -->
   <div id="resetView" class="hidden">
     <h1>Set a new password</h1>
-    <input id="resetPw" type="password" placeholder="New password (at least 6 characters)" autocomplete="new-password">
+    <div class="pw-wrap"><input id="resetPw" type="password" placeholder="New password (at least 6 characters)" autocomplete="new-password"><button type="button" class="pw-eye" data-target="resetPw" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
     <button id="resetBtn" type="button" class="green">Set new password</button>
     <p id="resetMsg" class="muted"></p>
   </div>
@@ -90,8 +94,8 @@
     <hr style="border:0;border-top:1px solid #ddd;margin:20px 0;">
     <p class="section-title">Change your password</p>
     <div id="pwMsg" class="muted"></div>
-    <input id="curPw" type="password" placeholder="Current password" style="margin-bottom:8px;" autocomplete="current-password">
-    <input id="newPw" type="password" placeholder="New password (at least 6 characters)" style="margin-bottom:8px;" autocomplete="new-password">
+    <div class="pw-wrap"><input id="curPw" type="password" placeholder="Current password" style="margin-bottom:8px;" autocomplete="current-password"><button type="button" class="pw-eye" data-target="curPw" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    <div class="pw-wrap"><input id="newPw" type="password" placeholder="New password (at least 6 characters)" style="margin-bottom:8px;" autocomplete="new-password"><button type="button" class="pw-eye" data-target="newPw" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
     <button id="changePwBtn" type="button" class="green">Change password</button>
     <p class="muted" style="margin-top:16px;"><a href="#" id="logoutLink">Log out</a></p>
   </div>
@@ -418,6 +422,24 @@ document.getElementById("resetBtn").addEventListener("click", function () {
     btn.textContent = "Set new password";
   });
 });
+
+
+// Show/hide password eye toggles.
+(function () {
+  var eyeOpen = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var eyeOff = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 3.9M6.6 6.9A16.9 16.9 0 0 0 2 12s3.5 7 10 7c1.5 0 2.9-.4 4.1-1"/></svg>';
+  document.querySelectorAll(".pw-eye").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var input = document.getElementById(btn.getAttribute("data-target"));
+      if (!input) return;
+      var showing = input.type === "text";
+      input.type = showing ? "password" : "text";
+      btn.innerHTML = showing ? eyeOpen : eyeOff;
+      btn.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+      input.focus();
+    });
+  });
+})();
 
 // On load: a reset link opens the set-password form; otherwise a
 // stored session token opens the dashboard straight away.
