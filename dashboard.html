@@ -98,7 +98,7 @@
   .calc-source{font-size:13px;color:#666;margin:0 0 12px;}
   .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
   .calc label{font-size:13px;font-weight:bold;color:#444;display:block;}
-  .calc input{margin:4px 0 0;padding:10px;}
+  .calc input,.calc select{margin:4px 0 0;padding:10px;width:100%;box-sizing:border-box;}
   .termchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;}
   .termchip{width:auto;padding:7px 12px;font-size:14px;border-radius:999px;background:#eee;color:#333;font-weight:bold;}
   .termchip.on{background:#f08c00;color:#fff;}
@@ -129,6 +129,10 @@
   .deal-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px;}
   .deal-btns button{border:0;border-radius:8px;padding:12px 6px;font:inherit;font-weight:bold;cursor:pointer;background:#2f9e44;color:#fff;}
   .deal-btns .alt{background:#eee;color:#222;}
+  .sig-panel{margin-top:16px;border-top:2px solid #eee;padding-top:14px;}
+  .sig-panel canvas{width:100%;height:130px;border:2px dashed #bbb;border-radius:10px;touch-action:none;background:#fff;}
+  .sig-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
+  .sig-row input{padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit;width:100%;box-sizing:border-box;}
   @media print{body>*{display:none!important;} .deal-overlay{display:flex!important;position:static;background:#fff;padding:0;} .deal-btns{display:none!important;}}
   .saved-quote{background:#fff;border:1px solid #e4e7e4;border-radius:8px;padding:9px 10px;margin-top:8px;font-size:13px;}
   .saved-quote b{display:block;font-size:14px;}
@@ -217,6 +221,10 @@
           <label>Phone<input id="quotePhone" type="tel" placeholder="555-010-0000" autocomplete="off"></label>
           <label class="quote-vehicle">Vehicle wanted<input id="quoteVehicle" type="text" placeholder="2024 Ford F-150 XLT, stock # / VIN" autocomplete="off"></label>
           <label>Email<input id="quoteEmail" type="email" placeholder="customer@email.com" autocomplete="off"></label>
+          <label>VIN<input id="quoteVin" type="text" placeholder="Vehicle VIN" autocomplete="off" style="text-transform:uppercase;"></label>
+          <label>Fuel type<select id="quoteFuel"><option value="">Select fuel</option><option>Gas</option><option>Diesel</option><option>Hybrid</option><option>Electric</option></select></label>
+          <label>Vehicle type<select id="quoteType"><option value="">Select type</option><option>Sedan</option><option>Coupe</option><option>SUV</option><option>Truck</option><option>Van</option><option>Hatchback</option><option>Convertible</option><option>Wagon</option></select></label>
+          <label>Payment type<select id="quotePayType"><option>Finance</option><option>Cash</option><option>Not sure yet</option></select></label>
         </div>
       </div>
       <div class="calc-grid">
@@ -402,6 +410,7 @@ function captureDraftNotes() {
 }
 
 var SELECTED_ID = "";
+var MEMBER_NAME = "";
 
 function initials(name) {
   var parts = String(name || "?").trim().split(/\s+/);
@@ -559,6 +568,7 @@ function renderDashboard(data) {
   var count = (m.leadCount != null ? m.leadCount : (data.leads || []).length);
   line += " &middot; " + count + " lead" + (count === 1 ? "" : "s");
   document.getElementById("memberLine").innerHTML = line;
+  MEMBER_NAME = m.name || "";
   ALL_LEADS = data.leads || [];
   renderLeads();
   document.getElementById("authWrap").classList.add("hidden");
@@ -613,6 +623,8 @@ function prefillCalculator(lead, scroll) {
   document.getElementById("quoteVehicle").value = lead.vehicle || "";
   document.getElementById("quotePhone").value = lead.phone || "";
   document.getElementById("quoteEmail").value = lead.email || "";
+  document.getElementById("quoteVin").value = lead.vin || "";
+  if (lead.paymentType) document.getElementById("quotePayType").value = lead.paymentType;
   document.getElementById("calcSource").textContent = filled
     ? "Loaded from " + (lead.name || "this lead") + " — adjust any number to re-run it."
     : "No finance numbers on " + (lead.name || "this lead") + " yet — enter them here.";
@@ -717,19 +729,47 @@ function quoteVals() {
     vehicle: document.getElementById("quoteVehicle").value.trim(),
     phone: document.getElementById("quotePhone").value.trim(),
     email: document.getElementById("quoteEmail").value.trim(),
+    vin: document.getElementById("quoteVin").value.trim().toUpperCase(),
+    fuel: document.getElementById("quoteFuel").value,
+    vtype: document.getElementById("quoteType").value,
+    payType: document.getElementById("quotePayType").value,
     price: price, down: down, trade: trade, apr: apr, term: term,
     principal: principal, monthly: monthly };
 }
 function quoteText(q) {
-  var lines = [];
-  lines.push("Hi " + (q.name || "there") + ", here is your Jelliibean quote" + (q.vehicle ? " on the " + q.vehicle : "") + ":");
-  if (q.price) lines.push("Vehicle price: " + money(q.price));
-  if (q.down) lines.push("Down payment: " + money(q.down));
-  if (q.trade) lines.push("Trade-in value: " + money(q.trade));
-  if (q.principal) lines.push("Amount financed: " + money(q.principal));
-  if (q.monthly) lines.push("Estimated payment: " + money(q.monthly) + "/mo for " + q.term + " months" + (q.apr ? " at " + q.apr + "% APR" : ""));
-  lines.push("Estimate only - taxes, fees, and final lender terms not included.");
-  return lines.join("\n");
+  var L = [];
+  L.push("Hi " + (q.name || "there") + ",");
+  L.push("");
+  L.push("Welcome to Jelliibean! Here is your free quote" + (q.vehicle ? " for the " + q.vehicle : "") + ".");
+  L.push("");
+  L.push("CUSTOMER");
+  if (q.name) L.push("Name: " + q.name);
+  if (q.phone) L.push("Phone: " + q.phone);
+  if (q.email) L.push("Email: " + q.email);
+  L.push("");
+  L.push("VEHICLE");
+  if (q.vehicle) L.push("Vehicle: " + q.vehicle);
+  if (q.vtype) L.push("Type: " + q.vtype);
+  if (q.fuel) L.push("Fuel: " + q.fuel);
+  if (q.vin) L.push("VIN: " + q.vin);
+  L.push("");
+  L.push("DEAL - " + (q.payType || "Finance").toUpperCase());
+  if (q.price) L.push("Vehicle price: " + money(q.price));
+  if (q.trade) L.push("Trade-in value: " + money(q.trade));
+  if (q.down) L.push("Down payment: " + money(q.down));
+  if (q.payType === "Cash") {
+    L.push("Cash due: " + money(Math.max(q.price - q.trade - q.down, 0)));
+  } else {
+    if (q.principal) L.push("Amount financed: " + money(q.principal));
+    if (q.monthly) L.push("Estimated payment: " + money(q.monthly) + "/mo for " + q.term + " months" + (q.apr ? " at " + q.apr + "% APR" : ""));
+  }
+  L.push("");
+  L.push("Everything above is plain and clear for both of us - no surprises. Estimate only: taxes, fees, and final lender terms are not included.");
+  L.push("");
+  L.push("Ready to move forward? Sign the deal sheet and send it back, and we can arrange delivery of your vehicle.");
+  L.push("");
+  L.push("Thank you for choosing Jelliibean." + (MEMBER_NAME ? "\n- " + MEMBER_NAME : ""));
+  return L.join("\n");
 }
 function updateQuote() {
   var q = quoteVals();
@@ -740,8 +780,8 @@ function updateQuote() {
   document.getElementById("quoteEmailBtn").href = "mailto:" + encodeURIComponent(q.email) +
     "?subject=" + encodeURIComponent("Your vehicle quote" + (q.vehicle ? " - " + q.vehicle : "")) + "&body=" + body;
 }
-["quoteName", "quoteVehicle", "quotePhone", "quoteEmail", "calcPrice", "calcDown", "calcTrade", "calcApr", "calcTerm"].forEach(function (id) {
-  document.getElementById(id).addEventListener("input", updateQuote);
+["quoteName", "quoteVehicle", "quotePhone", "quoteEmail", "quoteVin", "quoteFuel", "quoteType", "quotePayType", "calcPrice", "calcDown", "calcTrade", "calcApr", "calcTerm"].forEach(function (id) {
+  document.getElementById(id).addEventListener("input", updateQuote); document.getElementById(id).addEventListener("change", updateQuote);
 });
 document.getElementById("termChips").addEventListener("click", updateQuote);
 function savedQuotes() { try { return JSON.parse(localStorage.getItem("jbQuotes") || "[]"); } catch (e) { return []; } }
@@ -803,7 +843,16 @@ function dealSheetHtml(q) {
     "Term: <b>" + q.term + " months</b>" + (q.apr ? " \u00b7 APR: <b>" + q.apr + "%</b>" : "") + "<br>" +
     (q.phone ? "Phone: " + esc(q.phone) + "<br>" : "") +
     (q.email ? "Email: " + esc(q.email) + "<br>" : "") +
+    (q.vtype ? "Type: " + esc(q.vtype) + (q.fuel ? " \u00b7 Fuel: " + esc(q.fuel) : "") + "<br>" : (q.fuel ? "Fuel: " + esc(q.fuel) + "<br>" : "")) +
+    (q.vin ? "VIN: " + esc(q.vin) + "<br>" : "") +
+    "Payment type: <b>" + esc(q.payType || "Finance") + "</b><br>" +
     '<span style="color:#888;font-size:13px;">Estimate only \u2014 taxes, fees, and final lender terms not included.</span></div>' +
+    '<div class="sig-panel"><b>Customer e-signature</b>' +
+    '<p style="color:#666;font-size:13px;margin:4px 0 8px;">Sign below to accept this quote. Then Share or Print/PDF and send it back \u2014 we can arrange vehicle delivery.</p>' +
+    '<canvas id="sigCanvas" width="520" height="130"></canvas>' +
+    '<div class="sig-row"><input id="sigName" type="text" placeholder="Printed name" value="' + esc(q.name || "") + '">' +
+    '<input id="sigDate" type="text" value="' + today + '" aria-label="Date"></div>' +
+    '<button type="button" id="sigClearBtn" style="margin-top:8px;border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:bold;background:#eee;cursor:pointer;">Clear signature</button></div>' +
     '<div class="deal-btns"><button type="button" id="dealShareBtn">Share sheet</button>' +
     '<button type="button" id="dealPrintBtn">Print / PDF</button>' +
     '<button type="button" class="alt" id="dealCloseBtn">Close</button></div>';
@@ -811,7 +860,19 @@ function dealSheetHtml(q) {
 document.getElementById("dealSheetBtn").addEventListener("click", function () {
   document.getElementById("dealSheet").innerHTML = dealSheetHtml(quoteVals());
   document.getElementById("dealOverlay").classList.add("open");
+  initSig();
 });
+function initSig() {
+  var c = document.getElementById("sigCanvas"); if (!c) return;
+  var ctx = c.getContext("2d"); ctx.lineWidth = 2.5; ctx.lineCap = "round"; ctx.strokeStyle = "#222";
+  var drawing = false, last = null;
+  function pos(e) { var r = c.getBoundingClientRect(); return { x: (e.clientX - r.left) * c.width / r.width, y: (e.clientY - r.top) * c.height / r.height }; }
+  c.addEventListener("pointerdown", function (e) { drawing = true; last = pos(e); c.setPointerCapture(e.pointerId); });
+  c.addEventListener("pointermove", function (e) { if (!drawing) return; var p = pos(e); ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; });
+  c.addEventListener("pointerup", function () { drawing = false; });
+  var clear = document.getElementById("sigClearBtn");
+  if (clear) clear.addEventListener("click", function () { ctx.clearRect(0, 0, c.width, c.height); });
+}
 document.getElementById("dealOverlay").addEventListener("click", function (e) {
   if (e.target.id === "dealOverlay" || e.target.id === "dealCloseBtn") {
     document.getElementById("dealOverlay").classList.remove("open");
