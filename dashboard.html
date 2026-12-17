@@ -96,7 +96,7 @@
   .calc{border:2px solid #2f9e44;border-radius:14px;padding:16px;background:#f7fbf7;}
   .calc h2{font-size:19px;margin:0 0 4px;color:#2f9e44;}
   .calc-source{font-size:13px;color:#666;margin:0 0 12px;}
-  .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .calc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;} .calc label{min-width:0;} .calc input[type="date"],.calc input[type="time"]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;}
   .calc label{font-size:13px;font-weight:bold;color:#444;display:block;}
   .calc input,.calc select{margin:4px 0 0;padding:10px;width:100%;box-sizing:border-box;}
   .termchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;}
