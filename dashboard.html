@@ -850,9 +850,19 @@ function dealSheetHtml(q) {
     '<div class="sig-panel"><b>Customer e-signature</b>' +
     '<p style="color:#666;font-size:13px;margin:4px 0 8px;">Sign below to accept this quote. Then Share or Print/PDF and send it back \u2014 we can arrange vehicle delivery.</p>' +
     '<canvas id="sigCanvas" width="520" height="130"></canvas>' +
-    '<div class="sig-row"><input id="sigName" type="text" placeholder="Printed name" value="' + esc(q.name || "") + '">' +
+    '<div class="sig-row"><input id="sigName" type="text" placeholder="Customer printed name" value="' + esc(q.name || "") + '">' +
     '<input id="sigDate" type="text" value="' + today + '" aria-label="Date"></div>' +
-    '<button type="button" id="sigClearBtn" style="margin-top:8px;border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:bold;background:#eee;cursor:pointer;">Clear signature</button></div>' +
+    '<button type="button" data-sigclear="sigCanvas" style="margin-top:8px;border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:bold;background:#eee;cursor:pointer;">Clear</button></div>' +
+    '<div class="sig-panel"><b>Co-signer e-signature</b> <span style="color:#888;font-size:13px;">(if necessary)</span>' +
+    '<canvas id="coSigCanvas" width="520" height="130" style="margin-top:8px;"></canvas>' +
+    '<div class="sig-row"><input id="coSigName" type="text" placeholder="Co-signer printed name">' +
+    '<input id="coSigDate" type="text" value="' + today + '" aria-label="Co-signer date"></div>' +
+    '<button type="button" data-sigclear="coSigCanvas" style="margin-top:8px;border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:bold;background:#eee;cursor:pointer;">Clear</button></div>' +
+    '<div class="sig-panel"><b>Seller e-signature</b>' +
+    '<canvas id="sellerSigCanvas" width="520" height="130" style="margin-top:8px;"></canvas>' +
+    '<div class="sig-row"><input id="sellerSigName" type="text" placeholder="Seller printed name" value="' + esc(MEMBER_NAME || "") + '">' +
+    '<input id="sellerSigDate" type="text" value="' + today + '" aria-label="Seller date"></div>' +
+    '<button type="button" data-sigclear="sellerSigCanvas" style="margin-top:8px;border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:bold;background:#eee;cursor:pointer;">Clear</button></div>' +
     '<div class="deal-btns"><button type="button" id="dealShareBtn">Share sheet</button>' +
     '<button type="button" id="dealPrintBtn">Print / PDF</button>' +
     '<button type="button" class="alt" id="dealCloseBtn">Close</button></div>';
@@ -863,15 +873,21 @@ document.getElementById("dealSheetBtn").addEventListener("click", function () {
   initSig();
 });
 function initSig() {
-  var c = document.getElementById("sigCanvas"); if (!c) return;
-  var ctx = c.getContext("2d"); ctx.lineWidth = 2.5; ctx.lineCap = "round"; ctx.strokeStyle = "#222";
-  var drawing = false, last = null;
-  function pos(e) { var r = c.getBoundingClientRect(); return { x: (e.clientX - r.left) * c.width / r.width, y: (e.clientY - r.top) * c.height / r.height }; }
-  c.addEventListener("pointerdown", function (e) { drawing = true; last = pos(e); c.setPointerCapture(e.pointerId); });
-  c.addEventListener("pointermove", function (e) { if (!drawing) return; var p = pos(e); ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; });
-  c.addEventListener("pointerup", function () { drawing = false; });
-  var clear = document.getElementById("sigClearBtn");
-  if (clear) clear.addEventListener("click", function () { ctx.clearRect(0, 0, c.width, c.height); });
+  ["sigCanvas", "coSigCanvas", "sellerSigCanvas"].forEach(function (id) {
+    var c = document.getElementById(id); if (!c) return;
+    var ctx = c.getContext("2d"); ctx.lineWidth = 2.5; ctx.lineCap = "round"; ctx.strokeStyle = "#222";
+    var drawing = false, last = null;
+    function pos(e) { var r = c.getBoundingClientRect(); return { x: (e.clientX - r.left) * c.width / r.width, y: (e.clientY - r.top) * c.height / r.height }; }
+    c.addEventListener("pointerdown", function (e) { drawing = true; last = pos(e); c.setPointerCapture(e.pointerId); });
+    c.addEventListener("pointermove", function (e) { if (!drawing) return; var p = pos(e); ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; });
+    c.addEventListener("pointerup", function () { drawing = false; });
+  });
+  document.querySelectorAll("[data-sigclear]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var c = document.getElementById(btn.getAttribute("data-sigclear"));
+      if (c) c.getContext("2d").clearRect(0, 0, c.width, c.height);
+    });
+  });
 }
 document.getElementById("dealOverlay").addEventListener("click", function (e) {
   if (e.target.id === "dealOverlay" || e.target.id === "dealCloseBtn") {
