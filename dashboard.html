@@ -897,11 +897,6 @@ function dealSheetHtml(q) {
     '<div class="sig-row"><input id="coSigName" type="text" placeholder="Co-signer printed name">' +
     '<input id="coSigDate" type="text" value="' + today + '" aria-label="Co-signer date"></div>' +
     '<button type="button" data-sigclear="coSigCanvas" style="margin-top:8px;border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:bold;background:#eee;cursor:pointer;">Clear</button></div>' +
-    '<div class="sig-panel"><b>Seller e-signature</b>' +
-    '<canvas id="sellerSigCanvas" width="520" height="130" style="margin-top:8px;"></canvas>' +
-    '<div class="sig-row"><input id="sellerSigName" type="text" placeholder="Seller printed name" value="' + esc(MEMBER_NAME || "") + '">' +
-    '<input id="sellerSigDate" type="text" value="' + today + '" aria-label="Seller date"></div>' +
-    '<button type="button" data-sigclear="sellerSigCanvas" style="margin-top:8px;border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:bold;background:#eee;cursor:pointer;">Clear</button></div>' +
     '<div class="deal-btns"><button type="button" id="dealShareBtn">Share sheet</button>' +
      '<button type="button" id="dealPdfBtn">Download PDF</button>' +
     '<button type="button" id="dealPrintBtn">Print</button>' +
