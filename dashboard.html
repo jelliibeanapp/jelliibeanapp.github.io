@@ -112,10 +112,10 @@
   .quote-head{background:#fff;border:1px solid #d7e8d7;border-radius:12px;padding:14px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.05);}
   .quote-head .calc-grid{margin-bottom:0;}
   .quote-vehicle{grid-column:1/-1;} .form-section{grid-column:1/-1;font-size:14px;font-weight:bold;color:#fff;background:#2f9e44;text-transform:uppercase;letter-spacing:.06em;border-radius:7px;padding:7px 10px;margin-top:14px;} .form-section:first-child{margin-top:0;}
-  .quote-preview{background:#fff;border:1px dashed #b9d8b9;border-radius:8px;padding:10px;font-size:14px;margin-top:12px;white-space:pre-line;}
+  .quote-preview{background:#fff7ed;border:2px dashed #f08c00;border-radius:8px;padding:10px;font-size:14px;margin-top:12px;white-space:pre-line;}
   .quote-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
   .quote-btns button,.quote-btns a{border:0;border-radius:8px;padding:11px 6px;font:inherit;font-weight:bold;text-align:center;text-decoration:none;cursor:pointer;}
-  .q-save{background:#2f9e44;color:#fff;} .q-text{background:#f08c00;color:#fff;} .q-email{background:#1971c2;color:#fff;} .q-deal{background:#222;color:#fff;}
+  .q-save{background:#f08c00;color:#fff;} .q-text{background:#f08c00;color:#fff;} .q-email{background:#1971c2;color:#fff;} .q-deal{background:#222;color:#fff;}
   .deal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:16px;}
   .deal-overlay.open{display:flex;}
   .deal-sheet{background:#fff;border-radius:14px;max-width:560px;width:100%;padding:22px;color:#222;box-sizing:border-box;}
@@ -527,7 +527,7 @@ function detailHtml(lead) {
   html += leadGroup("Finance / Cash", leadFinanceRows(lead));
   html += leadGroup("Notes", leadRow("Customer notes", lead.notes) + leadRow("Request notes", lead.requestNotes));
   html += "</div>";
-  html += '<button type="button" class="green runbtn">Run numbers in calculator</button>';
+  html += '<button type="button" class="runbtn" style="background:#f08c00;color:#fff;">Run numbers in calculator</button>';
   html += '<div class="crmrow"><select class="statusSel" aria-label="Lead status">';
   STATUSES.forEach(function (s) { html += '<option value="' + s + '"' + (s === st ? " selected" : "") + ">" + s + "</option>"; });
   html += "</select></div>";
