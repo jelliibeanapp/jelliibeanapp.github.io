@@ -202,6 +202,21 @@
     </div>
     </div>
     <div class="stats" id="statsRow"></div>
+    <button type="button" id="addLeadToggle" class="green" style="width:100%;padding:13px;border:0;border-radius:10px;font:inherit;font-weight:bold;cursor:pointer;margin-bottom:12px;">+ Add lead</button>
+    <div id="addLeadCard" class="hidden" style="background:#fff;border:1px solid #e4e7e4;border-radius:12px;padding:16px;margin-bottom:14px;">
+      <h2 style="margin:0 0 10px;font-size:19px;">Add a lead</h2>
+      <div class="calc-grid">
+        <label>Customer name<input id="alName" type="text" placeholder="Customer name"></label>
+        <label>Phone<input id="alPhone" type="tel" placeholder="555-010-0000"></label>
+        <label>Email<input id="alEmail" type="email" placeholder="customer@email.com"></label>
+        <label>Vehicle wanted<input id="alVehicle" type="text" placeholder="2024 Ford F-150 XLT"></label>
+        <label>Address<input id="alAddress" type="text" placeholder="Customer address"></label>
+        <label>Payment type<select id="alPayType"><option value="">Select</option><option>Finance</option><option>Lease</option><option>Cash</option><option>Not sure yet</option></select></label>
+      </div>
+      <label style="font-size:13px;font-weight:bold;color:#444;display:block;margin-top:10px;">Notes<textarea id="alNotes" rows="2" placeholder="Anything to remember about this customer" style="width:100%;box-sizing:border-box;margin-top:4px;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit;"></textarea></label>
+      <button type="button" id="addLeadBtn" class="green" style="width:100%;padding:13px;border:0;border-radius:10px;font:inherit;font-weight:bold;cursor:pointer;margin-top:12px;">Save lead</button>
+      <div id="addLeadMsg" class="muted" style="margin-top:8px;"></div>
+    </div>
     <div id="statusChips" class="chips"></div>
     <p class="swipehint">Swipe sideways to see every pipeline stage &#8594;</p>
     <div id="leads"></div>
@@ -224,7 +239,7 @@
           <label>VIN<input id="quoteVin" type="text" placeholder="Vehicle VIN" autocomplete="off" style="text-transform:uppercase;"></label>
           <label>Fuel type<select id="quoteFuel"><option value="">Select fuel</option><option>Gas</option><option>Diesel</option><option>Hybrid</option><option>Electric</option></select></label>
           <label>Vehicle type<select id="quoteType"><option value="">Select type</option><option>Sedan</option><option>Coupe</option><option>SUV</option><option>Truck</option><option>Van</option><option>Hatchback</option><option>Convertible</option><option>Wagon</option></select></label>
-          <label>Payment type<select id="quotePayType"><option>Finance</option><option>Cash</option><option>Not sure yet</option></select></label>
+          <label>Payment type<select id="quotePayType"><option>Finance</option><option>Lease</option><option>Cash</option><option>Not sure yet</option></select></label>
         </div>
       </div>
       <div class="calc-grid">
@@ -232,6 +247,7 @@
         <label>Down payment ($)<input id="calcDown" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
         <label>Trade-in value ($)<input id="calcTrade" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
         <label>APR (%)<input id="calcApr" type="number" min="0" step="any" inputmode="decimal" placeholder="10"></label>
+        <label>Lease residual value ($)<input id="calcResidual" type="number" min="0" step="any" inputmode="decimal" placeholder="Lease only"></label>
         <label>Term (months)<input id="calcTerm" type="number" min="1" max="120" step="1" inputmode="numeric" value="12"></label>
       </div>
       <div class="termchips" id="termChips">
@@ -701,6 +717,10 @@ function updateCalc() {
   }
   var principal = Math.max(price - down - trade, 0);
   var monthly = monthlyPayment(principal, apr, term);
+  if (document.getElementById("quotePayType").value === "Lease") {
+    var residual = calcNum("calcResidual");
+    monthly = Math.max(principal - residual, 0) / term + (principal + residual) * (apr / 2400);
+  }
   var totalPayments = monthly * term;
   var interest = Math.max(totalPayments - principal, 0);
   document.getElementById("calcMonthly").textContent = money(monthly) + "/mo";
@@ -709,7 +729,7 @@ function updateCalc() {
   document.getElementById("calcTotal").textContent = money(down + trade + totalPayments);
 }
 
-["calcPrice", "calcDown", "calcTrade", "calcApr", "calcTerm"].forEach(function (id) {
+["calcPrice", "calcDown", "calcTrade", "calcApr", "calcTerm", "calcResidual"].forEach(function (id) {
   document.getElementById(id).addEventListener("input", updateCalc);
 });
 document.getElementById("termChips").addEventListener("click", function (e) {
@@ -725,7 +745,19 @@ function quoteVals() {
   var price = calcNum("calcPrice"), down = calcNum("calcDown"), trade = calcNum("calcTrade");
   var apr = calcNum("calcApr"), term = Math.round(calcNum("calcTerm"));
   var principal = Math.max(price - down - trade, 0);
-  var monthly = (price > 0 && term > 0) ? monthlyPayment(principal, apr, term) : 0;
+  var residual = calcNum("calcResidual");
+  var payType = document.getElementById("quotePayType").value;
+  var monthly = 0;
+  if (price > 0 && term > 0) {
+    if (payType === "Lease") {
+      var cap = Math.max(price - down - trade, 0);
+      var depreciation = Math.max(cap - residual, 0) / term;
+      var financeCharge = (cap + residual) * (apr / 2400);
+      monthly = depreciation + financeCharge;
+    } else {
+      monthly = monthlyPayment(principal, apr, term);
+    }
+  }
   return { name: document.getElementById("quoteName").value.trim(),
     vehicle: document.getElementById("quoteVehicle").value.trim(),
     phone: document.getElementById("quotePhone").value.trim(),
@@ -733,7 +765,7 @@ function quoteVals() {
     vin: document.getElementById("quoteVin").value.trim().toUpperCase(),
     fuel: document.getElementById("quoteFuel").value,
     vtype: document.getElementById("quoteType").value,
-    payType: document.getElementById("quotePayType").value,
+    payType: payType, residual: residual,
     price: price, down: down, trade: trade, apr: apr, term: term,
     principal: principal, monthly: monthly };
 }
@@ -758,7 +790,11 @@ function quoteText(q) {
   if (q.price) L.push("Vehicle price: " + money(q.price));
   if (q.trade) L.push("Trade-in value: " + money(q.trade));
   if (q.down) L.push("Down payment: " + money(q.down));
-  if (q.payType === "Cash") {
+  if (q.payType === "Lease") {
+    if (q.residual) L.push("Residual value: " + money(q.residual));
+    if (q.monthly) L.push("Estimated lease payment: " + money(q.monthly) + "/mo for " + q.term + " months" + (q.apr ? " at " + q.apr + "% APR equivalent" : ""));
+    L.push("Due at signing includes down payment above; taxes, fees, mileage limits, and final lender terms not included.");
+  } else if (q.payType === "Cash") {
     L.push("Cash due: " + money(Math.max(q.price - q.trade - q.down, 0)));
   } else {
     if (q.principal) L.push("Amount financed: " + money(q.principal));
@@ -781,7 +817,7 @@ function updateQuote() {
   document.getElementById("quoteEmailBtn").href = "mailto:" + encodeURIComponent(q.email) +
     "?subject=" + encodeURIComponent("Your vehicle quote" + (q.vehicle ? " - " + q.vehicle : "")) + "&body=" + body;
 }
-["quoteName", "quoteVehicle", "quotePhone", "quoteEmail", "quoteVin", "quoteFuel", "quoteType", "quotePayType", "calcPrice", "calcDown", "calcTrade", "calcApr", "calcTerm"].forEach(function (id) {
+["quoteName", "quoteVehicle", "quotePhone", "quoteEmail", "quoteVin", "quoteFuel", "quoteType", "quotePayType", "calcResidual", "calcPrice", "calcDown", "calcTrade", "calcApr", "calcTerm"].forEach(function (id) {
   document.getElementById(id).addEventListener("input", updateQuote); document.getElementById(id).addEventListener("change", updateQuote);
 });
 document.getElementById("termChips").addEventListener("click", updateQuote);
@@ -901,6 +937,36 @@ document.getElementById("dealOverlay").addEventListener("click", function (e) {
     if (navigator.share) navigator.share({ title: "Deal sheet", text: text }).catch(function () {});
     else if (navigator.clipboard) navigator.clipboard.writeText(text);
   }
+});
+
+document.getElementById("addLeadToggle").addEventListener("click", function () {
+  document.getElementById("addLeadCard").classList.toggle("hidden");
+});
+document.getElementById("addLeadBtn").addEventListener("click", function () {
+  var msg = document.getElementById("addLeadMsg");
+  var name = document.getElementById("alName").value.trim();
+  var phone = document.getElementById("alPhone").value.trim();
+  if (!name || !phone) { msg.textContent = "Customer name and phone are needed."; return; }
+  msg.textContent = "Saving lead...";
+  var pay = document.getElementById("alPayType").value;
+  apiCall({ action: "submitLead",
+    customerName: name, phoneNumber: phone,
+    email: document.getElementById("alEmail").value.trim(),
+    address: document.getElementById("alAddress").value.trim(),
+    vehicleOfInterest: document.getElementById("alVehicle").value.trim(),
+    notes: document.getElementById("alNotes").value.trim(),
+    requestNotes: pay ? "Payment type: " + pay : "",
+    paymentType: (pay === "Lease" ? "" : pay),
+    memberId: sessionStorage.getItem(MEMBER_KEY) || "", images: [] })
+  .then(function (res) {
+    if (res && res.ok) {
+      msg.textContent = "Lead saved. Refreshing your pipeline...";
+      ["alName","alPhone","alEmail","alVehicle","alAddress","alNotes"].forEach(function (id) { document.getElementById(id).value = ""; });
+      setTimeout(loadDashboard, 800);
+    } else {
+      msg.textContent = (res && res.error) || "Could not save. Try again.";
+    }
+  }).catch(function () { msg.textContent = "Could not save. Try again."; });
 });
 
 function loadDashboard() {
