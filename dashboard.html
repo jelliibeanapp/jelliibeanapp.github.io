@@ -242,6 +242,8 @@
           <label>Email<input id="quoteEmail" type="email" placeholder="customer@email.com" autocomplete="off"></label>
           <label>Fuel type<select id="quoteFuel"><option value="">Select fuel</option><option>Gas</option><option>Diesel</option><option>Hybrid</option><option>Electric</option></select></label>
           <label>Vehicle type<select id="quoteType"><option value="">Select type</option><option>Sedan</option><option>Coupe</option><option>SUV</option><option>Truck</option><option>Van</option><option>Hatchback</option><option>Convertible</option><option>Wagon</option></select></label>
+          <label>Test drive date<input id="quoteTestDate" type="date"></label>
+          <label>Test drive time<input id="quoteTestTime" type="time"></label>
           <label>Payment type<select id="quotePayType"><option>Finance</option><option>Lease</option><option>Cash</option><option>Not sure yet</option></select></label>
         </div>
       </div>
@@ -776,6 +778,7 @@ function quoteVals() {
     fuel: document.getElementById("quoteFuel").value,
     vtype: document.getElementById("quoteType").value,
     payType: payType, residual: residual,
+    testDate: document.getElementById("quoteTestDate").value, testTime: document.getElementById("quoteTestTime").value,
     price: price, down: down, trade: trade, apr: apr, term: term,
     principal: principal, monthly: monthly };
 }
@@ -812,6 +815,7 @@ function quoteText(q) {
   }
   L.push("");
   L.push("Everything above is plain and clear for both of us - no surprises. Estimate only: taxes, fees, and final lender terms are not included.");
+  if (q.testDate) L.push("Test drive: " + q.testDate + (q.testTime ? " at " + q.testTime : ""));
   L.push("");
   L.push("Ready to move forward? Sign the deal sheet and send it back, and we can arrange delivery of your vehicle.");
   L.push("");
@@ -827,7 +831,7 @@ function updateQuote() {
   document.getElementById("quoteEmailBtn").href = "mailto:" + encodeURIComponent(q.email) +
     "?subject=" + encodeURIComponent("Your vehicle quote" + (q.vehicle ? " - " + q.vehicle : "")) + "&body=" + body;
 }
-["quoteName", "quoteYear", "quoteMake", "quoteModel", "quoteTrim", "quotePhone", "quoteEmail", "quoteVin", "quoteFuel", "quoteType", "quotePayType", "calcResidual", "calcPrice", "calcDown", "calcTrade", "calcApr", "calcTerm"].forEach(function (id) {
+["quoteName", "quoteYear", "quoteMake", "quoteModel", "quoteTrim", "quotePhone", "quoteEmail", "quoteVin", "quoteFuel", "quoteType", "quotePayType", "quoteTestDate", "quoteTestTime", "calcResidual", "calcPrice", "calcDown", "calcTrade", "calcApr", "calcTerm"].forEach(function (id) {
   document.getElementById(id).addEventListener("input", updateQuote); document.getElementById(id).addEventListener("change", updateQuote);
 });
 document.getElementById("termChips").addEventListener("click", updateQuote);
@@ -860,6 +864,8 @@ document.getElementById("savedQuotes").addEventListener("click", function (e) {
   document.getElementById("quoteMake").value = q.make || "";
   document.getElementById("quoteModel").value = q.model || q.vehicle || "";
   document.getElementById("quoteTrim").value = q.trim || "";
+  document.getElementById("quoteTestDate").value = q.testDate || "";
+  document.getElementById("quoteTestTime").value = q.testTime || "";
   document.getElementById("quotePhone").value = q.phone || "";
   document.getElementById("quoteEmail").value = q.email || "";
   [["calcPrice", q.price], ["calcDown", q.down], ["calcTrade", q.trade], ["calcApr", q.apr], ["calcTerm", q.term]].forEach(function (pr) {
