@@ -255,6 +255,7 @@
         <label>Vehicle price ($)<input id="calcPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="20000"></label>
         <label>Down payment ($)<input id="calcDown" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
         <label>Trade-in value ($)<input id="calcTrade" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+        <label>Trade payoff owed ($)<input id="calcPayoff" type="number" min="0" step="any" inputmode="decimal" placeholder="0 if owned"></label>
         <label>ZIP code (for tax)<input id="calcZip" type="text" inputmode="numeric" maxlength="5" placeholder="98467"></label>
         <label>Sales tax % (manual or ZIP)<input id="calcTax" type="number" min="0" step="any" inputmode="decimal" placeholder="10.1"></label>
         <label>Sales tax $ (manual override)<input id="calcTaxManual" type="number" min="0" step="any" inputmode="decimal" placeholder="Optional"></label>
@@ -735,7 +736,7 @@ function updateCalc() {
     return;
   }
   var tax = calcNum("calcTaxManual") > 0 ? calcNum("calcTaxManual") : Math.max(price - trade, 0) * taxRate / 100;
-  var principal = Math.max(price + tax - down - trade, 0);
+  var principal = Math.max(price + tax + calcNum("calcPayoff") - down - trade, 0);
   var monthly = monthlyPayment(principal, apr, term);
   if (document.getElementById("quotePayType").value === "Lease") {
     var residual = calcNum("calcResidual");
@@ -752,7 +753,7 @@ function updateCalc() {
   document.getElementById("calcTotal").textContent = money(down + trade + totalPayments);
 }
 
-["calcPrice", "calcDown", "calcTrade", "calcApr", "calcTerm", "calcResidual", "calcTax", "calcTaxManual"].forEach(function (id) {
+["calcPrice", "calcDown", "calcTrade", "calcPayoff", "calcApr", "calcTerm", "calcResidual", "calcTax", "calcTaxManual"].forEach(function (id) {
   document.getElementById(id).addEventListener("input", updateCalc);
 });
 document.getElementById("termChips").addEventListener("click", function (e) {
@@ -784,7 +785,7 @@ function quoteVals() {
   var apr = calcNum("calcApr"), term = Math.round(calcNum("calcTerm"));
   var taxRate = calcNum("calcTax");
   var tax = calcNum("calcTaxManual") > 0 ? calcNum("calcTaxManual") : Math.max(price - trade, 0) * taxRate / 100;
-  var principal = Math.max(price + tax - down - trade, 0);
+  var principal = Math.max(price + tax + calcNum("calcPayoff") - down - trade, 0);
   var residual = calcNum("calcResidual");
   var payType = document.getElementById("quotePayType").value;
   var monthly = 0;
@@ -808,7 +809,7 @@ function quoteVals() {
     vtype: document.getElementById("quoteType").value,
     payType: payType, residual: residual,
     testDate: document.getElementById("quoteTestDate").value, testTime: document.getElementById("quoteTestTime").value,
-    price: price, down: down, trade: trade, apr: apr, term: term, taxRate: taxRate, tax: tax,
+    price: price, down: down, trade: trade, payoff: calcNum("calcPayoff"), negEquity: Math.max(calcNum("calcPayoff") - trade, 0), apr: apr, term: term, taxRate: taxRate, tax: tax,
     principal: principal, monthly: monthly };
 }
 function fmtTestDrive(d,t){var out=d;var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||"");if(m)out=m[2]+"/"+m[3]+"/"+m[1];if(t){var pp=t.split(":");var h=parseInt(pp[0],10);var ap=h>=12?"PM":"AM";var h12=h%12;if(h12===0)h12=12;out+=" at "+h12+":"+pp[1]+" "+ap;}return out;}
@@ -832,6 +833,8 @@ function quoteText(q) {
   L.push("DEAL - " + (q.payType || "Finance").toUpperCase());
   if (q.price) L.push("Vehicle price: " + money(q.price));
   if (q.trade) L.push("Trade-in value: " + money(q.trade));
+  if (q.payoff) L.push("Trade payoff owed: " + money(q.payoff));
+  if (q.negEquity) L.push("Negative equity rolled in: " + money(q.negEquity));
   if (q.down) L.push("Down payment: " + money(q.down));
   if (q.tax) L.push("Sales tax (" + q.taxRate + "%): " + money(q.tax));
   if (q.payType === "Lease") {
@@ -862,7 +865,7 @@ function updateQuote() {
   document.getElementById("quoteEmailBtn").href = "mailto:" + encodeURIComponent(q.email) +
     "?subject=" + encodeURIComponent("Your vehicle quote" + (q.vehicle ? " - " + q.vehicle : "")) + "&body=" + body;
 }
-["quoteName", "quoteYear", "quoteMake", "quoteModel", "quoteTrim", "quotePhone", "quoteEmail", "quoteVin", "quoteFuel", "quoteType", "quotePayType", "quoteTestDate", "quoteTestTime", "calcResidual", "calcPrice", "calcDown", "calcTrade", "calcApr", "calcTerm", "calcTax"].forEach(function (id) {
+["quoteName", "quoteYear", "quoteMake", "quoteModel", "quoteTrim", "quotePhone", "quoteEmail", "quoteVin", "quoteFuel", "quoteType", "quotePayType", "quoteTestDate", "quoteTestTime", "calcResidual", "calcPrice", "calcDown", "calcTrade", "calcPayoff", "calcApr", "calcTerm", "calcTax"].forEach(function (id) {
   document.getElementById(id).addEventListener("input", updateQuote); document.getElementById(id).addEventListener("change", updateQuote);
 });
 document.getElementById("termChips").addEventListener("click", updateQuote);
