@@ -242,12 +242,12 @@
           <label>Customer name<input id="quoteName" type="text" placeholder="Customer name" autocomplete="off"></label>
           <label>Phone<input id="quotePhone" type="tel" placeholder="555-010-0000" autocomplete="off"></label>
           <label>Email<input id="quoteEmail" type="email" placeholder="customer@email.com" autocomplete="off"></label>
-          <label>Fuel type<select id="quoteFuel"><option value="">Select fuel</option><option>Gas</option><option>Diesel</option><option>Hybrid</option><option>Electric</option></select></label>
           <label>Vehicle type<select id="quoteType"><option value="">Select type</option><option>Sedan</option><option>Coupe</option><option>SUV</option><option>Truck</option><option>Van</option><option>Hatchback</option><option>Convertible</option><option>Wagon</option></select></label>
+          <label>Fuel type<select id="quoteFuel"><option value="">Select fuel</option><option>Gas</option><option>Diesel</option><option>Hybrid</option><option>Electric</option></select></label>
+          <label>Payment type<select id="quotePayType"><option>Finance</option><option>Lease</option><option>Cash</option><option>Not sure yet</option></select></label>
           <div class="form-section">Test drive</div>
           <label style="font-size:14px;font-weight:bold;">Test drive date<input id="quoteTestDate" style="font-size:14px;font-weight:bold;padding:10px 4px;" type="date"></label>
           <label style="font-size:14px;font-weight:bold;">Test drive time<input id="quoteTestTime" style="font-size:14px;font-weight:bold;padding:10px 4px;" type="time"></label>
-          <label>Payment type<select id="quotePayType"><option>Finance</option><option>Lease</option><option>Cash</option><option>Not sure yet</option></select></label>
         </div>
       </div>
       <div class="calc-grid">
@@ -807,6 +807,7 @@ function quoteVals() {
     price: price, down: down, trade: trade, apr: apr, term: term, taxRate: taxRate, tax: tax,
     principal: principal, monthly: monthly };
 }
+function fmtTestDrive(d,t){var out=d;var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||"");if(m)out=m[2]+"/"+m[3]+"/"+m[1];if(t){var pp=t.split(":");var h=parseInt(pp[0],10);var ap=h>=12?"PM":"AM";var h12=h%12;if(h12===0)h12=12;out+=" at "+h12+":"+pp[1]+" "+ap;}return out;}
 function quoteText(q) {
   var L = [];
   L.push("Hi " + (q.name || "there") + ",");
@@ -841,7 +842,7 @@ function quoteText(q) {
   }
   L.push("");
   L.push("Everything above is plain and clear for both of us - no surprises. Estimate only: taxes, fees, and final lender terms are not included.");
-  if (q.testDate) L.push("TEST DRIVE: " + q.testDate + (q.testTime ? " at " + q.testTime : ""));
+  if (q.testDate) L.push("TEST DRIVE: " + fmtTestDrive(q.testDate, q.testTime));
   L.push("");
   L.push("Ready to move forward? Sign the deal sheet and send it back, and we can arrange delivery of your vehicle.");
   L.push("");
