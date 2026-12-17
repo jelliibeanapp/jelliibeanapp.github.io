@@ -123,7 +123,7 @@
   .four{display:grid;grid-template-columns:1fr 1fr;border:2px solid #222;border-radius:10px;overflow:hidden;}
   .four .sq{padding:18px 14px;text-align:center;border:1px solid #ddd;}
   .four .sq .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#666;font-weight:bold;}
-  .four .sq .val{font-size:22px;white-space:nowrap;font-weight:bold;margin-top:6px;}
+  .four .sq .val{font-size:22px;white-space:nowrap;} .four .sq input{width:100%;box-sizing:border-box;border:0;background:transparent;text-align:center;font:inherit;font-size:22px;font-weight:bold;color:inherit;padding:2px 0;} .four .sq input:focus{outline:2px dashed #2f9e44;border-radius:6px;}font-weight:bold;margin-top:6px;}
   .four .sq.pay{background:#2f9e44;color:#fff;} .four .sq.pay .lbl{color:#e8f5e9;}
   .deal-rows{margin-top:14px;font-size:15px;line-height:1.7;}
   .deal-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;}
@@ -899,13 +899,14 @@ function dealSheetHtml(q) {
   return "<h2>Jelliibean 4-Square Deal Sheet</h2>" +
     '<p class="deal-sub">' + esc(q.name || "Customer") + (q.vehicle ? " \u2014 " + esc(q.vehicle) : "") + " \u00b7 " + today + "</p>" +
     '<div class="four">' +
-    '<div class="sq"><div class="lbl">Vehicle price</div><div class="val">' + money(q.price) + "</div></div>" +
-    '<div class="sq"><div class="lbl">Trade-in value</div><div class="val">' + money(q.trade) + "</div></div>" +
-    '<div class="sq"><div class="lbl">Down payment</div><div class="val">' + money(q.down) + "</div></div>" +
-    '<div class="sq pay"><div class="lbl">Monthly payment</div><div class="val">' + (q.monthly ? money(q.monthly) + "/mo" : "\u2014") + "</div></div>" +
+    '<div class="sq"><div class="lbl">Vehicle price ($)</div><input data-deal="price" type="number" min="0" step="any" inputmode="decimal" value="' + (q.price || 0) + '"></div>' +
+    '<div class="sq"><div class="lbl">Trade-in value ($)</div><input data-deal="trade" type="number" min="0" step="any" inputmode="decimal" value="' + (q.trade || 0) + '"></div>' +
+    '<div class="sq"><div class="lbl">Down payment ($)</div><input data-deal="down" type="number" min="0" step="any" inputmode="decimal" value="' + (q.down || 0) + '"></div>' +
+    '<div class="sq pay"><div class="lbl">Monthly payment ($/mo)</div><input data-deal="monthly" type="number" min="0" step="any" inputmode="decimal" value="' + (q.monthly ? q.monthly.toFixed(2) : 0) + '"></div>' +
     "</div>" +
+    '<p style="color:#888;font-size:12px;margin:6px 0 0;">Tap any box to change it \u2014 the other numbers adjust. Changing the monthly payment adjusts the down payment.</p>' +
     '<div class="deal-rows">' +
-    "Amount financed: <b>" + money(q.principal) + "</b><br>" +
+    "Amount financed: <b id=\"dealFinanced\">" + money(q.principal) + "</b><br>" +
     "Term: <b>" + q.term + " months</b>" + (q.apr ? " \u00b7 APR: <b>" + q.apr + "%</b>" : "") + "<br>" +
     (q.phone ? "Phone: " + esc(q.phone) + "<br>" : "") +
     (q.email ? "Email: " + esc(q.email) + "<br>" : "") +
@@ -955,6 +956,31 @@ function initSig() {
     });
   });
 }
+document.getElementById("dealOverlay").addEventListener("input", function (e) {
+  var inp = e.target.closest("[data-deal]"); if (!inp) return;
+  var field = inp.getAttribute("data-deal");
+  var val = parseFloat(inp.value) || 0;
+  var map = { price: "calcPrice", trade: "calcTrade", down: "calcDown" };
+  if (field === "monthly") {
+    var price = calcNum("calcPrice"), trade = calcNum("calcTrade");
+    var apr = calcNum("calcApr"), term = Math.max(parseInt(document.getElementById("calcTerm").value, 10) || 12, 1);
+    var r = apr / 1200;
+    var principal = r > 0 ? val * (1 - Math.pow(1 + r, -term)) / r : val * term;
+    var down = Math.max(price - trade - principal, 0);
+    document.getElementById("calcDown").value = down.toFixed(2);
+  } else {
+    document.getElementById(map[field]).value = val;
+  }
+  updateCalc(); updateQuote();
+  var q = quoteVals();
+  ["price", "trade", "down", "monthly"].forEach(function (f) {
+    if (f === field) return;
+    var el = document.querySelector('[data-deal="' + f + '"]');
+    if (el) el.value = f === "monthly" ? q.monthly.toFixed(2) : q[f];
+  });
+  var fin = document.getElementById("dealFinanced");
+  if (fin) fin.textContent = money(q.principal);
+});
 document.getElementById("dealOverlay").addEventListener("click", function (e) {
   if (e.target.id === "dealOverlay" || e.target.id === "dealCloseBtn") {
     document.getElementById("dealOverlay").classList.remove("open");
@@ -1209,6 +1235,31 @@ function makeDealPdf() {
   });
 }
 document.getElementById("quotePdfBtn").addEventListener("click", makeDealPdf);
+document.getElementById("dealOverlay").addEventListener("input", function (e) {
+  var inp = e.target.closest("[data-deal]"); if (!inp) return;
+  var field = inp.getAttribute("data-deal");
+  var val = parseFloat(inp.value) || 0;
+  var map = { price: "calcPrice", trade: "calcTrade", down: "calcDown" };
+  if (field === "monthly") {
+    var price = calcNum("calcPrice"), trade = calcNum("calcTrade");
+    var apr = calcNum("calcApr"), term = Math.max(parseInt(document.getElementById("calcTerm").value, 10) || 12, 1);
+    var r = apr / 1200;
+    var principal = r > 0 ? val * (1 - Math.pow(1 + r, -term)) / r : val * term;
+    var down = Math.max(price - trade - principal, 0);
+    document.getElementById("calcDown").value = down.toFixed(2);
+  } else {
+    document.getElementById(map[field]).value = val;
+  }
+  updateCalc(); updateQuote();
+  var q = quoteVals();
+  ["price", "trade", "down", "monthly"].forEach(function (f) {
+    if (f === field) return;
+    var el = document.querySelector('[data-deal="' + f + '"]');
+    if (el) el.value = f === "monthly" ? q.monthly.toFixed(2) : q[f];
+  });
+  var fin = document.getElementById("dealFinanced");
+  if (fin) fin.textContent = money(q.principal);
+});
 document.getElementById("dealOverlay").addEventListener("click", function (e) {
   if (e.target.id === "dealPdfBtn") makeDealPdf();
 });
