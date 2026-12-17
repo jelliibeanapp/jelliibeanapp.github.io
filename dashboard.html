@@ -275,6 +275,7 @@
       </div>
       <div class="calc-out">
         <div class="box big"><div class="lbl" id="calcMonthlyLbl">Estimated monthly payment</div><div class="val" id="calcMonthly">&mdash;</div></div>
+        <div class="box"><div class="lbl">Sales tax</div><div class="val" id="calcTaxAmt">&mdash;</div></div>
         <div class="box"><div class="lbl">Amount financed</div><div class="val" id="calcFinanced">&mdash;</div></div>
         <div class="box"><div class="lbl">Total interest</div><div class="val" id="calcInterest">&mdash;</div></div>
         <div class="box"><div class="lbl">Total cost</div><div class="val" id="calcTotal">&mdash;</div></div>
@@ -726,6 +727,7 @@ function updateCalc() {
   var dash = "\u2014";
   if (!(price > 0) || !(term > 0)) {
     document.getElementById("calcMonthly").textContent = dash;
+    document.getElementById("calcTaxAmt").textContent = dash;
     document.getElementById("calcFinanced").textContent = dash;
     document.getElementById("calcInterest").textContent = dash;
     document.getElementById("calcTotal").textContent = dash;
@@ -743,6 +745,7 @@ function updateCalc() {
   var payTypeNow = document.getElementById("quotePayType").value;
   document.getElementById("calcMonthlyLbl").textContent = payTypeNow === "Cash" ? "Cash due" : (payTypeNow === "Lease" ? "Estimated lease payment" : "Estimated monthly payment");
   document.getElementById("calcMonthly").textContent = payTypeNow === "Cash" ? money(principal) : money(monthly) + "/mo";
+  document.getElementById("calcTaxAmt").textContent = money(tax);
   document.getElementById("calcFinanced").textContent = money(principal);
   document.getElementById("calcInterest").textContent = money(interest);
   document.getElementById("calcTotal").textContent = money(down + trade + totalPayments);
