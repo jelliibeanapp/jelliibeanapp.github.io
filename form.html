@@ -13,7 +13,7 @@
   h2{font-size:16px;color:#2f9e44;border-bottom:2px solid #2f9e44;padding-bottom:4px;margin:24px 0 12px;}
   label{display:block;font-weight:bold;font-size:14px;margin:12px 0 4px;}
   label .req{color:#d00;}
-  input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;box-sizing:border-box;padding:10px;font-size:16px;border:1px solid #ccc;border-radius:6px;margin-top:4px;}
+  input[type=text],input[type=email],input[type=tel],input[type=date],input[type=number],select,textarea{width:100%;box-sizing:border-box;padding:10px;font-size:16px;border:1px solid #ccc;border-radius:6px;margin-top:4px;}
   textarea{resize:vertical;}
   .help{display:block;font-weight:normal;font-size:12px;color:#666;margin-top:4px;}
   .check{font-weight:normal;}
@@ -39,7 +39,33 @@
     <label>Mileage<input id="mileage" name="mileage" type="text" inputmode="numeric"></label>
     <label>Make<input id="make" name="make" type="text"></label>
     <label>Model<input id="model" name="model" type="text"></label>
+    <label>Estimated Trade-in Value ($)<input id="tradeValue" name="tradeValue" type="number" min="0" step="any" inputmode="decimal"></label>
     <label>Notes<textarea id="notes" name="notes" rows="3"></textarea><span class="help">Please describe any damages or any records of the vehicle (optional)</span></label>
+    <h2>Finance / Cash</h2>
+    <span class="help">Optional &mdash; helps your salesperson prepare your numbers before you talk.</span>
+    <label>How do you plan to pay?<select id="paymentType" name="paymentType">
+      <option value="">-- Select --</option>
+      <option value="Finance">Finance</option>
+      <option value="Cash">Cash</option>
+      <option value="Not sure yet">Not sure yet</option>
+    </select></label>
+    <label>Vehicle Price / Budget ($)<input id="vehiclePrice" name="vehiclePrice" type="number" min="0" step="any" inputmode="decimal"></label>
+    <label>Down Payment ($)<input id="downPayment" name="downPayment" type="number" min="0" step="any" inputmode="decimal"></label>
+    <div id="financeOnly">
+      <label>Desired Term<select id="desiredTermMonths" name="desiredTermMonths">
+        <option value="">-- Select --</option>
+        <option value="3">3 months</option>
+        <option value="6">6 months</option>
+        <option value="9">9 months</option>
+        <option value="12">12 months</option>
+        <option value="24">24 months</option>
+        <option value="36">36 months</option>
+        <option value="48">48 months</option>
+        <option value="60">60 months</option>
+        <option value="72">72 months</option>
+      </select></label>
+      <label>Estimated APR (%)<input id="estimatedApr" name="estimatedApr" type="number" min="0" step="any" inputmode="decimal"><span class="help">Only if you know it &mdash; leave blank if not.</span></label>
+    </div>
     <h2>Test-Drive Appointment Request</h2>
     <label class="check"><input id="testDriveRequest" name="testDriveRequest" type="checkbox"> Test Drive Request</label>
     <span class="help">Tell us which vehicle(s) you are interested in. You may also request a test drive and specify your preferred appointment time. If you are interested in an incoming unit (not yet available), please specify.</span>
@@ -100,6 +126,11 @@ function to24h(t) {
   return ("0" + h).slice(-2) + ":" + m[2];
 }
 
+// Cash buyers don't need term/APR — hide those two fields.
+document.getElementById("paymentType").addEventListener("change", function () {
+  document.getElementById("financeOnly").style.display = this.value === "Cash" ? "none" : "";
+});
+
 function showError(msg) {
   var s = document.getElementById("status");
   s.className = "err";
@@ -138,6 +169,12 @@ document.getElementById("leadForm").addEventListener("submit", function (e) {
     testDriveDateTime: testDriveDateTime,
     vehicleOfInterest: document.getElementById("vehicleOfInterest").value,
     requestNotes: document.getElementById("requestNotes").value,
+    paymentType: document.getElementById("paymentType").value,
+    vehiclePrice: document.getElementById("vehiclePrice").value,
+    downPayment: document.getElementById("downPayment").value,
+    tradeValue: document.getElementById("tradeValue").value,
+    desiredTermMonths: document.getElementById("paymentType").value === "Cash" ? "" : document.getElementById("desiredTermMonths").value,
+    estimatedApr: document.getElementById("paymentType").value === "Cash" ? "" : document.getElementById("estimatedApr").value,
     memberId: document.getElementById("memberId").value,
     images: []
   };

@@ -11,55 +11,129 @@
 <meta name="apple-mobile-web-app-title" content="Jelliibean">
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}</script>
 <style>
-  body{font-family:Arial,Helvetica,sans-serif;background:#f4f4f4;color:#222;margin:0;padding:16px;}
-  .wrap{max-width:560px;margin:0 auto;background:#fff;border-radius:12px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,.08);}
-  .brand{font-size:28px;font-weight:bold;color:#2f9e44;text-align:center;}
+  *{box-sizing:border-box;}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#f7f8f7;color:#222;margin:0;padding:16px;}
+  .wrap{max-width:1320px;margin:0 auto;background:transparent;padding:0 2px 28px;}
+  .brand{font-size:28px;font-weight:bold;color:#2f9e44;}
   .brand span{color:#f08c00;}
-  h1{font-size:20px;text-align:center;margin:8px 0 20px;}
-  .lead{border:1px solid #ddd;border-radius:8px;padding:12px;margin:12px 0;}
-  .lead .nm{font-size:17px;font-weight:bold;}
-  .lead .row{font-size:14px;margin-top:4px;}
-  .lead .lbl{color:#666;}
-  .muted{color:#666;font-size:14px;text-align:center;}
-  input{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1px solid #ccc;border-radius:6px;margin-bottom:12px;}
-  button{width:100%;background:#f08c00;color:#fff;border:0;border-radius:8px;padding:14px;font-size:18px;font-weight:bold;cursor:pointer;}
+  h1{font-size:22px;margin:8px 0 4px;}
+  .muted{color:#666;font-size:14px;}
+  .authcard{max-width:480px;margin:24px auto;background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:28px;box-shadow:0 2px 10px rgba(0,0,0,.06);text-align:center;}
+  .authcard .brand{text-align:center;}
+  input{width:100%;padding:12px;font-size:16px;border:1px solid #ccc;border-radius:8px;margin-bottom:12px;background:#fff;}
+  button{background:#f08c00;color:#fff;border:0;border-radius:8px;padding:14px;font-size:17px;font-weight:bold;cursor:pointer;}
   button:disabled{background:#ccc;cursor:default;}
   button.green{background:#2f9e44;}
+  #loginBtn,#resetBtn,#forgotBtn,#changePwBtn{width:100%;}
   #err{color:#c00;font-size:14px;text-align:center;margin-top:12px;}
-  #pwMsg{color:#666;font-size:14px;text-align:center;}
-  .hidden{display:none;}
-  .section-title{font-size:15px;font-weight:bold;}
-  .back{display:inline-block;max-width:560px;margin:0 auto 10px;color:#2f9e44;font-size:17px;font-weight:bold;text-decoration:none;}
-  .backwrap{max-width:560px;margin:0 auto;}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;}
-  .chip{width:auto;padding:7px 12px;font-size:14px;border-radius:999px;background:#eee;color:#333;font-weight:bold;}
+  #pwMsg{color:#666;font-size:14px;}
+  .hidden{display:none !important;}
+  .section-title{font-size:16px;font-weight:bold;}
+  .back{display:inline-block;color:#2f9e44;font-size:17px;font-weight:bold;text-decoration:none;}
+  .backwrap{max-width:1280px;margin:0 auto 6px;}
+  .dashhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid #e4e7e4;border-radius:14px;padding:14px 18px;box-shadow:0 1px 3px rgba(16,24,16,.05);}
+  .dashhead .brand{font-size:24px;letter-spacing:-.02em;}
+  .dashhead .toolbar{flex:1;min-width:240px;max-width:460px;}
+  .dashhead .toolbar input{background:#f7f8f7;border-color:#dde2dd;}
+  .dashhead h1{font-size:20px;margin:1px 0;letter-spacing:-.01em;}
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0;}
+  .stat{background:#fff;border:1px solid #e4e7e4;border-top:3px solid #dfe5df;border-radius:12px;padding:13px 15px;box-shadow:0 1px 3px rgba(16,24,16,.05);}
+  .stat .lbl{font-size:12px;color:#666;text-transform:uppercase;letter-spacing:.04em;font-weight:bold;}
+  .stat .val{font-size:26px;letter-spacing:-.02em;font-weight:bold;margin-top:2px;color:#222;}
+  .stat .val.green{color:#2f9e44;} .stat .val.orange{color:#f08c00;}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 4px;}
+  .toolbar input{flex:1;min-width:220px;margin:0;}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px;}
+  .chip{width:auto;padding:7px 12px;font-size:14px;border-radius:999px;background:#f1f1f1;color:#333;font-weight:bold;}
   .chip.on{background:#2f9e44;color:#fff;}
-  .lead .top{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+  /* Pipeline board */
+  .board{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:start;}
+  .board.single{grid-template-columns:minmax(260px,420px);}
+  .col{background:#fff;border:1px solid #e4e7e4;border-radius:14px;padding:10px;min-height:140px;box-shadow:0 1px 3px rgba(16,24,16,.04);}
+  .colhead{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#3d4740;padding:7px 9px;margin:-2px -2px 10px;background:#f2f7f2;border-radius:9px;}
+  .dot{width:9px;height:9px;border-radius:50%;background:#2f9e44;flex:none;}
+  .dot.Contacted{background:#f08c00;} .dot.Working{background:#1c5fd6;} .dot.Won{background:#2f9e44;} .dot.Lost{background:#aaa;}
+  .colcount{margin-left:auto;background:#eee;color:#555;border-radius:999px;padding:1px 8px;font-size:12px;}
+  .card{background:#fff;border:1px solid #e1e6e1;border-radius:11px;padding:12px;margin-bottom:9px;box-shadow:0 1px 2px rgba(16,24,16,.05);transition:border-color .15s,box-shadow .15s;}
+  .card:hover{border-color:#bcd8c2;box-shadow:0 3px 10px rgba(16,24,16,.08);}
+  .card.selected{border-color:#2f9e44;box-shadow:0 0 0 2px #cdeeda;}
+  .leadhead{width:100%;background:transparent;color:#222;text-align:left;padding:0;font-size:15px;display:block;font-weight:normal;}
+  .cardtop{display:flex;align-items:center;gap:9px;}
+  .avatar{width:34px;height:34px;border-radius:50%;background:#2f9e44;color:#fff;font-weight:bold;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none;}
+  .avatar.c1{background:#f08c00;} .avatar.c2{background:#1c5fd6;} .avatar.c3{background:#7048c9;} .avatar.c4{background:#0ca678;}
+  .nm{font-size:15.5px;font-weight:700;line-height:1.25;letter-spacing:-.01em;}
+  .keyline{display:block;font-size:13px;color:#555;margin-top:7px;line-height:1.45;}
+  .payhint{display:inline-block;margin-top:8px;font-size:12px;font-weight:bold;background:#fff4e0;color:#e67700;border-radius:999px;padding:3px 9px;}
+  .payhint.cash{background:#e8f5e9;color:#2f9e44;}
+  .emptycol{border:1.5px dashed #ddd;border-radius:12px;padding:18px 10px;text-align:center;color:#999;font-size:13px;}
+  .swipehint{display:none;color:#888;font-size:13px;margin:0 0 8px;}
+  /* Detail panel */
+  .detailpanel{background:#fff;border:1px solid #cfdfd2;border-top:4px solid #2f9e44;border-radius:14px;padding:18px;margin:16px 0;box-shadow:0 4px 16px rgba(16,24,16,.07);}
+  .detailhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+  .detailhead .nm{font-size:20px;}
+  .closebtn{width:auto;background:#f1f1f1;color:#333;padding:8px 14px;font-size:14px;}
   .badge{font-size:12px;font-weight:bold;padding:3px 9px;border-radius:999px;background:#e8f5e9;color:#2f9e44;white-space:nowrap;}
-  .badge.Contacted{background:#fff4e0;color:#e67700;}
-  .badge.Working{background:#e7f0fe;color:#1c5fd6;}
-  .badge.Won{background:#2f9e44;color:#fff;}
-  .badge.Lost{background:#f1f1f1;color:#888;}
-  .actions{display:flex;gap:6px;margin-top:10px;}
-  .actions a{flex:1;text-align:center;padding:10px 0;border-radius:8px;background:#f08c00;color:#fff;font-weight:bold;text-decoration:none;font-size:15px;}
+  .badge.Contacted{background:#fff4e0;color:#e67700;} .badge.Working{background:#e7f0fe;color:#1c5fd6;}
+  .badge.Won{background:#2f9e44;color:#fff;} .badge.Lost{background:#f1f1f1;color:#888;}
+  .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 22px;}
+  .group{margin:12px 0;}
+  .group-title{font-size:13px;font-weight:bold;letter-spacing:.04em;text-transform:uppercase;color:#2f9e44;margin-bottom:4px;}
+  .row{font-size:14px;margin-top:4px;} .row .lbl{color:#666;}
+  .actions{display:flex;gap:6px;margin-top:12px;max-width:520px;}
+  .actions a{flex:1;text-align:center;padding:11px 0;border-radius:8px;background:#f08c00;color:#fff;font-weight:bold;text-decoration:none;font-size:15px;}
   .actions a.call{background:#2f9e44;}
-  .crmrow{display:flex;gap:6px;margin-top:10px;}
-  .crmrow select{flex:1;padding:10px;font-size:15px;border:1px solid #ccc;border-radius:6px;background:#fff;}
-  textarea{width:100%;box-sizing:border-box;padding:10px;font-size:15px;border:1px solid #ccc;border-radius:6px;margin-top:8px;font-family:Arial,Helvetica,sans-serif;}
-  .savebtn{width:auto;padding:10px 16px;font-size:15px;margin-top:8px;}
+  .crmrow{display:flex;gap:6px;margin-top:12px;max-width:520px;}
+  .crmrow select{flex:1;padding:10px;font-size:15px;border:1px solid #ccc;border-radius:8px;background:#fff;}
+  textarea{width:100%;padding:10px;font-size:15px;border:1px solid #ccc;border-radius:8px;margin-top:8px;font-family:Arial,Helvetica,sans-serif;}
+  .savebtn,.runbtn{width:auto;padding:10px 16px;font-size:15px;margin-top:10px;}
   .savemsg{font-size:13px;color:#2f9e44;margin-left:8px;}
+  /* Chart + calculator */
+  .lower{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;align-items:start;margin-top:16px;}
+  .chartcard{background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.04);}
+  .chartcard h2{font-size:18px;margin:0 0 2px;}
+  .chartcard .sub{font-size:13px;color:#666;margin:0 0 10px;}
+  .chartcard svg{width:100%;height:auto;display:block;}
+  .calc{border:2px solid #2f9e44;border-radius:14px;padding:16px;background:#f7fbf7;}
+  .calc h2{font-size:19px;margin:0 0 4px;color:#2f9e44;}
+  .calc-source{font-size:13px;color:#666;margin:0 0 12px;}
+  .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .calc label{font-size:13px;font-weight:bold;color:#444;display:block;}
+  .calc input{margin:4px 0 0;padding:10px;}
+  .termchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;}
+  .termchip{width:auto;padding:7px 12px;font-size:14px;border-radius:999px;background:#eee;color:#333;font-weight:bold;}
+  .termchip.on{background:#f08c00;color:#fff;}
+  .calc-out{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;}
+  .calc-out .box{background:#fff;border:1px solid #ddd;border-radius:8px;padding:10px;}
+  .calc-out .lbl{font-size:12px;color:#666;text-transform:uppercase;letter-spacing:.03em;}
+  .calc-out .val{font-size:18px;font-weight:bold;margin-top:2px;}
+  .calc-out .box.big{grid-column:1/-1;background:#2f9e44;color:#fff;border-color:#2f9e44;text-align:center;}
+  .calc-out .box.big .lbl{color:#e8f5e9;} .calc-out .box.big .val{font-size:30px;}
+  .calc-note{font-size:12px;color:#888;margin:10px 0 0;}
+  .pwcard{max-width:520px;margin-top:22px;border-top:1px solid #eee;padding-top:16px;}
   .pw-wrap{position:relative;}
   .pw-wrap input{padding-right:48px;}
   .pw-eye{position:absolute;right:4px;top:3px;width:40px;height:40px;padding:8px;background:transparent;color:#666;border-radius:6px;line-height:0;}
   .pw-eye svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  @media (max-width:1023px){
+    .board{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:10px;}
+    .board.single{overflow:visible;}
+    .col{flex:0 0 85%;max-width:340px;scroll-snap-align:start;}
+    .board.single .col{flex:1 1 auto;max-width:420px;}
+    .swipehint{display:block;}
+    .lower{grid-template-columns:1fr;}
+  }
+  @media (max-width:640px){
+    body{padding:10px;} .stats{grid-template-columns:1fr 1fr;} .stat:last-child{grid-column:1/-1;}
+    .calc-grid{grid-template-columns:1fr 1fr;} .authcard{padding:20px;}
+  }
 </style>
 </head>
 <body>
 <div class="backwrap"><a class="back" href="index.html">&#8249; Back</a></div>
 <div class="wrap">
-  <div class="brand">Jellii<span>bean</span></div>
-
-  <!-- Login view -->
+  <div id="authWrap" class="authcard">
+    <div class="brand">Jellii<span>bean</span></div>
+    <!-- Login view -->
   <div id="loginView">
     <h1>Log in to your dashboard</h1>
     <p id="memberHint" class="muted hidden"></p>
@@ -76,7 +150,8 @@
     </div>
   </div>
 
-  <!-- Reset password view (opened from the reset email link) -->
+  
+    <!-- Reset password view (opened from the reset email link) -->
   <div id="resetView" class="hidden">
     <h1>Set a new password</h1>
     <div class="pw-wrap"><input id="resetPw" type="password" placeholder="New password (at least 6 characters)" autocomplete="new-password"><button type="button" class="pw-eye" data-target="resetPw" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
@@ -84,20 +159,71 @@
     <p id="resetMsg" class="muted"></p>
   </div>
 
+  
+  </div>
+
   <!-- Dashboard view -->
   <div id="dashView" class="hidden">
-    <h1>Your Dashboard</h1>
-    <p id="memberLine" class="muted"></p>
-    <input id="leadSearch" type="search" placeholder="Search leads by name, phone, or email">
+    <div class="dashhead">
+      <div>
+        <div class="brand">Jellii<span>bean</span></div>
+        <h1>Opportunity pipeline</h1>
+        <p id="memberLine" class="muted" style="margin:0;"></p>
+      </div>
+    <div class="toolbar">
+      <input id="leadSearch" type="search" placeholder="Search leads by name, phone, or email">
+    </div>
+    </div>
+    <div class="stats" id="statsRow"></div>
     <div id="statusChips" class="chips"></div>
+    <p class="swipehint">Swipe sideways to see every pipeline stage &#8594;</p>
     <div id="leads"></div>
-    <hr style="border:0;border-top:1px solid #ddd;margin:20px 0;">
+    <div id="leadDetail"></div>
+    <div class="lower">
+      <div class="chartcard">
+        <h2>Leads received</h2>
+        <p class="sub">New leads by month, from your real lead dates.</p>
+        <div id="leadChart"></div>
+      </div>
+      <div class="calc" id="financeCalc">
+      <h2>Finance calculator</h2>
+      <p id="calcSource" class="calc-source">Short terms included &mdash; even under 12 months. Tap a lead to load its numbers here.</p>
+      <div class="calc-grid">
+        <label>Vehicle price ($)<input id="calcPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="20000"></label>
+        <label>Down payment ($)<input id="calcDown" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+        <label>Trade-in value ($)<input id="calcTrade" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+        <label>APR (%)<input id="calcApr" type="number" min="0" step="any" inputmode="decimal" placeholder="10"></label>
+        <label>Term (months)<input id="calcTerm" type="number" min="1" max="120" step="1" inputmode="numeric" value="12"></label>
+      </div>
+      <div class="termchips" id="termChips">
+        <button type="button" class="termchip" data-term="3">3 mo</button>
+        <button type="button" class="termchip" data-term="6">6 mo</button>
+        <button type="button" class="termchip" data-term="9">9 mo</button>
+        <button type="button" class="termchip on" data-term="12">12 mo</button>
+        <button type="button" class="termchip" data-term="24">24 mo</button>
+        <button type="button" class="termchip" data-term="36">36 mo</button>
+        <button type="button" class="termchip" data-term="48">48 mo</button>
+        <button type="button" class="termchip" data-term="60">60 mo</button>
+        <button type="button" class="termchip" data-term="72">72 mo</button>
+      </div>
+      <div class="calc-out">
+        <div class="box big"><div class="lbl">Estimated monthly payment</div><div class="val" id="calcMonthly">&mdash;</div></div>
+        <div class="box"><div class="lbl">Amount financed</div><div class="val" id="calcFinanced">&mdash;</div></div>
+        <div class="box"><div class="lbl">Total interest</div><div class="val" id="calcInterest">&mdash;</div></div>
+        <div class="box"><div class="lbl">Total cost</div><div class="val" id="calcTotal">&mdash;</div></div>
+      </div>
+      <p class="calc-note">Estimate only &mdash; taxes, fees, and final lender terms not included.</p>
+    </div>
+    </div>
+    <div class="pwcard">
     <p class="section-title">Change your password</p>
     <div id="pwMsg" class="muted"></div>
     <div class="pw-wrap"><input id="curPw" type="password" placeholder="Current password" style="margin-bottom:8px;" autocomplete="current-password"><button type="button" class="pw-eye" data-target="curPw" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
     <div class="pw-wrap"><input id="newPw" type="password" placeholder="New password (at least 6 characters)" style="margin-bottom:8px;" autocomplete="new-password"><button type="button" class="pw-eye" data-target="newPw" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
     <button id="changePwBtn" type="button" class="green">Change password</button>
     <p class="muted" style="margin-top:16px;"><a href="#" id="logoutLink">Log out</a></p>
+  </div>
+    </div>
   </div>
 </div>
 <script>
@@ -128,6 +254,7 @@ function esc(s) {
 // (e.g. after a session expires).
 function showLogin(message) {
   document.getElementById("dashView").classList.add("hidden");
+  document.getElementById("authWrap").classList.remove("hidden");
   document.getElementById("resetView").classList.add("hidden");
   document.getElementById("loginView").classList.remove("hidden");
   document.getElementById("err").textContent = message || "";
@@ -156,7 +283,56 @@ function leadRow(label, value) {
   return '<div class="row"><span class="lbl">' + esc(label) + ':</span> ' + esc(v) + "</div>";
 }
 
+function numVal(v) {
+  if (v == null || v === "") return null;
+  var n = parseFloat(String(v).replace(/[^0-9.\-]/g, ""));
+  return (isNaN(n) || n < 0) ? null : n;
+}
+
+function money(v) {
+  var n = numVal(v);
+  if (n == null) return "";
+  return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function leadGroup(title, rowsHtml) {
+  if (!rowsHtml) return "";
+  return '<div class="group"><div class="group-title">' + esc(title) + "</div>" + rowsHtml + "</div>";
+}
+
+// Standard amortization. Handles 0% APR and sub-12-month terms.
+function monthlyPayment(principal, aprPercent, termMonths) {
+  if (!(principal > 0) || !(termMonths > 0)) return 0;
+  var r = (aprPercent || 0) / 1200;
+  if (r === 0) return principal / termMonths;
+  return principal * r / (1 - Math.pow(1 + r, -termMonths));
+}
+
+function leadFinanceRows(lead) {
+  var rows = "";
+  rows += leadRow("Payment type", lead.paymentType);
+  rows += leadRow("Vehicle price", money(lead.vehiclePrice));
+  rows += leadRow("Down payment", money(lead.downPayment));
+  rows += leadRow("Trade-in value", money(lead.tradeValue));
+  var term = numVal(lead.desiredTermMonths);
+  if (term) rows += leadRow("Desired term", term + " months");
+  var apr = numVal(lead.estimatedApr);
+  if (apr != null) rows += leadRow("Estimated APR", apr + "%");
+  var price = numVal(lead.vehiclePrice);
+  if (price && term && String(lead.paymentType || "").toLowerCase() !== "cash") {
+    var principal = Math.max(price - (numVal(lead.downPayment) || 0) - (numVal(lead.tradeValue) || 0), 0);
+    if (principal > 0) rows += leadRow("Estimated monthly", money(monthlyPayment(principal, apr || 0, term)) + "/mo");
+  }
+  return rows;
+}
+
+function leadHasFinance(lead) {
+  return !!(lead.paymentType || numVal(lead.vehiclePrice) != null || numVal(lead.downPayment) != null ||
+    numVal(lead.tradeValue) != null || numVal(lead.desiredTermMonths) != null || numVal(lead.estimatedApr) != null);
+}
+
 var ALL_LEADS = [];
+var EXPANDED = {};
 var STATUS_FILTER = "All";
 var STATUSES = ["New", "Contacted", "Working", "Won", "Lost"];
 
@@ -171,54 +347,161 @@ function renderChips() {
   document.getElementById("statusChips").innerHTML = html;
 }
 
-function renderLeads() {
-  renderChips();
-  var q = (document.getElementById("leadSearch").value || "").toLowerCase();
-  var leads = ALL_LEADS.filter(function (l) {
-    if (STATUS_FILTER !== "All" && (l.status || "New") !== STATUS_FILTER) return false;
-    if (!q) return true;
-    return ((l.name || "") + " " + (l.phone || "") + " " + (l.email || "")).toLowerCase().indexOf(q) >= 0;
+function captureDraftNotes() {
+  document.querySelectorAll("#dashView [data-id]").forEach(function (card) {
+    var ta = card.querySelector(".memberNotes");
+    if (!ta) return;
+    var lead = ALL_LEADS.filter(function (l) { return String(l.id) === card.getAttribute("data-id"); })[0];
+    if (lead) lead.memberNotes = ta.value;
   });
+}
+
+var SELECTED_ID = "";
+
+function initials(name) {
+  var parts = String(name || "?").trim().split(/\s+/);
+  var s = (parts[0] || "?").charAt(0);
+  if (parts.length > 1) s += parts[parts.length - 1].charAt(0);
+  return s.toUpperCase();
+}
+function avatarClass(name) {
+  var n = 0, s = String(name || "");
+  for (var i = 0; i < s.length; i++) n += s.charCodeAt(i);
+  return "avatar c" + (n % 5);
+}
+function renderStats() {
+  var total = ALL_LEADS.length;
+  var nw = ALL_LEADS.filter(function (l) { return (l.status || "New") === "New"; }).length;
+  var won = ALL_LEADS.filter(function (l) { return l.status === "Won"; }).length;
+  var conv = total ? Math.round(won / total * 100) : 0;
+  var now = new Date();
+  var thisMonth = ALL_LEADS.filter(function (l) { var d = new Date(l.received || ""); return !isNaN(d) && d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear(); }).length;
+  document.getElementById("statsRow").innerHTML =
+    '<div class="stat"><div class="lbl">Total leads</div><div class="val">' + total + '</div></div>' +
+    '<div class="stat"><div class="lbl">New</div><div class="val orange">' + nw + '</div></div>' +
+    '<div class="stat"><div class="lbl">Won</div><div class="val green">' + won + '</div></div>' +
+    '<div class="stat"><div class="lbl">Leads this month</div><div class="val">' + thisMonth + '</div></div>' +
+    '<div class="stat"><div class="lbl">Conversion</div><div class="val">' + conv + '%</div></div>';
+}
+function renderChart() {
+  var box = document.getElementById("leadChart");
+  var counts = {}, latest = null;
+  ALL_LEADS.forEach(function (l) {
+    var d = new Date(l.received || "");
+    if (isNaN(d)) return;
+    var key = d.getFullYear() + "-" + d.getMonth();
+    counts[key] = (counts[key] || 0) + 1;
+    if (!latest || d > latest) latest = d;
+  });
+  if (!latest) {
+    box.innerHTML = '<p class="muted">No leads yet &mdash; your chart will grow as customers scan your QR code.</p>';
+    return;
+  }
+  var months = [], labels = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  for (var i = 5; i >= 0; i--) {
+    var d = new Date(latest.getFullYear(), latest.getMonth() - i, 1);
+    months.push({ label: labels[d.getMonth()], n: counts[d.getFullYear() + "-" + d.getMonth()] || 0 });
+  }
+  var max = Math.max.apply(null, months.map(function (m) { return m.n; }).concat([1]));
+  var W = 640, H = 220, padL = 34, padB = 28, padT = 16;
+  var iw = W - padL - 14, ih = H - padB - padT;
+  var pts = months.map(function (m, i) {
+    return [padL + iw * i / (months.length - 1), padT + ih - ih * m.n / max];
+  });
+  var line = pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ");
+  var area = padL + "," + (padT + ih) + " " + line + " " + (padL + iw) + "," + (padT + ih);
+  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Leads received by month">';
+  [0, 0.5, 1].forEach(function (f) {
+    var y = padT + ih - ih * f;
+    svg += '<line x1="' + padL + '" y1="' + y + '" x2="' + (padL + iw) + '" y2="' + y + '" stroke="#eee" stroke-width="1"/>';
+    svg += '<text x="' + (padL - 6) + '" y="' + (y + 4) + '" font-size="11" fill="#999" text-anchor="end">' + Math.round(max * f) + '</text>';
+  });
+  svg += '<polygon points="' + area + '" fill="#2f9e44" opacity="0.12"/>';
+  svg += '<polyline points="' + line + '" fill="none" stroke="#2f9e44" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+  pts.forEach(function (p, i) {
+    svg += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4.5" fill="#fff" stroke="#2f9e44" stroke-width="2.5"/>';
+    svg += '<text x="' + p[0] + '" y="' + (p[1] - 10) + '" font-size="12" font-weight="bold" fill="#2f9e44" text-anchor="middle">' + months[i].n + '</text>';
+    svg += '<text x="' + p[0] + '" y="' + (H - 8) + '" font-size="12" fill="#888" text-anchor="middle">' + months[i].label + '</text>';
+  });
+  svg += "</svg>";
+  box.innerHTML = svg;
+}
+function detailHtml(lead) {
+  var st = lead.status || "New";
+  var phone = (lead.phone || "").replace(/[^0-9+]/g, "");
+  var html = '<div class="detailpanel" data-id="' + esc(lead.id || "") + '">';
+  html += '<div class="detailhead"><div><span class="nm">' + esc(lead.name || "Unnamed lead") + '</span> <span class="badge ' + esc(st) + '">' + esc(st) + '</span></div>';
+  html += '<button type="button" class="closebtn">Close</button></div>';
+  html += '<div class="actions">';
+  if (phone) html += '<a class="call" href="tel:' + esc(phone) + '">Call</a><a href="sms:' + esc(phone) + '">Text</a>';
+  if (lead.email) html += '<a href="mailto:' + esc(lead.email) + '">Email</a>';
+  html += "</div><div class=\"groups\">";
+  html += leadGroup("Contact", leadRow("Phone", lead.phone) + leadRow("Email", lead.email) + leadRow("Address", lead.address) + leadRow("Received", lead.received));
+  html += leadGroup("Vehicle wanted", leadRow("Vehicle of interest", lead.vehicle) + (lead.testDrive ? leadRow("Test drive", lead.testDrive) : ""));
+  html += leadGroup("Trade-in", leadRow("Trade-in vehicle", lead.tradeIn) + leadRow("Mileage", lead.mileage) + leadRow("VIN", lead.vin) + leadRow("Trade-in value", money(lead.tradeValue)));
+  html += leadGroup("Finance / Cash", leadFinanceRows(lead));
+  html += leadGroup("Notes", leadRow("Customer notes", lead.notes) + leadRow("Request notes", lead.requestNotes));
+  html += "</div>";
+  html += '<button type="button" class="green runbtn">Run numbers in calculator</button>';
+  html += '<div class="crmrow"><select class="statusSel" aria-label="Lead status">';
+  STATUSES.forEach(function (s) { html += '<option value="' + s + '"' + (s === st ? " selected" : "") + ">" + s + "</option>"; });
+  html += "</select></div>";
+  html += '<textarea class="memberNotes" rows="2" placeholder="Your notes on this lead (only you see these)">' + esc(lead.memberNotes || "") + "</textarea>";
+  html += '<button type="button" class="green savebtn">Save notes</button><span class="savemsg"></span>';
+  html += "</div>";
+  return html;
+}
+function cardHtml(lead) {
+  var keyParts = [];
+  if (lead.vehicle) keyParts.push(lead.vehicle);
+  if (lead.phone) keyParts.push(lead.phone);
+  if (lead.received) keyParts.push(lead.received);
+  var hint = "";
+  if (lead.paymentType) {
+    var price = numVal(lead.vehiclePrice);
+    hint = '<span class="payhint' + (String(lead.paymentType).toLowerCase() === "cash" ? " cash" : "") + '">' +
+      esc(lead.paymentType) + (price ? " &middot; " + money(price) : "") + "</span>";
+  }
+  var sel = String(lead.id || "") === SELECTED_ID;
+  return '<div class="card' + (sel ? " selected" : "") + '" data-id="' + esc(lead.id || "") + '">' +
+    '<button type="button" class="leadhead" aria-expanded="' + (sel ? "true" : "false") + '">' +
+    '<span class="cardtop"><span class="' + avatarClass(lead.name) + '">' + esc(initials(lead.name)) + '</span>' +
+    '<span class="nm">' + esc(lead.name || "Unnamed lead") + "</span></span>" +
+    (keyParts.length ? '<span class="keyline">' + esc(keyParts.join(" · ")) + "</span>" : "") +
+    hint + "</button></div>";
+}
+function renderLeads() {
+  captureDraftNotes();
+  renderChips();
+  renderStats();
+  renderChart();
+  var q = (document.getElementById("leadSearch").value || "").toLowerCase();
   var box = document.getElementById("leads");
+  var detailBox = document.getElementById("leadDetail");
   if (!ALL_LEADS.length) {
     box.innerHTML = '<p class="muted">No leads yet. Give your QR code to a customer and their details will show up here.</p>';
+    detailBox.innerHTML = "";
     return;
   }
-  if (!leads.length) {
-    box.innerHTML = '<p class="muted">No leads match. Try another filter or search.</p>';
-    return;
-  }
-  var html = "";
-  leads.forEach(function (lead) {
-    var st = lead.status || "New";
-    html += '<div class="lead" data-id="' + esc(lead.id || "") + '">';
-    html += '<div class="top"><div class="nm">' + esc(lead.name || "Unnamed lead") + '</div><span class="badge ' + esc(st) + '">' + esc(st) + "</span></div>";
-    html += leadRow("Phone", lead.phone);
-    html += leadRow("Email", lead.email);
-    html += leadRow("Address", lead.address);
-    html += leadRow("Vehicle of interest", lead.vehicle);
-    html += leadRow("Trade-in vehicle", lead.tradeIn);
-    html += leadRow("Mileage", lead.mileage);
-    html += leadRow("VIN", lead.vin);
-    if (lead.testDrive) html += leadRow("Test drive", lead.testDrive);
-    html += leadRow("Customer notes", lead.notes);
-    html += leadRow("Request notes", lead.requestNotes);
-    html += leadRow("Received", lead.received);
-    var phone = (lead.phone || "").replace(/[^0-9+]/g, "");
-    html += '<div class="actions">';
-    if (phone) html += '<a class="call" href="tel:' + esc(phone) + '">Call</a><a href="sms:' + esc(phone) + '">Text</a>';
-    if (lead.email) html += '<a href="mailto:' + esc(lead.email) + '">Email</a>';
-    html += "</div>";
-    html += '<div class="crmrow"><select class="statusSel" aria-label="Lead status">';
-    STATUSES.forEach(function (s) {
-      html += '<option value="' + s + '"' + (s === st ? " selected" : "") + ">" + s + "</option>";
+  var shown = STATUS_FILTER === "All" ? STATUSES : [STATUS_FILTER];
+  var anyVisible = false;
+  var html = '<div class="board' + (shown.length === 1 ? " single" : "") + '">';
+  shown.forEach(function (st) {
+    var colLeads = ALL_LEADS.filter(function (l) {
+      if ((l.status || "New") !== st) return false;
+      if (!q) return true;
+      return ((l.name || "") + " " + (l.phone || "") + " " + (l.email || "")).toLowerCase().indexOf(q) >= 0;
     });
-    html += "</select></div>";
-    html += '<textarea class="memberNotes" rows="2" placeholder="Your notes on this lead (only you see these)">' + esc(lead.memberNotes || "") + "</textarea>";
-    html += '<button type="button" class="green savebtn">Save notes</button><span class="savemsg"></span>';
+    if (colLeads.length) anyVisible = true;
+    html += '<div class="col"><div class="colhead"><span class="dot ' + st + '"></span>' + st +
+      '<span class="colcount">' + colLeads.length + "</span></div>";
+    html += colLeads.length ? colLeads.map(cardHtml).join("") : '<div class="emptycol">No leads here yet</div>';
     html += "</div>";
   });
-  box.innerHTML = html;
+  html += "</div>";
+  box.innerHTML = anyVisible ? html : '<p class="muted">No leads match. Try another filter or search.</p>' + html;
+  var sel = ALL_LEADS.filter(function (l) { return String(l.id || "") === SELECTED_ID; })[0];
+  detailBox.innerHTML = sel ? detailHtml(sel) : "";
 }
 
 function renderDashboard(data) {
@@ -232,7 +515,7 @@ function renderDashboard(data) {
   document.getElementById("memberLine").innerHTML = line;
   ALL_LEADS = data.leads || [];
   renderLeads();
-  document.getElementById("loginView").classList.add("hidden");
+  document.getElementById("authWrap").classList.add("hidden");
   document.getElementById("dashView").classList.remove("hidden");
 }
 
@@ -245,9 +528,9 @@ document.getElementById("statusChips").addEventListener("click", function (e) {
 
 document.getElementById("leadSearch").addEventListener("input", renderLeads);
 
-document.getElementById("leads").addEventListener("change", function (e) {
+document.getElementById("dashView").addEventListener("change", function (e) {
   if (!e.target.classList.contains("statusSel")) return;
-  var card = e.target.closest(".lead");
+  var card = e.target.closest("[data-id]");
   var leadId = card.getAttribute("data-id");
   var status = e.target.value;
   var lead = ALL_LEADS.filter(function (l) { return l.id === leadId; })[0];
@@ -257,9 +540,52 @@ document.getElementById("leads").addEventListener("change", function (e) {
     .catch(function () { renderLeads(); });
 });
 
-document.getElementById("leads").addEventListener("click", function (e) {
+function findLead(card) {
+  if (!card) return null;
+  return ALL_LEADS.filter(function (l) { return String(l.id) === card.getAttribute("data-id"); })[0] || null;
+}
+
+function prefillCalculator(lead, scroll) {
+  if (!lead) return;
+  var filled = false;
+  [["calcPrice", lead.vehiclePrice], ["calcDown", lead.downPayment], ["calcTrade", lead.tradeValue],
+   ["calcApr", lead.estimatedApr], ["calcTerm", lead.desiredTermMonths]].forEach(function (pair) {
+    var n = numVal(pair[1]);
+    if (n != null) { document.getElementById(pair[0]).value = n; filled = true; }
+  });
+  document.getElementById("calcSource").textContent = filled
+    ? "Loaded from " + (lead.name || "this lead") + " — adjust any number to re-run it."
+    : "No finance numbers on " + (lead.name || "this lead") + " yet — enter them here.";
+  updateCalc();
+  if (scroll) document.getElementById("financeCalc").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+document.getElementById("dashView").addEventListener("click", function (e) {
+  var card = e.target.closest("[data-id]");
+  if (e.target.closest(".closebtn")) {
+    SELECTED_ID = "";
+    renderLeads();
+    return;
+  }
+  if (e.target.closest(".leadhead")) {
+    if (!card) return;
+    var id = card.getAttribute("data-id");
+    var nowOpen = SELECTED_ID !== String(id);
+    SELECTED_ID = nowOpen ? String(id) : "";
+    renderLeads();
+    if (nowOpen) {
+      var lead = findLead(card);
+      if (lead && leadHasFinance(lead)) prefillCalculator(lead, false);
+      var panel = document.getElementById("leadDetail");
+      if (panel && window.innerWidth < 1024) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    return;
+  }
+  if (e.target.classList.contains("runbtn")) {
+    prefillCalculator(findLead(card), true);
+    return;
+  }
   if (!e.target.classList.contains("savebtn")) return;
-  var card = e.target.closest(".lead");
   var leadId = card.getAttribute("data-id");
   var notes = card.querySelector(".memberNotes").value;
   var msg = card.querySelector(".savemsg");
@@ -276,6 +602,50 @@ document.getElementById("leads").addEventListener("click", function (e) {
     })
     .catch(function () { msg.textContent = "Could not save. Try again."; });
 });
+
+// ---------- Finance calculator ----------
+function calcNum(id) {
+  var n = parseFloat(document.getElementById(id).value);
+  return (isNaN(n) || n < 0) ? 0 : n;
+}
+
+function updateCalc() {
+  var price = calcNum("calcPrice");
+  var down = calcNum("calcDown");
+  var trade = calcNum("calcTrade");
+  var apr = calcNum("calcApr");
+  var term = Math.round(calcNum("calcTerm"));
+  document.querySelectorAll("#termChips .termchip").forEach(function (chip) {
+    chip.classList.toggle("on", parseInt(chip.getAttribute("data-term"), 10) === term);
+  });
+  var dash = "\u2014";
+  if (!(price > 0) || !(term > 0)) {
+    document.getElementById("calcMonthly").textContent = dash;
+    document.getElementById("calcFinanced").textContent = dash;
+    document.getElementById("calcInterest").textContent = dash;
+    document.getElementById("calcTotal").textContent = dash;
+    return;
+  }
+  var principal = Math.max(price - down - trade, 0);
+  var monthly = monthlyPayment(principal, apr, term);
+  var totalPayments = monthly * term;
+  var interest = Math.max(totalPayments - principal, 0);
+  document.getElementById("calcMonthly").textContent = money(monthly) + "/mo";
+  document.getElementById("calcFinanced").textContent = money(principal);
+  document.getElementById("calcInterest").textContent = money(interest);
+  document.getElementById("calcTotal").textContent = money(down + trade + totalPayments);
+}
+
+["calcPrice", "calcDown", "calcTrade", "calcApr", "calcTerm"].forEach(function (id) {
+  document.getElementById(id).addEventListener("input", updateCalc);
+});
+document.getElementById("termChips").addEventListener("click", function (e) {
+  var chip = e.target.closest(".termchip");
+  if (!chip) return;
+  document.getElementById("calcTerm").value = chip.getAttribute("data-term");
+  updateCalc();
+});
+updateCalc();
 
 function loadDashboard() {
   var token = sessionStorage.getItem(TOKEN_KEY);
