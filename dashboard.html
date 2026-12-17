@@ -263,7 +263,7 @@
         <button type="button" class="termchip" data-term="84">84 mo</button>
       </div>
       <div class="calc-out">
-        <div class="box big"><div class="lbl">Estimated monthly payment</div><div class="val" id="calcMonthly">&mdash;</div></div>
+        <div class="box big"><div class="lbl" id="calcMonthlyLbl">Estimated monthly payment</div><div class="val" id="calcMonthly">&mdash;</div></div>
         <div class="box"><div class="lbl">Amount financed</div><div class="val" id="calcFinanced">&mdash;</div></div>
         <div class="box"><div class="lbl">Total interest</div><div class="val" id="calcInterest">&mdash;</div></div>
         <div class="box"><div class="lbl">Total cost</div><div class="val" id="calcTotal">&mdash;</div></div>
@@ -723,7 +723,9 @@ function updateCalc() {
   }
   var totalPayments = monthly * term;
   var interest = Math.max(totalPayments - principal, 0);
-  document.getElementById("calcMonthly").textContent = money(monthly) + "/mo";
+  var payTypeNow = document.getElementById("quotePayType").value;
+  document.getElementById("calcMonthlyLbl").textContent = payTypeNow === "Cash" ? "Cash due" : (payTypeNow === "Lease" ? "Estimated lease payment" : "Estimated monthly payment");
+  document.getElementById("calcMonthly").textContent = payTypeNow === "Cash" ? money(principal) : money(monthly) + "/mo";
   document.getElementById("calcFinanced").textContent = money(principal);
   document.getElementById("calcInterest").textContent = money(interest);
   document.getElementById("calcTotal").textContent = money(down + trade + totalPayments);
