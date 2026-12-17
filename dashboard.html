@@ -129,10 +129,10 @@
   .deal-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;}
   .deal-btns button{border:0;border-radius:8px;padding:12px 6px;font:inherit;font-weight:bold;cursor:pointer;background:#2f9e44;color:#fff;}
   .deal-btns .alt{background:#eee;color:#222;}
-  .sig-panel{margin-top:16px;border-top:2px solid #eee;padding-top:14px;}
-  .sig-panel canvas{width:100%;height:90px;box-sizing:border-box;border:2px dashed #bbb;border-radius:10px;touch-action:none;background:#fff;}
+  .sig-panel{margin-top:10px;border-top:1px solid #eee;padding-top:8px;font-size:13px;}
+  .sig-panel canvas{width:100%;height:55px;box-sizing:border-box;border:2px dashed #bbb;border-radius:10px;touch-action:none;background:#fff;}
   .sig-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
-  .sig-row input{padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit;width:100%;box-sizing:border-box;}
+  .sig-row input{padding:6px 8px;font-size:13px;border:1px solid #ccc;border-radius:8px;font:inherit;width:100%;box-sizing:border-box;}
   @media print{body>*{display:none!important;} .deal-overlay{display:flex!important;position:static;background:#fff;padding:0;} .deal-btns{display:none!important;}}
   .saved-quote{background:#fff;border:1px solid #e4e7e4;border-radius:8px;padding:9px 10px;margin-top:8px;font-size:13px;}
   .saved-quote b{display:block;font-size:14px;}
@@ -921,6 +921,7 @@ function dealSheetHtml(q) {
     '<div class="sig-panel"><b>Dealer signature</b> <span style="color:#888;font-size:13px;">(dealer signs on printed form)</span>' +
     '<div class="sig-row" style="margin-top:26px;border-top:1px solid #999;padding-top:8px;"><input id="sellerSigName" type="text" placeholder="Dealer printed name" value="' + esc(MEMBER_NAME || "") + '">' +
     '<input id="sellerSigDate" type="text" value="' + today + '" aria-label="Dealer date"></div></div>' +
+    '<p style="color:#888;font-size:9px;line-height:1.45;margin-top:12px;">Fine print: This deal sheet is an estimate for discussion purposes only and is not a contract, credit approval, or commitment to lend. All figures are subject to credit approval, lender verification, vehicle availability, and final dealer/lender documentation. Taxes, title, license, registration, dealer/documentary fees, optional products, and insurance are not included unless itemized in writing. Monthly payment, APR, term, amount financed, trade-in allowance, and residual value may change based on final credit tier, lender program, taxes and fees, and vehicle appraisal. Trade-in value is subject to physical inspection and payoff verification; any negative equity may be added to the amount financed. Lease figures, if shown, are subject to mileage limits, wear-and-tear standards, disposition/acquisition fees, and lender approval. Cash figures are subject to funds verification. Customer and co-signer signatures below acknowledge receipt and acceptance of these estimated terms only; the binding terms are those in the final retail installment contract, lease agreement, or buyer\u2019s order signed at delivery. Please review all final documents carefully before signing.</p>' +
     '<div class="deal-btns"><button type="button" id="dealShareBtn">Share sheet</button>' +
      '<button type="button" id="dealPdfBtn">Download PDF</button>' +
     '<button type="button" id="dealPrintBtn">Print</button>' +
