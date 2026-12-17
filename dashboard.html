@@ -838,10 +838,20 @@ function renderSavedQuotes() {
     ? '<p class="section-title" style="margin-top:14px;">Saved quotes</p>' + list.map(function (q, i) {
         return '<div class="saved-quote"><b>' + esc(q.name || "Customer") + (q.vehicle ? " \u2014 " + esc(q.vehicle) : "") + "</b>" +
           esc(q.monthly ? money(q.monthly) + "/mo \u00b7 " + q.term + " mo" : "") + " \u00b7 " + esc(q.savedAt || "") +
-          ' <a href="#" data-loadquote="' + i + '">Load</a></div>';
+          ' <a href="#" data-loadquote="' + i + '">Load</a> <a href="#" data-delquote="' + i + '" style="color:#c0392b;">Delete</a></div>';
       }).join("") : "";
 }
 document.getElementById("savedQuotes").addEventListener("click", function (e) {
+  var d = e.target.closest("[data-delquote]");
+  if (d) {
+    e.preventDefault();
+    var dl = savedQuotes();
+    dl.splice(parseInt(d.getAttribute("data-delquote"), 10), 1);
+    localStorage.setItem("jbQuotes", JSON.stringify(dl));
+    renderSavedQuotes();
+    document.getElementById("quoteMsg").textContent = "Quote deleted.";
+    return;
+  }
   var a = e.target.closest("[data-loadquote]"); if (!a) return;
   e.preventDefault();
   var q = savedQuotes()[parseInt(a.getAttribute("data-loadquote"), 10)]; if (!q) return;
