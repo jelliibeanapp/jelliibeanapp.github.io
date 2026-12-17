@@ -837,7 +837,7 @@ function quoteText(q) {
   }
   L.push("");
   L.push("Everything above is plain and clear for both of us - no surprises. Estimate only: taxes, fees, and final lender terms are not included.");
-  if (q.testDate) L.push("Test drive: " + q.testDate + (q.testTime ? " at " + q.testTime : ""));
+  if (q.testDate) L.push("TEST DRIVE: " + q.testDate + (q.testTime ? " at " + q.testTime : ""));
   L.push("");
   L.push("Ready to move forward? Sign the deal sheet and send it back, and we can arrange delivery of your vehicle.");
   L.push("");
@@ -847,7 +847,7 @@ function quoteText(q) {
 function updateQuote() {
   var q = quoteVals();
   var preview = (q.name || q.vehicle || q.monthly) ? quoteText(q) : "Add customer + vehicle, then run the numbers \u2014 your quote builds here.";
-  document.getElementById("quotePreview").innerHTML = esc(preview).replace(/^(Test drive:.*)$/m, '<b style="font-size:16px;">$1</b>');
+  document.getElementById("quotePreview").innerHTML = esc(preview).replace(/^(TEST DRIVE:.*)$/m, '<b style="font-size:16px;">$1</b>');
   var body = encodeURIComponent(quoteText(q));
   document.getElementById("quoteTextBtn").href = "sms:" + q.phone.replace(/[^0-9+]/g, "") + "?&body=" + body;
   document.getElementById("quoteEmailBtn").href = "mailto:" + encodeURIComponent(q.email) +
