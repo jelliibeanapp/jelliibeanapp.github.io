@@ -109,6 +109,15 @@
   .calc-out .box.big{grid-column:1/-1;background:#2f9e44;color:#fff;border-color:#2f9e44;text-align:center;}
   .calc-out .box.big .lbl{color:#e8f5e9;} .calc-out .box.big .val{font-size:30px;}
   .calc-note{font-size:12px;color:#888;margin:10px 0 0;}
+  .quote-head{background:#fff;border:1px solid #d7e8d7;border-radius:10px;padding:10px;margin-bottom:12px;}
+  .quote-head .calc-grid{margin-bottom:0;}
+  .quote-vehicle{grid-column:1/-1;}
+  .quote-preview{background:#fff;border:1px dashed #b9d8b9;border-radius:8px;padding:10px;font-size:14px;margin-top:12px;white-space:pre-line;}
+  .quote-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px;}
+  .quote-btns button,.quote-btns a{border:0;border-radius:8px;padding:11px 6px;font:inherit;font-weight:bold;text-align:center;text-decoration:none;cursor:pointer;}
+  .q-save{background:#2f9e44;color:#fff;} .q-text{background:#f08c00;color:#fff;} .q-email{background:#1971c2;color:#fff;}
+  .saved-quote{background:#fff;border:1px solid #e4e7e4;border-radius:8px;padding:9px 10px;margin-top:8px;font-size:13px;}
+  .saved-quote b{display:block;font-size:14px;}
   .pwcard{max-width:520px;margin-top:22px;border-top:1px solid #eee;padding-top:16px;}
   .pw-wrap{position:relative;}
   .pw-wrap input{padding-right:48px;}
@@ -188,6 +197,14 @@
       <div class="calc" id="financeCalc">
       <h2>Finance calculator</h2>
       <p id="calcSource" class="calc-source">Short terms included &mdash; even under 12 months. Tap a lead to load its numbers here.</p>
+      <div class="quote-head">
+        <div class="calc-grid">
+          <label>Customer name<input id="quoteName" type="text" placeholder="Customer name" autocomplete="off"></label>
+          <label>Phone<input id="quotePhone" type="tel" placeholder="555-010-0000" autocomplete="off"></label>
+          <label class="quote-vehicle">Vehicle wanted<input id="quoteVehicle" type="text" placeholder="2024 Ford F-150 XLT, stock # / VIN" autocomplete="off"></label>
+          <label>Email<input id="quoteEmail" type="email" placeholder="customer@email.com" autocomplete="off"></label>
+        </div>
+      </div>
       <div class="calc-grid">
         <label>Vehicle price ($)<input id="calcPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="20000"></label>
         <label>Down payment ($)<input id="calcDown" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
@@ -213,6 +230,14 @@
         <div class="box"><div class="lbl">Total interest</div><div class="val" id="calcInterest">&mdash;</div></div>
         <div class="box"><div class="lbl">Total cost</div><div class="val" id="calcTotal">&mdash;</div></div>
       </div>
+      <div class="quote-preview" id="quotePreview">Add customer + vehicle, then run the numbers &mdash; your quote builds here.</div>
+      <div class="quote-btns">
+        <button type="button" class="q-save" id="quoteSaveBtn">Save quote</button>
+        <a class="q-text" id="quoteTextBtn" href="#">Text quote</a>
+        <a class="q-email" id="quoteEmailBtn" href="#">Email quote</a>
+      </div>
+      <div id="quoteMsg" class="muted" style="margin-top:8px;"></div>
+      <div id="savedQuotes"></div>
       <p class="calc-note">Estimate only &mdash; taxes, fees, and final lender terms not included.</p>
     </div>
     </div>
@@ -566,10 +591,14 @@ function prefillCalculator(lead, scroll) {
     var n = numVal(pair[1]);
     if (n != null) { document.getElementById(pair[0]).value = n; filled = true; }
   });
+  document.getElementById("quoteName").value = lead.name || "";
+  document.getElementById("quoteVehicle").value = lead.vehicle || "";
+  document.getElementById("quotePhone").value = lead.phone || "";
+  document.getElementById("quoteEmail").value = lead.email || "";
   document.getElementById("calcSource").textContent = filled
     ? "Loaded from " + (lead.name || "this lead") + " — adjust any number to re-run it."
     : "No finance numbers on " + (lead.name || "this lead") + " yet — enter them here.";
-  updateCalc();
+  updateCalc(); updateQuote();
   if (scroll) document.getElementById("financeCalc").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -659,6 +688,88 @@ document.getElementById("termChips").addEventListener("click", function (e) {
   updateCalc();
 });
 updateCalc();
+
+// ---------- Quote slot ----------
+function quoteVals() {
+  var price = calcNum("calcPrice"), down = calcNum("calcDown"), trade = calcNum("calcTrade");
+  var apr = calcNum("calcApr"), term = Math.round(calcNum("calcTerm"));
+  var principal = Math.max(price - down - trade, 0);
+  var monthly = (price > 0 && term > 0) ? monthlyPayment(principal, apr, term) : 0;
+  return { name: document.getElementById("quoteName").value.trim(),
+    vehicle: document.getElementById("quoteVehicle").value.trim(),
+    phone: document.getElementById("quotePhone").value.trim(),
+    email: document.getElementById("quoteEmail").value.trim(),
+    price: price, down: down, trade: trade, apr: apr, term: term,
+    principal: principal, monthly: monthly };
+}
+function quoteText(q) {
+  var lines = [];
+  lines.push("Hi " + (q.name || "there") + ", here is your Jelliibean quote" + (q.vehicle ? " on the " + q.vehicle : "") + ":");
+  if (q.price) lines.push("Vehicle price: " + money(q.price));
+  if (q.down) lines.push("Down payment: " + money(q.down));
+  if (q.trade) lines.push("Trade-in value: " + money(q.trade));
+  if (q.principal) lines.push("Amount financed: " + money(q.principal));
+  if (q.monthly) lines.push("Estimated payment: " + money(q.monthly) + "/mo for " + q.term + " months" + (q.apr ? " at " + q.apr + "% APR" : ""));
+  lines.push("Estimate only - taxes, fees, and final lender terms not included.");
+  return lines.join("\n");
+}
+function updateQuote() {
+  var q = quoteVals();
+  document.getElementById("quotePreview").textContent = (q.name || q.vehicle || q.monthly)
+    ? quoteText(q) : "Add customer + vehicle, then run the numbers \u2014 your quote builds here.";
+  var body = encodeURIComponent(quoteText(q));
+  document.getElementById("quoteTextBtn").href = "sms:" + q.phone.replace(/[^0-9+]/g, "") + "?&body=" + body;
+  document.getElementById("quoteEmailBtn").href = "mailto:" + encodeURIComponent(q.email) +
+    "?subject=" + encodeURIComponent("Your vehicle quote" + (q.vehicle ? " - " + q.vehicle : "")) + "&body=" + body;
+}
+["quoteName", "quoteVehicle", "quotePhone", "quoteEmail", "calcPrice", "calcDown", "calcTrade", "calcApr", "calcTerm"].forEach(function (id) {
+  document.getElementById(id).addEventListener("input", updateQuote);
+});
+document.getElementById("termChips").addEventListener("click", updateQuote);
+function savedQuotes() { try { return JSON.parse(localStorage.getItem("jbQuotes") || "[]"); } catch (e) { return []; } }
+function renderSavedQuotes() {
+  var list = savedQuotes();
+  document.getElementById("savedQuotes").innerHTML = list.length
+    ? '<p class="section-title" style="margin-top:14px;">Saved quotes</p>' + list.map(function (q, i) {
+        return '<div class="saved-quote"><b>' + esc(q.name || "Customer") + (q.vehicle ? " \u2014 " + esc(q.vehicle) : "") + "</b>" +
+          esc(q.monthly ? money(q.monthly) + "/mo \u00b7 " + q.term + " mo" : "") + " \u00b7 " + esc(q.savedAt || "") +
+          ' <a href="#" data-loadquote="' + i + '">Load</a></div>';
+      }).join("") : "";
+}
+document.getElementById("savedQuotes").addEventListener("click", function (e) {
+  var a = e.target.closest("[data-loadquote]"); if (!a) return;
+  e.preventDefault();
+  var q = savedQuotes()[parseInt(a.getAttribute("data-loadquote"), 10)]; if (!q) return;
+  document.getElementById("quoteName").value = q.name || "";
+  document.getElementById("quoteVehicle").value = q.vehicle || "";
+  document.getElementById("quotePhone").value = q.phone || "";
+  document.getElementById("quoteEmail").value = q.email || "";
+  [["calcPrice", q.price], ["calcDown", q.down], ["calcTrade", q.trade], ["calcApr", q.apr], ["calcTerm", q.term]].forEach(function (pr) {
+    document.getElementById(pr[0]).value = pr[1] || "";
+  });
+  updateCalc(); updateQuote();
+});
+document.getElementById("quoteSaveBtn").addEventListener("click", function () {
+  var q = quoteVals();
+  var msg = document.getElementById("quoteMsg");
+  if (!q.name && !q.vehicle) { msg.textContent = "Add a customer name or vehicle first."; return; }
+  q.savedAt = new Date().toLocaleDateString();
+  var list = savedQuotes(); list.unshift(q);
+  localStorage.setItem("jbQuotes", JSON.stringify(list.slice(0, 30)));
+  renderSavedQuotes();
+  var lead = ALL_LEADS.filter(function (l) { return String(l.id || "") === SELECTED_ID; })[0];
+  if (lead) {
+    var notes = ((lead.memberNotes || "") + "\nQUOTE " + q.savedAt + ": " + quoteText(q).replace(/\n/g, " | ")).trim();
+    apiCall({ action: "updateLead", token: sessionStorage.getItem(TOKEN_KEY) || "", leadId: lead.id, memberNotes: notes })
+      .then(function (res) {
+        if (res && res.ok) { lead.memberNotes = notes; msg.textContent = "Quote saved with " + (lead.name || "the customer") + "."; }
+        else msg.textContent = "Quote saved on this device.";
+      }).catch(function () { msg.textContent = "Quote saved on this device."; });
+  } else {
+    msg.textContent = "Quote saved. Tap Text quote or Email quote to send it.";
+  }
+});
+renderSavedQuotes(); updateQuote();
 
 function loadDashboard() {
   var token = sessionStorage.getItem(TOKEN_KEY);
