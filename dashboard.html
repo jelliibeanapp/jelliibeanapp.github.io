@@ -37,7 +37,7 @@
   .dashhead .toolbar input{background:#f7f8f7;border-color:#dde2dd;}
   .dashhead h1{font-size:20px;margin:1px 0;letter-spacing:-.01em;}
   .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0;}
-  .stat{background:#fff;border:1px solid #e4e7e4;border-top:3px solid #dfe5df;border-radius:12px;padding:13px 15px;box-shadow:0 1px 3px rgba(16,24,16,.05);}
+  .stat{font:inherit;text-align:left;cursor:pointer;background:#fff;border:1px solid #e4e7e4;border-top:3px solid #dfe5df;border-radius:12px;padding:13px 15px;box-shadow:0 1px 3px rgba(16,24,16,.05);}
   .stat .lbl{font-size:12px;color:#666;text-transform:uppercase;letter-spacing:.04em;font-weight:bold;}
   .stat .val{font-size:26px;letter-spacing:-.02em;font-weight:bold;margin-top:2px;color:#222;}
   .stat .val.green{color:#2f9e44;} .stat .val.orange{color:#f08c00;}
@@ -335,6 +335,7 @@ function leadHasFinance(lead) {
 var ALL_LEADS = [];
 var EXPANDED = {};
 var STATUS_FILTER = "All";
+var MONTH_FILTER = false;
 var STATUSES = ["New", "Contacted", "Working", "Won", "Lost"];
 
 function renderChips() {
@@ -378,11 +379,11 @@ function renderStats() {
   var now = new Date();
   var thisMonth = ALL_LEADS.filter(function (l) { var d = new Date(l.received || ""); return !isNaN(d) && d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear(); }).length;
   document.getElementById("statsRow").innerHTML =
-    '<div class="stat"><div class="lbl">Total leads</div><div class="val">' + total + '</div></div>' +
-    '<div class="stat"><div class="lbl">New</div><div class="val orange">' + nw + '</div></div>' +
-    '<div class="stat"><div class="lbl">Won</div><div class="val green">' + won + '</div></div>' +
-    '<div class="stat"><div class="lbl">Leads this month</div><div class="val">' + thisMonth + '</div></div>' +
-    '<div class="stat"><div class="lbl">Conversion</div><div class="val">' + conv + '%</div></div>';
+    '<button type="button" class="stat" data-stat="All"><div class="lbl">Total leads</div><div class="val">' + total + '</div></button>' +
+    '<button type="button" class="stat" data-stat="New"><div class="lbl">New</div><div class="val orange">' + nw + '</div></button>' +
+    '<button type="button" class="stat" data-stat="Won"><div class="lbl">Won</div><div class="val green">' + won + '</div></button>' +
+    '<button type="button" class="stat" data-stat="Month"><div class="lbl">Leads this month</div><div class="val">' + thisMonth + '</div></button>' +
+    '<button type="button" class="stat" data-stat="Won"><div class="lbl">Conversion</div><div class="val">' + conv + '%</div></button>';
 }
 function renderChart() {
   var box = document.getElementById("leadChart");
@@ -490,6 +491,7 @@ function renderLeads() {
   shown.forEach(function (st) {
     var colLeads = ALL_LEADS.filter(function (l) {
       if ((l.status || "New") !== st) return false;
+      if (MONTH_FILTER) { var md = new Date(l.received || ""), mn = new Date(); if (isNaN(md) || md.getMonth() !== mn.getMonth() || md.getFullYear() !== mn.getFullYear()) return false; }
       if (!q) return true;
       return ((l.name || "") + " " + (l.phone || "") + " " + (l.email || "")).toLowerCase().indexOf(q) >= 0;
     });
@@ -524,7 +526,17 @@ document.getElementById("statusChips").addEventListener("click", function (e) {
   var btn = e.target.closest(".chip");
   if (!btn) return;
   STATUS_FILTER = btn.getAttribute("data-status");
+  MONTH_FILTER = false;
   renderLeads();
+});
+document.getElementById("statsRow").addEventListener("click", function (e) {
+  var btn = e.target.closest("[data-stat]");
+  if (!btn) return;
+  var v = btn.getAttribute("data-stat");
+  if (v === "Month") { STATUS_FILTER = "All"; MONTH_FILTER = true; }
+  else { STATUS_FILTER = v; MONTH_FILTER = false; }
+  renderLeads();
+  document.getElementById("statusChips").scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
 document.getElementById("leadSearch").addEventListener("input", renderLeads);
