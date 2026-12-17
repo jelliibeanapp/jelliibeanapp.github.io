@@ -251,6 +251,8 @@
         <label>Vehicle price ($)<input id="calcPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="20000"></label>
         <label>Down payment ($)<input id="calcDown" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
         <label>Trade-in value ($)<input id="calcTrade" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+        <label>ZIP code (for tax)<input id="calcZip" type="text" inputmode="numeric" maxlength="5" placeholder="98467"></label>
+        <label>Sales tax (%)<input id="calcTax" type="number" min="0" step="any" inputmode="decimal" placeholder="10.1"></label>
         <label>APR (%)<input id="calcApr" type="number" min="0" step="any" inputmode="decimal" placeholder="10"></label>
         <label>Lease residual value ($)<input id="calcResidual" type="number" min="0" step="any" inputmode="decimal" placeholder="Lease only"></label>
         <label>Term (months)<input id="calcTerm" type="number" min="1" max="120" step="1" inputmode="numeric" value="12"></label>
@@ -712,6 +714,7 @@ function updateCalc() {
   var down = calcNum("calcDown");
   var trade = calcNum("calcTrade");
   var apr = calcNum("calcApr");
+  var taxRate = calcNum("calcTax");
   var term = Math.round(calcNum("calcTerm"));
   document.querySelectorAll("#termChips .termchip").forEach(function (chip) {
     chip.classList.toggle("on", parseInt(chip.getAttribute("data-term"), 10) === term);
@@ -724,7 +727,8 @@ function updateCalc() {
     document.getElementById("calcTotal").textContent = dash;
     return;
   }
-  var principal = Math.max(price - down - trade, 0);
+  var tax = Math.max(price - trade, 0) * taxRate / 100;
+  var principal = Math.max(price + tax - down - trade, 0);
   var monthly = monthlyPayment(principal, apr, term);
   if (document.getElementById("quotePayType").value === "Lease") {
     var residual = calcNum("calcResidual");
@@ -740,7 +744,7 @@ function updateCalc() {
   document.getElementById("calcTotal").textContent = money(down + trade + totalPayments);
 }
 
-["calcPrice", "calcDown", "calcTrade", "calcApr", "calcTerm", "calcResidual"].forEach(function (id) {
+["calcPrice", "calcDown", "calcTrade", "calcApr", "calcTerm", "calcResidual", "calcTax"].forEach(function (id) {
   document.getElementById(id).addEventListener("input", updateCalc);
 });
 document.getElementById("termChips").addEventListener("click", function (e) {
@@ -750,18 +754,35 @@ document.getElementById("termChips").addEventListener("click", function (e) {
   updateCalc();
 });
 updateCalc();
+document.getElementById("calcZip").addEventListener("input", function () {
+  var zip = this.value.replace(/\D/g, "");
+  if (zip.length !== 5) return;
+  fetch("https://webgis.dor.wa.gov/webapi/AddressRates.aspx?output=json&addr=&city=&zip=" + zip)
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (d && d.Rate) {
+        document.getElementById("calcTax").value = (parseFloat(d.Rate) * 100).toFixed(2);
+        document.getElementById("calcSource").textContent = "Sales tax for ZIP " + zip + (d["City Name"] ? " (" + d["City Name"] + ")" : "") + ": " + (parseFloat(d.Rate) * 100).toFixed(2) + "% \u2014 WA Dept. of Revenue. You can still edit the rate.";
+        updateCalc(); updateQuote();
+      }
+    }).catch(function () {
+      document.getElementById("calcSource").textContent = "Could not look up that ZIP \u2014 enter the sales tax rate manually.";
+    });
+});
 
 // ---------- Quote slot ----------
 function quoteVals() {
   var price = calcNum("calcPrice"), down = calcNum("calcDown"), trade = calcNum("calcTrade");
   var apr = calcNum("calcApr"), term = Math.round(calcNum("calcTerm"));
-  var principal = Math.max(price - down - trade, 0);
+  var taxRate = calcNum("calcTax");
+  var tax = Math.max(price - trade, 0) * taxRate / 100;
+  var principal = Math.max(price + tax - down - trade, 0);
   var residual = calcNum("calcResidual");
   var payType = document.getElementById("quotePayType").value;
   var monthly = 0;
   if (price > 0 && term > 0) {
     if (payType === "Lease") {
-      var cap = Math.max(price - down - trade, 0);
+      var cap = principal;
       var depreciation = Math.max(cap - residual, 0) / term;
       var financeCharge = (cap + residual) * (apr / 2400);
       monthly = depreciation + financeCharge;
@@ -779,7 +800,7 @@ function quoteVals() {
     vtype: document.getElementById("quoteType").value,
     payType: payType, residual: residual,
     testDate: document.getElementById("quoteTestDate").value, testTime: document.getElementById("quoteTestTime").value,
-    price: price, down: down, trade: trade, apr: apr, term: term,
+    price: price, down: down, trade: trade, apr: apr, term: term, taxRate: taxRate, tax: tax,
     principal: principal, monthly: monthly };
 }
 function quoteText(q) {
@@ -803,6 +824,7 @@ function quoteText(q) {
   if (q.price) L.push("Vehicle price: " + money(q.price));
   if (q.trade) L.push("Trade-in value: " + money(q.trade));
   if (q.down) L.push("Down payment: " + money(q.down));
+  if (q.tax) L.push("Sales tax (" + q.taxRate + "%): " + money(q.tax));
   if (q.payType === "Lease") {
     if (q.residual) L.push("Residual value: " + money(q.residual));
     if (q.monthly) L.push("Estimated lease payment: " + money(q.monthly) + "/mo for " + q.term + " months" + (q.apr ? " at " + q.apr + "% APR equivalent" : ""));
@@ -831,7 +853,7 @@ function updateQuote() {
   document.getElementById("quoteEmailBtn").href = "mailto:" + encodeURIComponent(q.email) +
     "?subject=" + encodeURIComponent("Your vehicle quote" + (q.vehicle ? " - " + q.vehicle : "")) + "&body=" + body;
 }
-["quoteName", "quoteYear", "quoteMake", "quoteModel", "quoteTrim", "quotePhone", "quoteEmail", "quoteVin", "quoteFuel", "quoteType", "quotePayType", "quoteTestDate", "quoteTestTime", "calcResidual", "calcPrice", "calcDown", "calcTrade", "calcApr", "calcTerm"].forEach(function (id) {
+["quoteName", "quoteYear", "quoteMake", "quoteModel", "quoteTrim", "quotePhone", "quoteEmail", "quoteVin", "quoteFuel", "quoteType", "quotePayType", "quoteTestDate", "quoteTestTime", "calcResidual", "calcPrice", "calcDown", "calcTrade", "calcApr", "calcTerm", "calcTax"].forEach(function (id) {
   document.getElementById(id).addEventListener("input", updateQuote); document.getElementById(id).addEventListener("change", updateQuote);
 });
 document.getElementById("termChips").addEventListener("click", updateQuote);
@@ -868,7 +890,7 @@ document.getElementById("savedQuotes").addEventListener("click", function (e) {
   document.getElementById("quoteTestTime").value = q.testTime || "";
   document.getElementById("quotePhone").value = q.phone || "";
   document.getElementById("quoteEmail").value = q.email || "";
-  [["calcPrice", q.price], ["calcDown", q.down], ["calcTrade", q.trade], ["calcApr", q.apr], ["calcTerm", q.term]].forEach(function (pr) {
+  [["calcPrice", q.price], ["calcDown", q.down], ["calcTrade", q.trade], ["calcApr", q.apr], ["calcTerm", q.term], ["calcTax", q.taxRate]].forEach(function (pr) {
     document.getElementById(pr[0]).value = pr[1] || "";
   });
   updateCalc(); updateQuote();
@@ -906,6 +928,7 @@ function dealSheetHtml(q) {
     "</div>" +
     '<p style="color:#888;font-size:12px;margin:6px 0 0;">Tap any box to change it \u2014 the other numbers adjust. Changing the monthly payment adjusts the down payment.</p>' +
     '<div class="deal-rows">' +
+    (q.tax ? "Sales tax (" + q.taxRate + "%): <b>" + money(q.tax) + "</b><br>" : "") +
     "Amount financed: <b id=\"dealFinanced\">" + money(q.principal) + "</b><br>" +
     "Term: <b>" + q.term + " months</b>" + (q.apr ? " \u00b7 APR: <b>" + q.apr + "%</b>" : "") + "<br>" +
     (q.phone ? "Phone: " + esc(q.phone) + "<br>" : "") +
@@ -966,7 +989,7 @@ document.getElementById("dealOverlay").addEventListener("input", function (e) {
     var apr = calcNum("calcApr"), term = Math.max(parseInt(document.getElementById("calcTerm").value, 10) || 12, 1);
     var r = apr / 1200;
     var principal = r > 0 ? val * (1 - Math.pow(1 + r, -term)) / r : val * term;
-    var down = Math.max(price - trade - principal, 0);
+    var down = Math.max(price + Math.max(price - trade, 0) * calcNum("calcTax") / 100 - trade - principal, 0);
     document.getElementById("calcDown").value = down.toFixed(2);
   } else {
     document.getElementById(map[field]).value = val;
@@ -1245,7 +1268,7 @@ document.getElementById("dealOverlay").addEventListener("input", function (e) {
     var apr = calcNum("calcApr"), term = Math.max(parseInt(document.getElementById("calcTerm").value, 10) || 12, 1);
     var r = apr / 1200;
     var principal = r > 0 ? val * (1 - Math.pow(1 + r, -term)) / r : val * term;
-    var down = Math.max(price - trade - principal, 0);
+    var down = Math.max(price + Math.max(price - trade, 0) * calcNum("calcTax") / 100 - trade - principal, 0);
     document.getElementById("calcDown").value = down.toFixed(2);
   } else {
     document.getElementById(map[field]).value = val;
