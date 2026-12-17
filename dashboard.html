@@ -118,19 +118,19 @@
   .q-save{background:#2f9e44;color:#fff;} .q-text{background:#f08c00;color:#fff;} .q-email{background:#1971c2;color:#fff;} .q-deal{background:#222;color:#fff;}
   .deal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:16px;}
   .deal-overlay.open{display:flex;}
-  .deal-sheet{background:#fff;border-radius:14px;max-width:560px;width:100%;padding:22px;color:#222;}
+  .deal-sheet{background:#fff;border-radius:14px;max-width:560px;width:100%;padding:22px;color:#222;box-sizing:border-box;}
   .deal-sheet h2{margin:0;font-size:24px;} .deal-sheet .deal-sub{color:#666;margin:4px 0 16px;}
   .four{display:grid;grid-template-columns:1fr 1fr;border:2px solid #222;border-radius:10px;overflow:hidden;}
   .four .sq{padding:18px 14px;text-align:center;border:1px solid #ddd;}
   .four .sq .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#666;font-weight:bold;}
-  .four .sq .val{font-size:28px;font-weight:bold;margin-top:6px;}
+  .four .sq .val{font-size:22px;white-space:nowrap;font-weight:bold;margin-top:6px;}
   .four .sq.pay{background:#2f9e44;color:#fff;} .four .sq.pay .lbl{color:#e8f5e9;}
   .deal-rows{margin-top:14px;font-size:15px;line-height:1.7;}
   .deal-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;}
   .deal-btns button{border:0;border-radius:8px;padding:12px 6px;font:inherit;font-weight:bold;cursor:pointer;background:#2f9e44;color:#fff;}
   .deal-btns .alt{background:#eee;color:#222;}
   .sig-panel{margin-top:16px;border-top:2px solid #eee;padding-top:14px;}
-  .sig-panel canvas{width:100%;height:130px;border:2px dashed #bbb;border-radius:10px;touch-action:none;background:#fff;}
+  .sig-panel canvas{width:100%;height:90px;box-sizing:border-box;border:2px dashed #bbb;border-radius:10px;touch-action:none;background:#fff;}
   .sig-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
   .sig-row input{padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit;width:100%;box-sizing:border-box;}
   @media print{body>*{display:none!important;} .deal-overlay{display:flex!important;position:static;background:#fff;padding:0;} .deal-btns{display:none!important;}}
@@ -1183,18 +1183,10 @@ function makeDealPdf() {
     clears.forEach(function (b) { b.style.display = ""; });
     var pdf = new window.jspdf.jsPDF({ unit: "pt", format: "letter" });
     var pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
-    var imgW = pw - 48, imgH = canvas.height * imgW / canvas.width;
     var img = canvas.toDataURL("image/png");
-    if (imgH <= ph - 48) {
-      pdf.addImage(img, "PNG", 24, 24, imgW, imgH);
-    } else {
-      var pageH = ph - 48, rendered = 0;
-      while (rendered < imgH) {
-        if (rendered > 0) pdf.addPage();
-        pdf.addImage(img, "PNG", 24, 24 - rendered, imgW, imgH);
-        rendered += pageH;
-      }
-    }
+    var scale = Math.min((pw - 48) / canvas.width, (ph - 48) / canvas.height);
+    var imgW = canvas.width * scale, imgH = canvas.height * scale;
+    pdf.addImage(img, "PNG", (pw - imgW) / 2, 24, imgW, imgH);
     var fname = "Jelliibean-deal-sheet" + (q.name ? "-" + q.name.replace(/[^A-Za-z0-9]+/g, "-") : "") + ".pdf";
     var blob = pdf.output("blob");
     var file = new File([blob], fname, { type: "application/pdf" });
