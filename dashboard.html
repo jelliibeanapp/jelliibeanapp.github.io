@@ -837,6 +837,7 @@ function quoteText(q) {
   if (q.negEquity) L.push("Negative equity rolled in: " + money(q.negEquity));
   if (q.down) L.push("Down payment: " + money(q.down));
   if (q.tax) L.push("Sales tax (" + q.taxRate + "%): " + money(q.tax));
+  if (q.trade && q.taxRate) L.push("Tax savings from your trade-in: " + money(q.trade * q.taxRate / 100) + " (tax is figured on price minus trade)");
   if (q.payType === "Lease") {
     if (q.residual) L.push("Residual value: " + money(q.residual));
     if (q.monthly) L.push("Estimated lease payment: " + money(q.monthly) + "/mo for " + q.term + " months" + (q.apr ? " at " + q.apr + "% APR equivalent" : ""));
