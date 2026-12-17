@@ -260,7 +260,7 @@
         <label>Sales tax % (ZIP fills it, or type %)<input id="calcTax" type="number" min="0" step="any" inputmode="decimal" placeholder="10.1"></label>
         
         <label>APR (%)<input id="calcApr" type="number" min="0" step="any" inputmode="decimal" placeholder="10"></label>
-        <label>Lease residual value ($)<input id="calcResidual" type="number" min="0" step="any" inputmode="decimal" placeholder="Lease only"></label>
+        <label style="display:none">Lease residual value ($)<input id="calcResidual" type="number" min="0" step="any" inputmode="decimal" placeholder="Lease only"></label>
         <label>Term (months)<input id="calcTerm" type="number" min="1" max="120" step="1" inputmode="numeric" value="12"></label>
       </div>
       <div class="termchips" id="termChips">
@@ -839,7 +839,6 @@ function quoteText(q) {
   if (q.tax) L.push("Sales tax (" + q.taxRate + "%): " + money(q.tax));
   if (q.trade && q.taxRate) L.push("Tax savings from your trade-in: " + money(q.trade * q.taxRate / 100) + " (tax is figured on price minus trade)");
   if (q.payType === "Lease") {
-    if (q.residual) L.push("Residual value: " + money(q.residual));
     if (q.monthly) L.push("Estimated lease payment: " + money(q.monthly) + "/mo for " + q.term + " months" + (q.apr ? " at " + q.apr + "% APR equivalent" : ""));
     L.push("Due at signing includes down payment above; taxes, fees, mileage limits, and final lender terms not included.");
   } else if (q.payType === "Cash") {
