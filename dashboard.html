@@ -257,8 +257,8 @@
         <label>Trade-in value ($, minus if negative)<input id="calcTrade" type="number" step="any" inputmode="decimal" placeholder="0"></label>
         <label>Trade payoff owed ($)<input id="calcPayoff" type="number" min="0" step="any" inputmode="decimal" placeholder="0 if owned"></label>
         <label>ZIP code (for tax)<input id="calcZip" type="text" inputmode="numeric" maxlength="5" placeholder="98467"></label>
-        <label>Sales tax % (manual or ZIP)<input id="calcTax" type="number" min="0" step="any" inputmode="decimal" placeholder="10.1"></label>
-        <label>Sales tax $ (manual override)<input id="calcTaxManual" type="number" min="0" step="any" inputmode="decimal" placeholder="Optional"></label>
+        <label>Sales tax % (ZIP fills it, or type %)<input id="calcTax" type="number" min="0" step="any" inputmode="decimal" placeholder="10.1"></label>
+        
         <label>APR (%)<input id="calcApr" type="number" min="0" step="any" inputmode="decimal" placeholder="10"></label>
         <label>Lease residual value ($)<input id="calcResidual" type="number" min="0" step="any" inputmode="decimal" placeholder="Lease only"></label>
         <label>Term (months)<input id="calcTerm" type="number" min="1" max="120" step="1" inputmode="numeric" value="12"></label>
@@ -735,7 +735,7 @@ function updateCalc() {
     document.getElementById("calcTotal").textContent = dash;
     return;
   }
-  var tax = calcNum("calcTaxManual") > 0 ? calcNum("calcTaxManual") : Math.max(price - Math.max(trade, 0), 0) * taxRate / 100;
+  var tax = Math.max(price - Math.max(trade, 0), 0) * taxRate / 100;
   var principal = Math.max(price + tax + calcNum("calcPayoff") - down - trade, 0);
   var monthly = monthlyPayment(principal, apr, term);
   if (document.getElementById("quotePayType").value === "Lease") {
@@ -753,7 +753,7 @@ function updateCalc() {
   document.getElementById("calcTotal").textContent = money(down + trade + totalPayments);
 }
 
-["calcPrice", "calcDown", "calcTrade", "calcPayoff", "calcApr", "calcTerm", "calcResidual", "calcTax", "calcTaxManual"].forEach(function (id) {
+["calcPrice", "calcDown", "calcTrade", "calcPayoff", "calcApr", "calcTerm", "calcResidual", "calcTax"].forEach(function (id) {
   document.getElementById(id).addEventListener("input", updateCalc);
 });
 document.getElementById("termChips").addEventListener("click", function (e) {
@@ -784,7 +784,7 @@ function quoteVals() {
   var price = calcNum("calcPrice"), down = calcNum("calcDown"), trade = calcNum("calcTrade");
   var apr = calcNum("calcApr"), term = Math.round(calcNum("calcTerm"));
   var taxRate = calcNum("calcTax");
-  var tax = calcNum("calcTaxManual") > 0 ? calcNum("calcTaxManual") : Math.max(price - Math.max(trade, 0), 0) * taxRate / 100;
+  var tax = Math.max(price - Math.max(trade, 0), 0) * taxRate / 100;
   var principal = Math.max(price + tax + calcNum("calcPayoff") - down - trade, 0);
   var residual = calcNum("calcResidual");
   var payType = document.getElementById("quotePayType").value;
