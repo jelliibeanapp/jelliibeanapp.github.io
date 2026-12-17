@@ -113,9 +113,23 @@
   .quote-head .calc-grid{margin-bottom:0;}
   .quote-vehicle{grid-column:1/-1;}
   .quote-preview{background:#fff;border:1px dashed #b9d8b9;border-radius:8px;padding:10px;font-size:14px;margin-top:12px;white-space:pre-line;}
-  .quote-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px;}
+  .quote-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
   .quote-btns button,.quote-btns a{border:0;border-radius:8px;padding:11px 6px;font:inherit;font-weight:bold;text-align:center;text-decoration:none;cursor:pointer;}
-  .q-save{background:#2f9e44;color:#fff;} .q-text{background:#f08c00;color:#fff;} .q-email{background:#1971c2;color:#fff;}
+  .q-save{background:#2f9e44;color:#fff;} .q-text{background:#f08c00;color:#fff;} .q-email{background:#1971c2;color:#fff;} .q-deal{background:#222;color:#fff;}
+  .deal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:16px;}
+  .deal-overlay.open{display:flex;}
+  .deal-sheet{background:#fff;border-radius:14px;max-width:560px;width:100%;padding:22px;color:#222;}
+  .deal-sheet h2{margin:0;font-size:24px;} .deal-sheet .deal-sub{color:#666;margin:4px 0 16px;}
+  .four{display:grid;grid-template-columns:1fr 1fr;border:2px solid #222;border-radius:10px;overflow:hidden;}
+  .four .sq{padding:18px 14px;text-align:center;border:1px solid #ddd;}
+  .four .sq .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#666;font-weight:bold;}
+  .four .sq .val{font-size:28px;font-weight:bold;margin-top:6px;}
+  .four .sq.pay{background:#2f9e44;color:#fff;} .four .sq.pay .lbl{color:#e8f5e9;}
+  .deal-rows{margin-top:14px;font-size:15px;line-height:1.7;}
+  .deal-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px;}
+  .deal-btns button{border:0;border-radius:8px;padding:12px 6px;font:inherit;font-weight:bold;cursor:pointer;background:#2f9e44;color:#fff;}
+  .deal-btns .alt{background:#eee;color:#222;}
+  @media print{body>*{display:none!important;} .deal-overlay{display:flex!important;position:static;background:#fff;padding:0;} .deal-btns{display:none!important;}}
   .saved-quote{background:#fff;border:1px solid #e4e7e4;border-radius:8px;padding:9px 10px;margin-top:8px;font-size:13px;}
   .saved-quote b{display:block;font-size:14px;}
   .pwcard{max-width:520px;margin-top:22px;border-top:1px solid #eee;padding-top:16px;}
@@ -235,11 +249,15 @@
         <button type="button" class="q-save" id="quoteSaveBtn">Save quote</button>
         <a class="q-text" id="quoteTextBtn" href="#">Text quote</a>
         <a class="q-email" id="quoteEmailBtn" href="#">Email quote</a>
+        <button type="button" class="q-deal" id="dealSheetBtn">4-Square deal sheet</button>
       </div>
       <div id="quoteMsg" class="muted" style="margin-top:8px;"></div>
       <div id="savedQuotes"></div>
       <p class="calc-note">Estimate only &mdash; taxes, fees, and final lender terms not included.</p>
     </div>
+    </div>
+    <div class="deal-overlay" id="dealOverlay">
+      <div class="deal-sheet" id="dealSheet"></div>
     </div>
     <div class="pwcard">
     <p class="section-title">Change your password</p>
@@ -770,6 +788,41 @@ document.getElementById("quoteSaveBtn").addEventListener("click", function () {
   }
 });
 renderSavedQuotes(); updateQuote();
+function dealSheetHtml(q) {
+  var today = new Date().toLocaleDateString();
+  return "<h2>Jelliibean 4-Square Deal Sheet</h2>" +
+    '<p class="deal-sub">' + esc(q.name || "Customer") + (q.vehicle ? " \u2014 " + esc(q.vehicle) : "") + " \u00b7 " + today + "</p>" +
+    '<div class="four">' +
+    '<div class="sq"><div class="lbl">Vehicle price</div><div class="val">' + money(q.price) + "</div></div>" +
+    '<div class="sq"><div class="lbl">Trade-in value</div><div class="val">' + money(q.trade) + "</div></div>" +
+    '<div class="sq"><div class="lbl">Down payment</div><div class="val">' + money(q.down) + "</div></div>" +
+    '<div class="sq pay"><div class="lbl">Monthly payment</div><div class="val">' + (q.monthly ? money(q.monthly) + "/mo" : "\u2014") + "</div></div>" +
+    "</div>" +
+    '<div class="deal-rows">' +
+    "Amount financed: <b>" + money(q.principal) + "</b><br>" +
+    "Term: <b>" + q.term + " months</b>" + (q.apr ? " \u00b7 APR: <b>" + q.apr + "%</b>" : "") + "<br>" +
+    (q.phone ? "Phone: " + esc(q.phone) + "<br>" : "") +
+    (q.email ? "Email: " + esc(q.email) + "<br>" : "") +
+    '<span style="color:#888;font-size:13px;">Estimate only \u2014 taxes, fees, and final lender terms not included.</span></div>' +
+    '<div class="deal-btns"><button type="button" id="dealShareBtn">Share sheet</button>' +
+    '<button type="button" id="dealPrintBtn">Print / PDF</button>' +
+    '<button type="button" class="alt" id="dealCloseBtn">Close</button></div>';
+}
+document.getElementById("dealSheetBtn").addEventListener("click", function () {
+  document.getElementById("dealSheet").innerHTML = dealSheetHtml(quoteVals());
+  document.getElementById("dealOverlay").classList.add("open");
+});
+document.getElementById("dealOverlay").addEventListener("click", function (e) {
+  if (e.target.id === "dealOverlay" || e.target.id === "dealCloseBtn") {
+    document.getElementById("dealOverlay").classList.remove("open");
+  }
+  if (e.target.id === "dealPrintBtn") window.print();
+  if (e.target.id === "dealShareBtn") {
+    var q = quoteVals(), text = "Jelliibean 4-Square Deal Sheet\n" + quoteText(q);
+    if (navigator.share) navigator.share({ title: "Deal sheet", text: text }).catch(function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(text);
+  }
+});
 
 function loadDashboard() {
   var token = sessionStorage.getItem(TOKEN_KEY);
