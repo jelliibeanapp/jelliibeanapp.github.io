@@ -111,7 +111,7 @@
   .calc-note{font-size:12px;color:#888;margin:10px 0 0;}
   .quote-head{background:#fff;border:1px solid #d7e8d7;border-radius:10px;padding:10px;margin-bottom:12px;}
   .quote-head .calc-grid{margin-bottom:0;}
-  .quote-vehicle{grid-column:1/-1;}
+  .quote-vehicle{grid-column:1/-1;} .form-section{grid-column:1/-1;font-size:15px;font-weight:bold;color:#2f9e44;text-transform:uppercase;letter-spacing:.04em;border-bottom:2px solid #d7e8d7;padding-bottom:4px;margin-top:8px;} .form-section:first-child{margin-top:0;}
   .quote-preview{background:#fff;border:1px dashed #b9d8b9;border-radius:8px;padding:10px;font-size:14px;margin-top:12px;white-space:pre-line;}
   .quote-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
   .quote-btns button,.quote-btns a{border:0;border-radius:8px;padding:11px 6px;font:inherit;font-weight:bold;text-align:center;text-decoration:none;cursor:pointer;}
@@ -206,7 +206,8 @@
     <div id="addLeadCard" class="hidden" style="background:#fff;border:1px solid #e4e7e4;border-radius:12px;padding:16px;margin-bottom:14px;">
       <h2 style="margin:0 0 10px;font-size:19px;">Add a lead</h2>
       <div class="calc-grid">
-        <label>Customer name<input id="alName" type="text" placeholder="Customer name"></label>
+        <div class="form-section">Customer</div>
+          <label>Customer name<input id="alName" type="text" placeholder="Customer name"></label>
         <label>Phone<input id="alPhone" type="tel" placeholder="555-010-0000"></label>
         <label>Email<input id="alEmail" type="email" placeholder="customer@email.com"></label>
         <label>Vehicle wanted<input id="alVehicle" type="text" placeholder="2024 Ford F-150 XLT"></label>
@@ -232,6 +233,7 @@
       <p id="calcSource" class="calc-source">Short terms included &mdash; even under 12 months. Tap a lead to load its numbers here.</p>
       <div class="quote-head">
         <div class="calc-grid">
+          <div class="form-section">Vehicle</div>
           <label class="quote-vehicle">VIN<input id="quoteVin" type="text" placeholder="Vehicle VIN" autocomplete="off" style="text-transform:uppercase;"></label>
           <label>Year<input id="quoteYear" type="text" inputmode="numeric" placeholder="2024" autocomplete="off"></label>
           <label>Make<input id="quoteMake" type="text" placeholder="Ford" autocomplete="off"></label>
@@ -242,12 +244,14 @@
           <label>Email<input id="quoteEmail" type="email" placeholder="customer@email.com" autocomplete="off"></label>
           <label>Fuel type<select id="quoteFuel"><option value="">Select fuel</option><option>Gas</option><option>Diesel</option><option>Hybrid</option><option>Electric</option></select></label>
           <label>Vehicle type<select id="quoteType"><option value="">Select type</option><option>Sedan</option><option>Coupe</option><option>SUV</option><option>Truck</option><option>Van</option><option>Hatchback</option><option>Convertible</option><option>Wagon</option></select></label>
+          <div class="form-section">Test drive</div>
           <label style="font-size:14px;font-weight:bold;">Test drive date<input id="quoteTestDate" style="font-size:14px;font-weight:bold;padding:10px 4px;" type="date"></label>
           <label style="font-size:14px;font-weight:bold;">Test drive time<input id="quoteTestTime" style="font-size:14px;font-weight:bold;padding:10px 4px;" type="time"></label>
           <label>Payment type<select id="quotePayType"><option>Finance</option><option>Lease</option><option>Cash</option><option>Not sure yet</option></select></label>
         </div>
       </div>
       <div class="calc-grid">
+        <div class="form-section">Deal numbers</div>
         <label>Vehicle price ($)<input id="calcPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="20000"></label>
         <label>Down payment ($)<input id="calcDown" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
         <label>Trade-in value ($)<input id="calcTrade" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
