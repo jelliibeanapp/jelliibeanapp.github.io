@@ -1,197 +1,150 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jelliibean Admin</title>
+<title>Jelliibean Analytics</title>
 <style>
-body{font-family:system-ui;margin:0;background:#050816;color:#fff}
-main{max-width:560px;margin:auto;padding:20px}
-.card{background:#1e1e1e;border-radius:14px;padding:16px;margin:12px 0;cursor:pointer}
-.card b{font-size:32px;color:#2f9e44}
-input,button{width:100%;padding:13px;border-radius:10px;border:0;font-size:17px;box-sizing:border-box}
-button{background:#f08c00;color:#fff;font-weight:800;margin-top:10px;cursor:pointer}
-a{color:#f08c00}
-#msg{min-height:22px;color:#ffd43b}
-.small{font-size:13px;opacity:.7}
-</style>
-</head>
-<body>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f8f9fa;color:#202124}
+header{background:#fff;border-bottom:1px solid #dadce0;padding:14px 18px;position:sticky;top:0;z-index:5}
+header h1{font-size:20px;margin:0;font-weight:600}.sub{color:#5f6368;font-size:13px;margin-top:2px}
+main{max-width:980px;margin:auto;padding:16px}
+.card{background:#fff;border:1px solid #dadce0;border-radius:12px;padding:18px;margin:14px 0;cursor:pointer}
+.card h2{font-size:16px;font-weight:600;margin:0 0 8px}.small{font-size:13px;color:#5f6368;line-height:1.45}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:#fff;border:1px solid #dadce0;border-radius:12px;padding:16px;cursor:pointer}
+.kpi .label{font-size:13px;color:#5f6368}.kpi b{display:block;font-size:32px;font-weight:500;margin-top:6px;color:#202124}
+.kpi .note{font-size:12px;color:#5f6368;margin-top:4px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.pill{border:1px solid #dadce0;background:#fff;border-radius:999px;padding:8px 14px;font-size:14px}
+.pill.on{background:#e8f0fe;color:#1a73e8;border-color:#1a73e8;font-weight:600}
+.pill.off{color:#9aa0a6}
+nav{display:flex;gap:8px;overflow:auto;padding:4px 0}nav a{white-space:nowrap;color:#1a73e8;text-decoration:none;background:#fff;border:1px solid #dadce0;border-radius:999px;padding:8px 12px;font-size:14px}
+input,button{width:100%;padding:13px;border-radius:10px;border:1px solid #dadce0;font-size:17px;background:#fff}
+button{background:#1a73e8;color:#fff;font-weight:700;border:0;margin-top:10px;cursor:pointer}
+#eyeBtn{background:#fff;color:#1a73e8;border:1px solid #dadce0}
+#msg{min-height:22px;color:#b3261e}.bar{height:10px;background:#e8eaed;border-radius:999px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#2f9e44;width:0}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 6px;border-bottom:1px solid #e8eaed;text-align:left}
+#detailView{display:none;position:fixed;inset:0;background:#f8f9fa;padding:18px;overflow:auto;z-index:99}
+a{color:#1a73e8}
+</style></head><body>
+<header><h1><span style="color:#2f9e44">Jellii</span><span style="color:#f08c00">bean</span> Analytics</h1>
+<div class="sub">Admin · easy overview · real counters only, no fake numbers</div></header>
 <main>
-<h1><span style="color:#2f9e44">Jellii</span><span style="color:#f08c00">bean</span> Admin 🔒</h1>
-
-<div id="lock">
-  <form id="lockForm">
-    <input id="pw" type="password" placeholder="Admin password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false">
-    <button type="button" id="eyeBtn">👁 Show password</button>
-    <button type="submit" id="unlockBtn" style="background:#2f9e44">Unlock</button>
-  </form>
-  <p id="msg"></p>
-  <p><a href="mailto:1legendt1@gmail.com?subject=Jelliibean%20admin%20password%20reset">Forgot password? Reset link</a></p>
-  <p class="small">Admin fix Dec 17 night — if you don't see this line, close the tab and reopen the link fresh.</p>
+<div id="lock" class="card" style="cursor:default;max-width:480px;margin:24px auto">
+<h2>🔒 Sign in</h2>
+<form id="lockForm">
+<input id="pw" type="password" placeholder="Admin password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false">
+<button type="button" id="eyeBtn">👁 Show password</button>
+<button type="submit">Unlock</button></form>
+<p id="msg"></p>
+<p><a href="mailto:1legendt1@gmail.com?subject=Jelliibean%20admin%20password%20reset">Forgot password? Reset link</a></p>
+<p class="small">Google Analytics-style layout. If you don't see this, close the tab and reopen the link fresh.</p>
 </div>
 
 <div id="stats" style="display:none">
-  <div class="card" data-detail="Pipeline stages for dealer associates and potential clients. Live stage counts come from Airtable members/leads — that wiring is the next backend step, so no fake numbers here.">
-    <h2>Opportunity pipeline</h2>
-    <p>New → Contacted → Working → Pending → Won</p>
-  </div>
+<nav><a href="#overview">Overview</a><a href="#acquisition">Where visits come from</a><a href="#conversions">Signups &amp; sales</a><a href="#people">Dealer associates</a><a href="#team">Sales team</a></nav>
+<div class="pills"><span class="pill on">All time</span><span class="pill off">Today</span><span class="pill off">Last 7 days</span><span class="pill off">Last 28 days</span></div>
+<p class="small">All-time totals are live now. Today / 7-day / 28-day history turns on with the free backend wiring — counters only hold totals today, so nothing here is made up.</p>
 
-  <div class="card" data-detail="Pie is built from the real visit counters below: calculator, homepage, dashboard, and first-time calculator browsers. Visits count refreshes too. Day/week/month history needs the backend step — counters only hold totals right now.">
-    <h2>Visits — pie graph</h2>
-    <canvas id="visitsChart" width="500" height="220" style="width:100%"></canvas>
-    <p id="pieLegend">Loading counts…</p>
-    <p id="nowTime"></p>
-  </div>
+<section id="overview">
+<div class="kpis">
+<div class="kpi" data-detail="Calculator page visits. Refreshes count too."><div class="label">Calculator visits</div><b id="calc">—</b><div class="note">refreshes count</div></div>
+<div class="kpi" data-detail="First-time calculator browsers, once per browser. This is the count toward the first 200 free, then $0.99 → $3.99 → $4.99."><div class="label">First-time users</div><b id="uniq">—</b><div class="note" id="prog">toward first 200 free</div><div class="bar"><i id="progBar"></i></div></div>
+<div class="kpi" data-detail="Homepage visits, counted every load."><div class="label">Homepage visits</div><b id="home">—</b><div class="note">every load</div></div>
+<div class="kpi" data-detail="Member dashboard visits, counted every load."><div class="label">Dashboard visits</div><b id="dash">—</b><div class="note">every load</div></div>
+</div>
+<div class="card" data-detail="Bars are built from the real counters above. No placeholder graph.">
+<h2>Visits by page</h2><canvas id="visitsChart" width="900" height="300" style="width:100%"></canvas>
+<p id="pieLegend" class="small">Loading counts…</p><p id="nowTime" class="small"></p></div>
+</section>
 
-  <div class="card" data-detail="Calculator page visits. Refreshes count too. First 200 first-time browsers free, then $0.99 → $3.99 → $4.99.">
-    Calculator visits (refreshes count too)<br><b id="calc">—</b>
-  </div>
+<section id="acquisition" class="card" data-detail="Acquisition: homepage brings people in, calculator is the free hook, dashboard is members working. Source detail (Facebook, QR scan, direct) needs the backend step.">
+<h2>Where visits come from</h2>
+<table><tr><th>Page</th><th>Visits</th><th>Job</th></tr>
+<tr><td>Homepage</td><td id="home2">—</td><td>Signup</td></tr>
+<tr><td>Calculator</td><td id="calc2">—</td><td>Free hook → trial</td></tr>
+<tr><td>Dashboard</td><td id="dash2">—</td><td>Members working leads</td></tr></table>
+<p class="small">Facebook / QR / direct source split: next backend step.</p></section>
 
-  <div class="card" data-detail="First-time calculator browsers, counted once per browser. This is the number toward the first 200 free.">
-    First-time calculator browsers — toward first 200 free<br><b id="uniq">—</b><div id="prog"></div>
-  </div>
+<section id="conversions" class="card" data-detail="One flow: signup in Stripe → member created automatically → welcome email + QR → shows here once Airtable + Stripe are wired into this page. Members, tier, signup date/time, and revenue live in Airtable + Stripe until that wiring lands.">
+<h2>Signups &amp; sales</h2>
+<p>Signup → member → QR → dashboard, one flow.</p>
+<p class="small">Members · tier/package · signup date &amp; time · revenue: wiring Airtable + Stripe into this screen is the next build, on the free backend you already have — no extra hosting.</p>
+<p class="small">Calculator plan: first 200 free → $0.99 → $3.99 → $4.99.</p></section>
 
-  <div class="card" data-detail="Homepage visits, counted every load.">
-    Homepage visits<br><b id="home">—</b>
-  </div>
+<section id="people" class="card" data-detail="Every dealer associate who signs up: full name, phone, email, dealership name and address, tier/package purchased, signup date and time, and which sales rep sold them.">
+<h2>Dealer associates</h2><p>Name · Phone · Email · Dealership · Address · Tier/Package · Signup date &amp; time · Sales rep</p></section>
 
-  <div class="card" data-detail="Member dashboard visits, counted every load.">
-    Dashboard visits<br><b id="dash">—</b>
-  </div>
+<section class="card" data-detail="Potential dealer clients Asante's team is working: dealership, contact, phone/email, assigned rep, last visit, next follow-up. Move New → Contacted → Demo → Trial → Paid.">
+<h2>Potential clients</h2><p>New → Contacted → Demo → Trial → Paid</p></section>
 
-  <div class="card" data-detail="Every dealer associate who signs up: full name, phone, email, dealership name and address, tier/package purchased, signup date and time, and which sales rep sold them. Records live in Airtable MEMBERSHIP + Stripe until this page is wired to show them directly.">
-    <h2>Dealer Associates</h2>
-    <p>Name · Phone · Email · Dealership · Address · Tier/Package · Signup date &amp; time · Sales rep</p>
-  </div>
+<section id="team" class="card" data-detail="Master admin: Legend sees everything and assigns permissions. Manager: Asante. Sales staff each get their own login on this same admin page and see only their clients and progress. Invite by email with reset-password link, login location vs assigned dealer, and performance tracking are the next build — master login only today.">
+<h2>Sales team</h2><p>Master: Legend · Manager: Asante · Sales: own login, own dashboard</p>
+<p class="small">Staff logins + permissions + location check: next build.</p></section>
 
-  <div class="card" data-detail="Potential dealer clients Asante's team is working: dealership, contact person, phone/email, assigned sales rep, last visit date/time, next follow-up, status. Move them New → Contacted → Demo → Trial → Paid.">
-    <h2>Potential Clients</h2>
-    <p>Dealer · Contact · Status · Assigned sales · Last visit</p>
-    <p>New → Contacted → Demo → Trial → Paid</p>
-  </div>
+<section class="card" data-detail="Opportunity pipeline for dealer associates and potential clients. Live stage counts come from Airtable once wired — no fake numbers here.">
+<h2>Opportunity pipeline</h2><p>New → Contacted → Working → Pending → Won</p></section>
 
-  <div class="card" data-detail="Master admin: Legend — sees everything, assigns permissions. Manager: Asante. Sales staff: each gets their own login on this same admin page, sees only their own clients and progress. Invite-by-email with reset-password link, login location check vs assigned dealer, and performance tracking are the next build — staff logins are not live yet, only the master password works today.">
-    <h2>Sales Team</h2>
-    <p>Master: Legend · Manager: Asante · Sales: own login, own dashboard</p>
-    <p class="small">Staff logins + permissions + location: next build. Master login only today.</p>
-  </div>
-
-  <div class="card" data-detail="Members, leads, and revenue live in Airtable + Stripe until the admin backend wiring lands. Plan: first 200 calculator users free, then $0.99, then $3.99, then $4.99.">
-    <h2>Users / Customers</h2>
-    <p>Members, leads, revenue in Airtable + Stripe</p>
-    <p>Plan: first 200 free → $0.99 → $3.99 → $4.99</p>
-  </div>
-
-  <p><a href="https://jelliibeanapp.github.io/">Homepage</a> · <a href="calculator.html">Calculator</a> · <a href="dashboard.html">Dashboard</a></p>
-
-  <button id="signOutBtn" style="background:#e03131;margin-top:20px">Sign out</button>
+<p><a href="https://jelliibeanapp.github.io/">Homepage</a> · <a href="calculator.html">Calculator</a> · <a href="dashboard.html">Dashboard</a></p>
+<button id="signOutBtn" style="background:#b3261e">Sign out</button>
 </div>
 
-<div id="detailView" style="display:none;position:fixed;inset:0;background:#050816;padding:20px;overflow:auto;z-index:99">
-  <button id="minBtn" style="background:#f08c00">Minimize − back</button>
-  <div id="detailBody" style="margin-top:16px;font-size:18px;line-height:1.5"></div>
-</div>
-<div class="card"><h2>Analytics</h2><p>Reach · Visits · Signups · Sales · Revenue</p><p>Day / Week / Month</p></div></main>
-
+<div id="detailView"><button id="minBtn">← Back</button><div id="detailBody" class="card" style="cursor:default;margin-top:16px"></div></div>
+</main>
 <script>
-var HASH = '11a9fea8aa2e14921842f8aa9d113800812083f9d0d0ce85f804f6abd28c67c0';
-var counts = {calc:0, uniq:0, home:0, dash:0};
-
-function drawPie() {
-  var v = document.getElementById('visitsChart');
-  var x = v.getContext('2d');
-  var parts = [
-    ['Calculator', counts.calc, '#2f9e44'],
-    ['Homepage', counts.home, '#f08c00'],
-    ['Dashboard', counts.dash, '#1971c2'],
-    ['First-time browsers', counts.uniq, '#e64980']
-  ];
-  var total = parts.reduce(function(s,p){return s+p[1];},0);
-  x.clearRect(0,0,500,220);
-  if (!total) {
-    x.fillStyle = '#444';
-    x.beginPath(); x.arc(250,100,80,0,6.283); x.fill();
-    document.getElementById('pieLegend').textContent = 'No visits counted yet.';
-    return;
-  }
-  var a = -Math.PI/2;
-  parts.forEach(function(p){
-    if (!p[1]) return;
-    var sweep = (p[1]/total) * 6.283;
-    x.fillStyle = p[2];
-    x.beginPath(); x.moveTo(250,100); x.arc(250,100,80,a,a+sweep); x.closePath(); x.fill();
-    a += sweep;
-  });
-  document.getElementById('pieLegend').innerHTML = parts.map(function(p){
-    return '<span style="color:'+p[2]+'">■</span> ' + p[0] + ': ' + p[1];
-  }).join(' &nbsp; ');
+var HASH='11a9fea8aa2e14921842f8aa9d113800812083f9d0d0ce85f804f6abd28c67c0';
+var counts={calc:0,uniq:0,home:0,dash:0};
+function draw(){
+ var v=document.getElementById('visitsChart'),x=v.getContext('2d');
+ var parts=[['Calculator',counts.calc,'#2f9e44'],['Homepage',counts.home,'#f08c00'],['Dashboard',counts.dash,'#1a73e8'],['First-time',counts.uniq,'#e64980']];
+ var max=Math.max.apply(null,parts.map(function(p){return p[1]}).concat([1]));
+ x.clearRect(0,0,900,300);x.font='24px system-ui';
+ parts.forEach(function(p,i){var y=30+i*65,w=(p[1]/max)*560;
+  x.fillStyle='#5f6368';x.fillText(p[0],10,y+28);
+  x.fillStyle=p[2];x.fillRect(210,y,Math.max(w,p[1]?8:0),36);
+  x.fillStyle='#202124';x.fillText(String(p[1]),225+Math.max(w,p[1]?8:0),y+28);});
+ document.getElementById('pieLegend').textContent=parts.map(function(p){return p[0]+': '+p[1]}).join(' · ');
+ var pct=Math.min(100,(counts.uniq/200)*100);
+ document.getElementById('progBar').style.width=pct+'%';
 }
-
-async function count(ns, id, key, prog) {
-  try {
-    var r = await fetch('https://api.counterapi.dev/v1/' + ns + '/views/');
-    var j = await r.json();
-    var n = Number(j.count || j.value || 0);
-    counts[key] = n;
-    document.getElementById(id).textContent = n;
-    if (prog) document.getElementById('prog').textContent = n + ' / 200 free, then $0.99';
-  } catch(e) {
-    document.getElementById(id).textContent = '—';
-  }
-  drawPie();
+async function count(ns,id,key){
+ try{var r=await fetch('https://api.counterapi.dev/v1/'+ns+'/views/');var j=await r.json();
+  var n=Number(j.count||j.value||0);counts[key]=n;document.getElementById(id).textContent=n;
+  var id2=document.getElementById(id+'2');if(id2)id2.textContent=n;
+  if(key==='uniq')document.getElementById('prog').textContent=n+' / 200 free, then $0.99';
+ }catch(e){document.getElementById(id).textContent='—';}
+ draw();
 }
-
-async function unlock() {
-  var msg = document.getElementById('msg');
-  var pw = document.getElementById('pw').value.trim();
-  if (!pw) { msg.textContent = 'Type your password first.'; return; }
-  msg.textContent = 'Checking…';
-  try {
-    var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw));
-    var hex = Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
-    if (hex !== HASH) { msg.textContent = 'Wrong password — tap 👁 Show to check what you typed.'; return; }
-  } catch(e) {
-    msg.textContent = 'This browser blocked the password check. Open the link in Safari/Chrome, not inside another app.';
-    return;
-  }
-  msg.textContent = '';
-  document.getElementById('lock').style.display = 'none';
-  document.getElementById('stats').style.display = 'block';
-  document.getElementById('nowTime').textContent = new Date().toLocaleString();
-  count('jelliibean-calculator', 'calc', 'calc');
-  count('jelliibean-calculator-unique', 'uniq', 'uniq', true);
-  count('jelliibean-home', 'home', 'home');
-  count('jelliibean-dashboard', 'dash', 'dash');
+async function unlock(){
+ var msg=document.getElementById('msg'),pw=document.getElementById('pw').value.trim();
+ if(!pw){msg.textContent='Type your password first.';return;}
+ msg.textContent='Checking…';
+ try{var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw));
+  var hex=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0')}).join('');
+  if(hex!==HASH){msg.textContent='Wrong password — tap 👁 Show to check what you typed.';return;}
+ }catch(e){msg.textContent='Open this link in Safari/Chrome, not inside another app.';return;}
+ msg.textContent='';document.getElementById('lock').style.display='none';
+ document.getElementById('stats').style.display='block';
+ document.getElementById('nowTime').textContent='Updated '+new Date().toLocaleString();
+ count('jelliibean-calculator','calc','calc');
+ count('jelliibean-calculator-unique','uniq','uniq');
+ count('jelliibean-home','home','home');
+ count('jelliibean-dashboard','dash','dash');
 }
-
-function signOut() {
-  document.getElementById('stats').style.display = 'none';
-  document.getElementById('detailView').style.display = 'none';
-  document.getElementById('pw').value = '';
-  document.getElementById('msg').textContent = 'Signed out. Type password to unlock again.';
-  document.getElementById('lock').style.display = 'block';
-  window.scrollTo(0,0);
-}
-
-document.getElementById('lockForm').addEventListener('submit', function(e){ e.preventDefault(); unlock(); });
-document.getElementById('eyeBtn').addEventListener('click', function(){
-  var e = document.getElementById('pw');
-  e.type = (e.type === 'password') ? 'text' : 'password';
-  this.textContent = (e.type === 'password') ? '👁 Show password' : '🙈 Hide password';
-});
-document.getElementById('signOutBtn').addEventListener('click', signOut);
-document.getElementById('minBtn').addEventListener('click', function(){
-  document.getElementById('detailView').style.display = 'none';
-});
-document.querySelectorAll('.card').forEach(function(c){
-  c.addEventListener('click', function(ev){
-    if (ev.target.closest('a,button')) return;
-    document.getElementById('detailBody').innerHTML =
-      c.innerHTML + '<p>' + (c.getAttribute('data-detail') || '') + '</p>';
-    document.getElementById('detailView').style.display = 'block';
-  });
-});
-</script>
-</body>
-</html>
+function signOut(){document.getElementById('stats').style.display='none';
+ document.getElementById('detailView').style.display='none';
+ document.getElementById('pw').value='';
+ document.getElementById('msg').textContent='Signed out. Type password to unlock again.';
+ document.getElementById('lock').style.display='block';window.scrollTo(0,0);}
+document.getElementById('lockForm').addEventListener('submit',function(e){e.preventDefault();unlock();});
+document.getElementById('eyeBtn').addEventListener('click',function(){var e=document.getElementById('pw');
+ e.type=(e.type==='password')?'text':'password';
+ this.textContent=(e.type==='password')?'👁 Show password':'🙈 Hide password';});
+document.getElementById('signOutBtn').addEventListener('click',signOut);
+document.getElementById('minBtn').addEventListener('click',function(){document.getElementById('detailView').style.display='none';});
+document.querySelectorAll('.card,.kpi').forEach(function(c){
+ c.addEventListener('click',function(ev){
+  if(c.id==='lock'||ev.target.closest('a,button,input'))return;
+  document.getElementById('detailBody').innerHTML=c.innerHTML+'<p class="small">'+(c.getAttribute('data-detail')||'')+'</p>';
+  document.getElementById('detailView').style.display='block';});});
+</script></body></html>
