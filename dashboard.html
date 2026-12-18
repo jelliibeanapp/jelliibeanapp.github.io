@@ -239,12 +239,13 @@
           <label>Make<input id="quoteMake" type="text" placeholder="Ford" autocomplete="off"></label>
           <label>Model<input id="quoteModel" type="text" placeholder="F-150 XLT" autocomplete="off"></label>
           <label>Trim<input id="quoteTrim" type="text" placeholder="Trim (optional)" autocomplete="off"></label>
-          <label>Customer name<input id="quoteName" type="text" placeholder="Customer name" autocomplete="off"></label>
-          <label>Phone<input id="quotePhone" type="tel" placeholder="555-010-0000" autocomplete="off"></label>
-          <label>Email<input id="quoteEmail" type="email" placeholder="customer@email.com" autocomplete="off"></label>
           <label>Vehicle type<select id="quoteType"><option value="">Select type</option><option>Sedan</option><option>Coupe</option><option>SUV</option><option>Truck</option><option>Van</option><option>Hatchback</option><option>Convertible</option><option>Wagon</option></select></label>
           <label>Fuel type<select id="quoteFuel"><option value="">Select fuel</option><option>Gas</option><option>Diesel</option><option>Hybrid</option><option>Electric</option></select></label>
           <label>Payment type<select id="quotePayType"><option>Finance</option><option>Lease</option><option>Cash</option><option>Not sure yet</option></select></label>
+          <div class="form-section">Customer</div>
+          <label>Customer name<input id="quoteName" type="text" placeholder="Customer name" autocomplete="off"></label>
+          <label>Phone<input id="quotePhone" type="tel" placeholder="555-010-0000" autocomplete="off"></label>
+          <label>Email<input id="quoteEmail" type="email" placeholder="customer@email.com" autocomplete="off"></label>
           <div class="form-section">Test drive</div>
           <label style="font-size:14px;font-weight:bold;">Test drive date<input id="quoteTestDate" style="font-size:14px;font-weight:bold;padding:10px 4px;" type="date"></label>
           <label style="font-size:14px;font-weight:bold;">Test drive time<input id="quoteTestTime" style="font-size:14px;font-weight:bold;padding:10px 4px;" type="time"></label>
@@ -1300,5 +1301,65 @@ document.getElementById("dealOverlay").addEventListener("click", function (e) {
 });
 document.getElementById("quoteVin").addEventListener("input",function(){var v=this.value.trim().toUpperCase();this.value=v;if(v.length!==17)return;fetch("https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/"+encodeURIComponent(v)+"?format=json").then(function(r){return r.json()}).then(function(d){var x=d.Results&&d.Results[0];if(!x)return;if(x.ModelYear)document.getElementById("quoteYear").value=x.ModelYear;if(x.Make)document.getElementById("quoteMake").value=x.Make;if(x.Model)document.getElementById("quoteModel").value=x.Model;if(x.Trim)document.getElementById("quoteTrim").value=x.Trim;var f=(x.FuelTypePrimary||"").toLowerCase();var fuel=f.indexOf("diesel")>-1?"Diesel":f.indexOf("electric")>-1?"Electric":f.indexOf("hybrid")>-1?"Hybrid":f?"Gas":"";if(fuel)document.getElementById("quoteFuel").value=fuel;var b=(x.BodyClass||"").toLowerCase();var t=b.indexOf("suv")>-1||b.indexOf("sport utility")>-1?"SUV":b.indexOf("pickup")>-1||b.indexOf("truck")>-1?"Truck":b.indexOf("van")>-1?"Van":b.indexOf("convertible")>-1?"Convertible":b.indexOf("hatchback")>-1?"Hatchback":b.indexOf("wagon")>-1?"Wagon":b.indexOf("coupe")>-1?"Coupe":b?"Sedan":"";if(t)document.getElementById("quoteType").value=t;if(typeof updateQuotePreview==="function")updateQuotePreview();}).catch(function(){});});
 </script>
-<script>document.getElementById("vinDecodeBtn").addEventListener("click",function(){document.getElementById("quoteVin").dispatchEvent(new Event("input"));});</script><script>/*calcTaxSync*/document.getElementById("calcTax").addEventListener("input",function(){var s=document.getElementById("calcSource");if(s)s.textContent="Sales tax rate: "+(this.value||0)+"% (manual)";if(typeof updateCalc==="function")updateCalc();if(typeof updateQuote==="function")updateQuote();});</script><script>/*zipTaxNation*/document.getElementById("calcZip").addEventListener("input",function(){var zip=this.value.replace(/\D/g,"");if(zip.length!==5)return;fetch("https://api.zippopotam.us/us/"+zip).then(function(r){return r.json()}).then(function(d){var st=d.places&&d.places[0]&&d.places[0]["state abbreviation"];var rates={FL:7,WA:10.2,CA:7.25,TX:6.25,NY:4,OR:0,AZ:5.6,NV:6.85,GA:4,NC:4.75,OH:5.75,IL:6.25,PA:6,VA:5.3,CO:2.9,UT:4.85,ID:6};if(st&&rates[st]!=null&&st!=="WA"){document.getElementById("calcTax").value=rates[st];var s=document.getElementById("calcSource");if(s)s.textContent="Sales tax estimate for ZIP "+zip+" ("+st+"): "+rates[st]+"% — edit if local rate differs.";if(typeof updateCalc==="function")updateCalc();if(typeof updateQuote==="function")updateQuote();}}).catch(function(){});});</script><script>/*forcePw*/document.addEventListener("click",function(e){if(e.target&&/sign in|log in/i.test(e.target.textContent||"")){var pw=document.querySelector('input[type="password"]');if(pw&&/^(citrus-|Bean)/.test(pw.value)){setTimeout(function(){alert("Set your own password now");var s=document.getElementById("changePwBtn");if(s)s.scrollIntoView({behavior:"smooth"});},1500);}}});</script></body>
+<script>document.getElementById("vinDecodeBtn").addEventListener("click",function(){document.getElementById("quoteVin").dispatchEvent(new Event("input"));});</script><script>/*calcTaxSync*/document.getElementById("calcTax").addEventListener("input",function(){var s=document.getElementById("calcSource");if(s)s.textContent="Sales tax rate: "+(this.value||0)+"% (manual)";if(typeof updateCalc==="function")updateCalc();if(typeof updateQuote==="function")updateQuote();});</script><script>/*zipTaxNation*/document.getElementById("calcZip").addEventListener("input",function(){var zip=this.value.replace(/\D/g,"");if(zip.length!==5)return;fetch("https://api.zippopotam.us/us/"+zip).then(function(r){return r.json()}).then(function(d){var st=d.places&&d.places[0]&&d.places[0]["state abbreviation"];var rates={FL:7,WA:10.2,CA:7.25,TX:6.25,NY:4,OR:0,AZ:5.6,NV:6.85,GA:4,NC:4.75,OH:5.75,IL:6.25,PA:6,VA:5.3,CO:2.9,UT:4.85,ID:6};if(st&&rates[st]!=null&&st!=="WA"){document.getElementById("calcTax").value=rates[st];var s=document.getElementById("calcSource");if(s)s.textContent="Sales tax estimate for ZIP "+zip+" ("+st+"): "+rates[st]+"% — edit if local rate differs.";if(typeof updateCalc==="function")updateCalc();if(typeof updateQuote==="function")updateQuote();}}).catch(function(){});});</script><script>/*forcePw2: blocking first-login password change.
+Temp passwords are Bean+6 digits (Onboarding.gs generatePresetPassword).
+The old version only alerted+scrolled, and a restored session skipped it
+entirely, so members landed straight in the dashboard on the temp password.
+This shows a full-screen screen that cannot be dismissed until the
+password is actually changed, and remembers the requirement in
+sessionStorage so a refresh / restored session still blocks. */
+(function(){
+  var FLAG="jb_must_change_pw", tempPw="";
+  function isTemp(v){return /^Bean\d{6}$/.test(v||"");}
+  function show(){
+    if(document.getElementById("forcePwOverlay"))return;
+    var o=document.createElement("div");
+    o.id="forcePwOverlay";
+    o.style.cssText="position:fixed;inset:0;background:#fff;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;font-family:inherit";
+    o.innerHTML='<div style="max-width:380px;width:100%">'
+      +'<div style="font-size:28px;font-weight:800;margin-bottom:6px">Jellii<span style="color:#f08c00">bean</span></div>'
+      +'<h1 style="font-size:22px;margin:0 0 8px">Set your own password</h1>'
+      +'<p style="color:#555;margin:0 0 16px">That was a temporary password from your welcome email. Choose your own now to open your dashboard.</p>'
+      +(tempPw?'':'<input id="forceCurPw" type="password" placeholder="Temporary password from your email" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:10px;border:1px solid #ccc;border-radius:10px;font:inherit">')
+      +'<input id="forceNewPw" type="password" placeholder="Your new password (at least 6 characters)" autocomplete="new-password" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:10px;border:1px solid #ccc;border-radius:10px;font:inherit">'
+      +'<input id="forceNewPw2" type="password" placeholder="Type it again" autocomplete="new-password" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:12px;border:1px solid #ccc;border-radius:10px;font:inherit">'
+      +'<button id="forcePwBtn" type="button" style="width:100%;padding:13px;border:0;border-radius:10px;background:#1a9e4b;color:#fff;font:inherit;font-weight:bold;cursor:pointer">Save my password</button>'
+      +'<p id="forcePwMsg" style="color:#c00;min-height:20px;margin:10px 0 0"></p></div>';
+    document.body.appendChild(o);
+    document.getElementById("forcePwBtn").addEventListener("click",function(){
+      var msg=document.getElementById("forcePwMsg");
+      var cur=tempPw||(document.getElementById("forceCurPw")||{}).value||"";
+      var nw=document.getElementById("forceNewPw").value;
+      var nw2=document.getElementById("forceNewPw2").value;
+      if(nw.length<6){msg.textContent="Your new password needs at least 6 characters.";return;}
+      if(nw!==nw2){msg.textContent="Those two don't match. Type the same password twice.";return;}
+      if(isTemp(nw)){msg.textContent="Pick your own password, not a temporary one.";return;}
+      msg.style.color="#555";msg.textContent="Saving...";
+      apiCall({action:"changePassword",token:sessionStorage.getItem(TOKEN_KEY)||"",currentPw:cur,newPw:nw}).then(function(res){
+        if(res&&res.ok){
+          sessionStorage.removeItem(FLAG);tempPw="";
+          o.remove();
+          var m=document.getElementById("pwMsg");if(m)m.textContent="Password changed. You're in.";
+        }else{
+          msg.style.color="#c00";
+          msg.textContent=(res&&res.error)||"Something went wrong. Try again.";
+        }
+      }).catch(function(){msg.style.color="#c00";msg.textContent="Something went wrong. Try again.";});
+    });
+    var f=document.getElementById(tempPw?"forceNewPw":"forceCurPw");if(f)f.focus();
+  }
+  function maybeShow(){
+    var dash=document.getElementById("dashView");
+    if(sessionStorage.getItem(FLAG)==="1"&&sessionStorage.getItem(TOKEN_KEY)&&dash&&!dash.classList.contains("hidden"))show();
+  }
+  var loginBtn=document.getElementById("loginBtn");
+  if(loginBtn)loginBtn.addEventListener("click",function(){
+    var pw=document.getElementById("pw");
+    if(pw&&isTemp(pw.value)){tempPw=pw.value;sessionStorage.setItem(FLAG,"1");}
+  });
+  var logout=document.getElementById("logoutLink");
+  if(logout)logout.addEventListener("click",function(){sessionStorage.removeItem(FLAG);tempPw="";});
+  setInterval(maybeShow,500);
+  maybeShow();
+})();</script></body>
 </html>
