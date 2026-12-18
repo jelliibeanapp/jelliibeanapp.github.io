@@ -73,7 +73,11 @@ a{color:#1a73e8}
 <p class="small">Calculator plan: first 200 free → $0.99 → $3.99 → $4.99.</p></section>
 
 <section id="people" class="card" data-detail="Every dealer associate who signs up: full name, phone, email, dealership name and address, tier/package purchased, signup date and time, and which sales rep sold them.">
-<h2>Dealer associates</h2><p>Name · Phone · Email · Dealership · Address · Tier/Package · Signup date &amp; time · Sales rep</p></section>
+<h2>Dealer associates</h2><p>Name · Phone · Email · Dealership · Address · Tier/Package · Signup date &amp; time · Sales rep</p>
+<div style="border:2px dashed #f08c00;border-radius:12px;padding:14px;margin-top:12px;background:#fff8f0">
+<p style="margin:0 0 6px"><b>EXAMPLE — not a real signup</b></p>
+<p style="margin:0;line-height:1.6">John Smith · 253-555-0100 · john@dealer.com<br>ABC Motors · Tacoma, WA<br>Cherry $19.99/month · Signed up Dec 17, 9:30 PM<br>Sales rep: Asante team · Status: Free trial</p>
+<p class="small">Real dealer associates will show here like this once Airtable + Stripe are wired in. This example comes out then.</p></div></section>
 
 <section class="card" data-detail="Potential dealer clients Asante's team is working: dealership, contact, phone/email, assigned rep, last visit, next follow-up. Move New → Contacted → Demo → Trial → Paid.">
 <h2>Potential clients</h2><p>New → Contacted → Demo → Trial → Paid</p></section>
@@ -90,7 +94,7 @@ a{color:#1a73e8}
 </div>
 
 <div id="detailView"><button id="minBtn">← Back</button><div id="detailBody" class="card" style="cursor:default;margin-top:16px"></div></div>
-<div class="card"><h2>EXAMPLE — Dealer Associate</h2><p>John Smith · 253-555-0100 · john@dealer.com<br>ABC Motors, Tacoma WA<br>Cherry $19.99 · Dec 17, 9:30 PM<br>Sales rep: Asante team</p></div></main>
+</main>
 <script>
 var HASH='11a9fea8aa2e14921842f8aa9d113800812083f9d0d0ce85f804f6abd28c67c0';
 var counts={calc:0,uniq:0,home:0,dash:0};
