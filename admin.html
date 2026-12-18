@@ -2,13 +2,12 @@
 <h1>Jelliibean Admin 🔒</h1>
 <div id="lock"><input id="pw" type="password" placeholder="Admin password"><button onclick="unlock()">Unlock</button><p><a href="mailto:legendthompsoncleaning@gmail.com?subject=Jelliibean%20admin%20password%20reset">Forgot password? Reset link</a></p></div>
 <div id="stats" style="display:none">
-<div class="card">Calculator visits<br><b id="calc">—</b></div>
-<div class="card">Homepage visits<br><b id="home">—</b></div>
-<div class="card">Dashboard visits<br><b id="dash">—</b></div>
-<div class="card">Traffic graph<canvas id="chart" width="500" height="180" style="width:100%"></canvas></div><div class="card">Users / Customers<br>Members, leads, revenue in Airtable + Stripe (links below)</div><div class="card">Plan: first 200 free → $0.99 → $3.99 → $4.99<br>Members/leads: check Airtable + Stripe</div>
+<div class="card">Calculator visits (refreshes count too)<br><b id="calc">—</b></div><div class="card">First-time calculator browsers — toward first 200 free<br><b id="uniq">—</b><div id="prog"></div></div>
+<div class="card">Homepage visits<br><b>Not counting yet</b></div>
+<div class="card">Dashboard visits<br><b>Not counting yet</b></div>
+<div class="card">Users / Customers<br>Members, leads, revenue in Airtable + Stripe (links below)</div><div class="card">Plan: first 200 free → $0.99 → $3.99 → $4.99<br>Members/leads: check Airtable + Stripe</div>
 <p><a href="https://jelliibeanapp.github.io/">Homepage</a> · <a href="calculator.html">Calculator</a> · <a href="dashboard.html">Dashboard</a></p>
 </div></main><script>
-async function count(ns,id){try{let r=await fetch('https://api.counterapi.dev/v1/'+ns+'/views/');let j=await r.json();document.getElementById(id).textContent=j.count||j.value||0}catch(e){document.getElementById(id).textContent='—'}}
-async function unlock(){let buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(document.getElementById('pw').value));let hex=[...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('');if(hex!=='11a9fea8aa2e14921842f8aa9d113800812083f9d0d0ce85f804f6abd28c67c0'){alert('Wrong password');return}document.getElementById('lock').style.display='none';document.getElementById('stats').style.display='block';count('jelliibean-calculator','calc');count('jelliibean-home','home');count('jelliibean-dashboard','dash');draw()}
-function draw(){let c=document.getElementById('chart'),x=c.getContext('2d');x.fillStyle='#2f9e44';[40,80,60,120,90,150,110].forEach((h,i)=>x.fillRect(20+i*65,170-h,42,h));x.fillStyle='#fff';x.fillText('Mon Tue Wed Thu Fri Sat Sun',20,178)}
+async function count(ns,id,prog){try{let r=await fetch('https://api.counterapi.dev/v1/'+ns+'/views/');let j=await r.json();let n=j.count||j.value||0;document.getElementById(id).textContent=n;if(prog)document.getElementById('prog').textContent=n+' / 200 free, then $0.99'}catch(e){document.getElementById(id).textContent='—'}}
+async function unlock(){let buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(document.getElementById('pw').value));let hex=[...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('');if(hex!=='11a9fea8aa2e14921842f8aa9d113800812083f9d0d0ce85f804f6abd28c67c0'){alert('Wrong password');return}document.getElementById('lock').style.display='none';document.getElementById('stats').style.display='block';count('jelliibean-calculator','calc');count('jelliibean-calculator-unique','uniq',true)}
 </script></body></html>
