@@ -15,7 +15,7 @@
 <p id="views" style="text-align:center;font-weight:700"></p></main><script>
 const $=id=>document.getElementById(id);
 [3,6,9,12,24,36,48,60,72,84].forEach(m=>{let b=document.createElement('button');b.textContent=m+' mo';b.onclick=()=>{$('term').value=m;calc()};$('terms').appendChild(b)});
-async function zipTax(){let z=$('zip').value.trim();if(z.length<5)return;try{let r=await fetch('https://webgis.dor.wa.gov/webapi/AddressRates.aspx?output=json&addr=&city=&zip='+z);let j=await r.json();if(j.Rate)$('tax').value=(j.Rate*100).toFixed(2)}catch(e){}calc()}
+async function zipTax(){let z=$('zip').value.trim();if(z.length<5)return;let est={'0':6.25,'1':8.0,'2':6.0,'3':7.0,'4':6.0,'5':6.5,'6':8.0,'7':8.25,'8':6.5,'9':8.5};if(z[0]=='9'&&z[1]=='8'){try{let r=await fetch('https://webgis.dor.wa.gov/webapi/AddressRates.aspx?output=json&addr=&city=&zip='+z);let j=await r.json();if(j.Rate){$('tax').value=(j.Rate*100).toFixed(2);calc();return}}catch(e){}}$('tax').value=est[z[0]]||7;calc()}
 function calc(){let price=+$('price').value||0,down=+$('down').value||0,trade=+$('trade').value||0,payoff=+$('payoff').value||0,taxRate=(+$('tax').value||0)/100,apr=(+$('apr').value||0)/100,term=+$('term').value||1;
 let tax=Math.max(price-Math.max(trade,0),0)*taxRate;
 let financed=Math.max(price+tax-down-trade+payoff,0);
@@ -23,6 +23,6 @@ let r=apr/12,monthly=r?financed*r/(1-Math.pow(1+r,-term)):financed/term;
 $('monthly').textContent='$'+monthly.toFixed(2)+'/mo';
 $('detail').textContent='Tax $'+tax.toFixed(2)+' · Financed $'+financed.toFixed(2)+' · Total $'+(monthly*term).toFixed(2);
 document.querySelectorAll('.terms button').forEach(b=>b.classList.toggle('on',parseInt(b.textContent)==term))}
-document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));$('share').onclick=async()=>{let d={title:'Jelliibean Free Auto Finance Calculator',text:'Free auto finance calculator — low terms too, 3, 6, 9 months and up.',url:location.href};if(navigator.share){try{await navigator.share(d)}catch(e){}}else{try{await navigator.clipboard.writeText(location.href);$('share').textContent='Link copied ✓'}catch(e){}}};$('zip').addEventListener('change',zipTax);calc();
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));$('share').onclick=async()=>{let d={title:'Jelliibean Free Auto Finance Calculator',text:'Free auto finance calculator — low terms too, 3, 6, 9 months and up.',url:location.href};if(navigator.share){try{await navigator.share(d)}catch(e){}}else{try{await navigator.clipboard.writeText(location.href);$('share').textContent='Link copied ✓'}catch(e){}}};$('zip').addEventListener('input',zipTax);calc();
 fetch('https://api.counterapi.dev/v1/jelliibean-calculator/views/up').then(r=>r.json()).then(j=>{document.getElementById('views').textContent='👀 '+(j.count||j.value||'')+' visits · first 200 free'}).catch(()=>{});
 </script></body></html>
