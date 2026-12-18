@@ -661,6 +661,7 @@ function prefillCalculator(lead, scroll) {
   document.getElementById("quoteEmail").value = lead.email || "";
   document.getElementById("quoteVin").value = lead.vin || "";
   if (lead.paymentType) document.getElementById("quotePayType").value = lead.paymentType;
+  var _td=String(lead.testDrive||""); var _m=_td.match(/(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})/); if(_m){document.getElementById("quoteTestDate").value=_m[1];document.getElementById("quoteTestTime").value=_m[2];} else {var _d=new Date(_td.replace(/^Requested\s*—\s*/,"")); if(!isNaN(_d)){document.getElementById("quoteTestDate").value=_d.toISOString().slice(0,10);document.getElementById("quoteTestTime").value=String(_d.getHours()).padStart(2,"0")+":"+String(_d.getMinutes()).padStart(2,"0");}}
   document.getElementById("calcSource").textContent = filled
     ? "Loaded from " + (lead.name || "this lead") + " — adjust any number to re-run it."
     : "No finance numbers on " + (lead.name || "this lead") + " yet — enter them here.";
