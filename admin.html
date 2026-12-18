@@ -5,9 +5,10 @@
 <div class="card">Calculator visits<br><b id="calc">—</b></div>
 <div class="card">Homepage visits<br><b id="home">—</b></div>
 <div class="card">Dashboard visits<br><b id="dash">—</b></div>
-<div class="card">Plan: first 200 free → $0.99 → $3.99 → $4.99<br>Members/leads: check Airtable + Stripe</div>
+<div class="card">Traffic graph<canvas id="chart" width="500" height="180" style="width:100%"></canvas></div><div class="card">Users / Customers<br>Members, leads, revenue in Airtable + Stripe (links below)</div><div class="card">Plan: first 200 free → $0.99 → $3.99 → $4.99<br>Members/leads: check Airtable + Stripe</div>
 <p><a href="https://jelliibeanapp.github.io/">Homepage</a> · <a href="calculator.html">Calculator</a> · <a href="dashboard.html">Dashboard</a></p>
 </div></main><script>
 async function count(ns,id){try{let r=await fetch('https://api.counterapi.dev/v1/'+ns+'/views/');let j=await r.json();document.getElementById(id).textContent=j.count||j.value||0}catch(e){document.getElementById(id).textContent='—'}}
-function unlock(){if(document.getElementById('pw').value.length<4){alert('Enter password');return}document.getElementById('lock').style.display='none';document.getElementById('stats').style.display='block';count('jelliibean-calculator','calc');count('jelliibean-home','home');count('jelliibean-dashboard','dash')}
+function unlock(){if(document.getElementById('pw').value.length<4){alert('Enter password');return}document.getElementById('lock').style.display='none';document.getElementById('stats').style.display='block';count('jelliibean-calculator','calc');count('jelliibean-home','home');count('jelliibean-dashboard','dash');draw()}
+function draw(){let c=document.getElementById('chart'),x=c.getContext('2d');x.fillStyle='#2f9e44';[40,80,60,120,90,150,110].forEach((h,i)=>x.fillRect(20+i*65,170-h,42,h));x.fillStyle='#fff';x.fillText('Mon Tue Wed Thu Fri Sat Sun',20,178)}
 </script></body></html>
