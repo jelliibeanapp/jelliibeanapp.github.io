@@ -12,7 +12,7 @@
 <button class="btn" id="share" style="width:100%;border:2px solid #f08c00;color:#f08c00;background:#fff;cursor:pointer;font-size:16px">Share this free calculator</button>
 <p style="color:#666;font-size:13px;text-align:center">Want it like an app? Tap Share in your browser, then Add to Home Screen.</p>
 <p style="color:#666;font-size:13px">Estimate only. Tax varies by ZIP/state.</p>
-<p style="text-align:center"><a href="https://buy.stripe.com/4gMeV7gkMbVlerJ8Oze3e0r" style="display:inline-block;background:#2f9e44;color:#fff;padding:13px 22px;border-radius:10px;font-weight:800;text-decoration:none">💚 Donate — support Jelliibean Calculator</a></p></main><script>
+<p style="text-align:center"><a href="https://buy.stripe.com/4gMeV7gkMbVlerJ8Oze3e0r" style="display:inline-block;background:#2f9e44;color:#fff;padding:13px 22px;border-radius:10px;font-weight:800;text-decoration:none">💚 With your donation, we keep this calculator free</a></p></main><script>
 const $=id=>document.getElementById(id);
 [3,6,9,12,24,36,48,60,72,84].forEach(m=>{let b=document.createElement('button');b.textContent=m+' mo';b.onclick=()=>{$('term').value=m;calc()};$('terms').appendChild(b)});
 async function zipTax(){let z=$('zip').value.trim();if(z.length<5)return;let est={'0':6.25,'1':8.0,'2':6.0,'3':7.0,'4':6.0,'5':6.5,'6':8.0,'7':8.25,'8':6.5,'9':8.5};if(z[0]=='9'&&z[1]=='8'){try{let r=await fetch('https://webgis.dor.wa.gov/webapi/AddressRates.aspx?output=json&addr=&city=&zip='+z);let j=await r.json();if(j.Rate){$('tax').value=(j.Rate*100).toFixed(2);calc();return}}catch(e){}}$('tax').value=est[z[0]]||7;calc()}
