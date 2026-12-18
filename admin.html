@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jelliibean Admin</title><style>body{font-family:system-ui;margin:0;background:#111;color:#fff}main{max-width:560px;margin:auto;padding:20px}.card{background:#1e1e1e;border-radius:14px;padding:16px;margin:12px 0}b{font-size:32px;color:#2f9e44}input,button{width:100%;padding:13px;border-radius:10px;border:0;font-size:17px;box-sizing:border-box}button{background:#f08c00;color:#fff;font-weight:800;margin-top:10px}a{color:#f08c00}</style></head><body><main>
+<h1>Jelliibean Admin 🔒</h1>
+<div id="lock"><input id="pw" type="password" placeholder="Admin password"><button onclick="unlock()">Unlock</button></div>
+<div id="stats" style="display:none">
+<div class="card">Calculator visits<br><b id="calc">—</b></div>
+<div class="card">Homepage visits<br><b id="home">—</b></div>
+<div class="card">Dashboard visits<br><b id="dash">—</b></div>
+<div class="card">Plan: first 200 free → $0.99 → $3.99 → $4.99<br>Members/leads: check Airtable + Stripe</div>
+<p><a href="https://jelliibeanapp.github.io/">Homepage</a> · <a href="calculator.html">Calculator</a> · <a href="dashboard.html">Dashboard</a></p>
+</div></main><script>
+async function count(ns,id){try{let r=await fetch('https://api.counterapi.dev/v1/'+ns+'/views/');let j=await r.json();document.getElementById(id).textContent=j.count||j.value||0}catch(e){document.getElementById(id).textContent='—'}}
+function unlock(){if(document.getElementById('pw').value.length<4){alert('Enter password');return}document.getElementById('lock').style.display='none';document.getElementById('stats').style.display='block';count('jelliibean-calculator','calc');count('jelliibean-home','home');count('jelliibean-dashboard','dash')}
+</script></body></html>
