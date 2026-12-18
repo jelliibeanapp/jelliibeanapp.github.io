@@ -1,17 +1,197 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><span style="color:#2f9e44">Jellii</span><span style="color:#f08c00">bean</span> Admin</title><style>body{font-family:system-ui;margin:0;background:#050816;color:#fff}main{max-width:560px;margin:auto;padding:20px}.card{background:#1e1e1e;border-radius:14px;padding:16px;margin:12px 0}b{font-size:32px;color:#2f9e44}input,button{width:100%;padding:13px;border-radius:10px;border:0;font-size:17px;box-sizing:border-box}button{background:#f08c00;color:#fff;font-weight:800;margin-top:10px}a{color:#f08c00}</style></head><body><main>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jelliibean Admin</title>
+<style>
+body{font-family:system-ui;margin:0;background:#050816;color:#fff}
+main{max-width:560px;margin:auto;padding:20px}
+.card{background:#1e1e1e;border-radius:14px;padding:16px;margin:12px 0;cursor:pointer}
+.card b{font-size:32px;color:#2f9e44}
+input,button{width:100%;padding:13px;border-radius:10px;border:0;font-size:17px;box-sizing:border-box}
+button{background:#f08c00;color:#fff;font-weight:800;margin-top:10px;cursor:pointer}
+a{color:#f08c00}
+#msg{min-height:22px;color:#ffd43b}
+.small{font-size:13px;opacity:.7}
+</style>
+</head>
+<body>
+<main>
 <h1><span style="color:#2f9e44">Jellii</span><span style="color:#f08c00">bean</span> Admin 🔒</h1>
-<div id="lock"><input id="pw" type="password" placeholder="Admin password"><button type="button" onclick="let e=document.getElementById('pw');e.type=e.type=='password'?'text':'password'">👁 Show password</button><button onclick="unlock()" style="background:#2f9e44">Unlock</button><p><a href="mailto:1legendt1@gmail.com?subject=Jelliibean%20admin%20password%20reset">Forgot password? Reset link</a></p></div>
+
+<div id="lock">
+  <form id="lockForm">
+    <input id="pw" type="password" placeholder="Admin password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <button type="button" id="eyeBtn">👁 Show password</button>
+    <button type="submit" id="unlockBtn" style="background:#2f9e44">Unlock</button>
+  </form>
+  <p id="msg"></p>
+  <p><a href="mailto:1legendt1@gmail.com?subject=Jelliibean%20admin%20password%20reset">Forgot password? Reset link</a></p>
+  <p class="small">Admin fix Dec 17 night — if you don't see this line, close the tab and reopen the link fresh.</p>
+</div>
+
 <div id="stats" style="display:none">
-<div class="card"><h2>Opportunity pipeline</h2><p>New → Contacted → Working → Pending → Won</p><canvas id="pipe" width="500" height="140" style="width:100%"></canvas></div><div class="card"><h2>Visits per day / week / month</h2><canvas id="visitsChart" width="500" height="180" style="width:100%"></canvas><p id="nowTime"></p><p>Time in app + quote email tracking: next backend step</p></div><div class="card">Calculator visits (refreshes count too)<br><b id="calc">—</b></div><div class="card">First-time calculator browsers — toward first 200 free<br><b id="uniq">—</b><div id="prog"></div></div>
-<div class="card">Homepage visits<br><b>0</b></div>
-<div class="card">Dashboard visits<br><b>0</b></div>
-<div class="card">Users / Customers<br>Members, leads, revenue in Airtable + Stripe (links below)</div><div class="card">Plan: first 200 free → $0.99 → $3.99 → $4.99<br>Members/leads: check Airtable + Stripe</div>
-<p><a href="https://jelliibeanapp.github.io/">Homepage</a> · <a href="calculator.html">Calculator</a> · <a href="dashboard.html">Dashboard</a></p>
-</div><div id="detailView" style="display:none;position:fixed;inset:0;background:#050816;padding:20px;overflow:auto"><button onclick="document.getElementById('detailView').style.display='none'" style="background:#f08c00">Minimize − back</button><div id="detailBody" style="margin-top:16px;font-size:18px;line-height:1.5"></div></div><div class="card"><h2>Dealer Associates</h2><p>Name · Phone · Email · Dealership · Address · Tier/Package · Signup date & time · Sales rep</p></div><div class="card"><h2>Potential Clients</h2><p>Dealer · Contact · Status · Assigned sales · Last visit</p><p>New → Contacted → Demo → Trial → Paid</p></div><div class="card"><h2>Sales Team</h2><p>Master: Legend · Manager: Asante · Sales: own dashboard</p><p><a href="team.html">Team login</a></p></div><button onclick="sessionStorage.clear();localStorage.clear();document.querySelectorAll('.card').forEach(c=>c.style.display='none');alert('Signed out')" style="background:#e03131;margin-top:20px">Sign out</button></main><script>
-async function count(ns,id,prog){try{let r=await fetch('https://api.counterapi.dev/v1/'+ns+'/views/');let j=await r.json();let n=j.count||j.value||0;document.getElementById(id).textContent=n;if(prog)document.getElementById('prog').textContent=n+' / 200 free, then $0.99'}catch(e){document.getElementById(id).textContent='—'}}
-async function unlock(){let buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(document.getElementById('pw').value));let hex=[...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('');if(hex!=='11a9fea8aa2e14921842f8aa9d113800812083f9d0d0ce85f804f6abd28c67c0'){alert('Wrong password');return}document.getElementById('lock').style.display='none';document.getElementById('stats').style.display='block';document.querySelectorAll('.card').forEach(c=>c.style.display='block');count('jelliibean-calculator','calc');count('jelliibean-calculator-unique','uniq',true)}
-let c=document.getElementById('pipe');if(c){let x=c.getContext('2d');x.strokeStyle='#8b9cf9';x.lineWidth=3;x.beginPath();[100,90,95,70,75,50,55,35,25].forEach((y,i)=>i?x.lineTo(20+i*55,y):x.moveTo(20,y));x.stroke()}
-document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{document.getElementById('detailBody').innerHTML=c.innerHTML+'<p>Details: live count above. Members/leads/revenue in Airtable + Stripe.</p>';document.getElementById('detailView').style.display='block'});
-document.getElementById('nowTime').textContent=new Date().toLocaleString();let v=document.getElementById('visitsChart');if(v){let x=v.getContext('2d');let s=[.4,.25,.2,.15],cols=['#2f9e44','#f08c00','#1971c2','#e64980'],a=0;s.forEach((v,i)=>{x.fillStyle=cols[i];x.beginPath();x.moveTo(250,80);x.arc(250,80,70,a,a+v*6.28);x.fill();a+=v*6.28});x.fillStyle='#fff'}}
-document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>{let d=document.getElementById('detailView');document.getElementById('detailBody').innerHTML=c.innerHTML+'<p>More info: counts, status, assigned, last visit, notes.</p>';d.style.display='block';d.style.zIndex=99}));
-</script></body></html>
+  <div class="card" data-detail="Pipeline stages for dealer associates and potential clients. Live stage counts come from Airtable members/leads — that wiring is the next backend step, so no fake numbers here.">
+    <h2>Opportunity pipeline</h2>
+    <p>New → Contacted → Working → Pending → Won</p>
+  </div>
+
+  <div class="card" data-detail="Pie is built from the real visit counters below: calculator, homepage, dashboard, and first-time calculator browsers. Visits count refreshes too. Day/week/month history needs the backend step — counters only hold totals right now.">
+    <h2>Visits — pie graph</h2>
+    <canvas id="visitsChart" width="500" height="220" style="width:100%"></canvas>
+    <p id="pieLegend">Loading counts…</p>
+    <p id="nowTime"></p>
+  </div>
+
+  <div class="card" data-detail="Calculator page visits. Refreshes count too. First 200 first-time browsers free, then $0.99 → $3.99 → $4.99.">
+    Calculator visits (refreshes count too)<br><b id="calc">—</b>
+  </div>
+
+  <div class="card" data-detail="First-time calculator browsers, counted once per browser. This is the number toward the first 200 free.">
+    First-time calculator browsers — toward first 200 free<br><b id="uniq">—</b><div id="prog"></div>
+  </div>
+
+  <div class="card" data-detail="Homepage visits, counted every load.">
+    Homepage visits<br><b id="home">—</b>
+  </div>
+
+  <div class="card" data-detail="Member dashboard visits, counted every load.">
+    Dashboard visits<br><b id="dash">—</b>
+  </div>
+
+  <div class="card" data-detail="Every dealer associate who signs up: full name, phone, email, dealership name and address, tier/package purchased, signup date and time, and which sales rep sold them. Records live in Airtable MEMBERSHIP + Stripe until this page is wired to show them directly.">
+    <h2>Dealer Associates</h2>
+    <p>Name · Phone · Email · Dealership · Address · Tier/Package · Signup date &amp; time · Sales rep</p>
+  </div>
+
+  <div class="card" data-detail="Potential dealer clients Asante's team is working: dealership, contact person, phone/email, assigned sales rep, last visit date/time, next follow-up, status. Move them New → Contacted → Demo → Trial → Paid.">
+    <h2>Potential Clients</h2>
+    <p>Dealer · Contact · Status · Assigned sales · Last visit</p>
+    <p>New → Contacted → Demo → Trial → Paid</p>
+  </div>
+
+  <div class="card" data-detail="Master admin: Legend — sees everything, assigns permissions. Manager: Asante. Sales staff: each gets their own login on this same admin page, sees only their own clients and progress. Invite-by-email with reset-password link, login location check vs assigned dealer, and performance tracking are the next build — staff logins are not live yet, only the master password works today.">
+    <h2>Sales Team</h2>
+    <p>Master: Legend · Manager: Asante · Sales: own login, own dashboard</p>
+    <p class="small">Staff logins + permissions + location: next build. Master login only today.</p>
+  </div>
+
+  <div class="card" data-detail="Members, leads, and revenue live in Airtable + Stripe until the admin backend wiring lands. Plan: first 200 calculator users free, then $0.99, then $3.99, then $4.99.">
+    <h2>Users / Customers</h2>
+    <p>Members, leads, revenue in Airtable + Stripe</p>
+    <p>Plan: first 200 free → $0.99 → $3.99 → $4.99</p>
+  </div>
+
+  <p><a href="https://jelliibeanapp.github.io/">Homepage</a> · <a href="calculator.html">Calculator</a> · <a href="dashboard.html">Dashboard</a></p>
+
+  <button id="signOutBtn" style="background:#e03131;margin-top:20px">Sign out</button>
+</div>
+
+<div id="detailView" style="display:none;position:fixed;inset:0;background:#050816;padding:20px;overflow:auto;z-index:99">
+  <button id="minBtn" style="background:#f08c00">Minimize − back</button>
+  <div id="detailBody" style="margin-top:16px;font-size:18px;line-height:1.5"></div>
+</div>
+</main>
+
+<script>
+var HASH = '11a9fea8aa2e14921842f8aa9d113800812083f9d0d0ce85f804f6abd28c67c0';
+var counts = {calc:0, uniq:0, home:0, dash:0};
+
+function drawPie() {
+  var v = document.getElementById('visitsChart');
+  var x = v.getContext('2d');
+  var parts = [
+    ['Calculator', counts.calc, '#2f9e44'],
+    ['Homepage', counts.home, '#f08c00'],
+    ['Dashboard', counts.dash, '#1971c2'],
+    ['First-time browsers', counts.uniq, '#e64980']
+  ];
+  var total = parts.reduce(function(s,p){return s+p[1];},0);
+  x.clearRect(0,0,500,220);
+  if (!total) {
+    x.fillStyle = '#444';
+    x.beginPath(); x.arc(250,100,80,0,6.283); x.fill();
+    document.getElementById('pieLegend').textContent = 'No visits counted yet.';
+    return;
+  }
+  var a = -Math.PI/2;
+  parts.forEach(function(p){
+    if (!p[1]) return;
+    var sweep = (p[1]/total) * 6.283;
+    x.fillStyle = p[2];
+    x.beginPath(); x.moveTo(250,100); x.arc(250,100,80,a,a+sweep); x.closePath(); x.fill();
+    a += sweep;
+  });
+  document.getElementById('pieLegend').innerHTML = parts.map(function(p){
+    return '<span style="color:'+p[2]+'">■</span> ' + p[0] + ': ' + p[1];
+  }).join(' &nbsp; ');
+}
+
+async function count(ns, id, key, prog) {
+  try {
+    var r = await fetch('https://api.counterapi.dev/v1/' + ns + '/views/');
+    var j = await r.json();
+    var n = Number(j.count || j.value || 0);
+    counts[key] = n;
+    document.getElementById(id).textContent = n;
+    if (prog) document.getElementById('prog').textContent = n + ' / 200 free, then $0.99';
+  } catch(e) {
+    document.getElementById(id).textContent = '—';
+  }
+  drawPie();
+}
+
+async function unlock() {
+  var msg = document.getElementById('msg');
+  var pw = document.getElementById('pw').value.trim();
+  if (!pw) { msg.textContent = 'Type your password first.'; return; }
+  msg.textContent = 'Checking…';
+  try {
+    var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw));
+    var hex = Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+    if (hex !== HASH) { msg.textContent = 'Wrong password — tap 👁 Show to check what you typed.'; return; }
+  } catch(e) {
+    msg.textContent = 'This browser blocked the password check. Open the link in Safari/Chrome, not inside another app.';
+    return;
+  }
+  msg.textContent = '';
+  document.getElementById('lock').style.display = 'none';
+  document.getElementById('stats').style.display = 'block';
+  document.getElementById('nowTime').textContent = new Date().toLocaleString();
+  count('jelliibean-calculator', 'calc', 'calc');
+  count('jelliibean-calculator-unique', 'uniq', 'uniq', true);
+  count('jelliibean-home', 'home', 'home');
+  count('jelliibean-dashboard', 'dash', 'dash');
+}
+
+function signOut() {
+  document.getElementById('stats').style.display = 'none';
+  document.getElementById('detailView').style.display = 'none';
+  document.getElementById('pw').value = '';
+  document.getElementById('msg').textContent = 'Signed out. Type password to unlock again.';
+  document.getElementById('lock').style.display = 'block';
+  window.scrollTo(0,0);
+}
+
+document.getElementById('lockForm').addEventListener('submit', function(e){ e.preventDefault(); unlock(); });
+document.getElementById('eyeBtn').addEventListener('click', function(){
+  var e = document.getElementById('pw');
+  e.type = (e.type === 'password') ? 'text' : 'password';
+  this.textContent = (e.type === 'password') ? '👁 Show password' : '🙈 Hide password';
+});
+document.getElementById('signOutBtn').addEventListener('click', signOut);
+document.getElementById('minBtn').addEventListener('click', function(){
+  document.getElementById('detailView').style.display = 'none';
+});
+document.querySelectorAll('.card').forEach(function(c){
+  c.addEventListener('click', function(ev){
+    if (ev.target.closest('a,button')) return;
+    document.getElementById('detailBody').innerHTML =
+      c.innerHTML + '<p>' + (c.getAttribute('data-detail') || '') + '</p>';
+    document.getElementById('detailView').style.display = 'block';
+  });
+});
+</script>
+</body>
+</html>
