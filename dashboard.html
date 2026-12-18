@@ -52,7 +52,7 @@
   .col{background:#fff;border:1px solid #e4e7e4;border-radius:14px;padding:10px;min-height:140px;box-shadow:0 1px 3px rgba(16,24,16,.04);}
   .colhead{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#3d4740;padding:7px 9px;margin:-2px -2px 10px;background:#f2f7f2;border-radius:9px;}
   .dot{width:9px;height:9px;border-radius:50%;background:#2f9e44;flex:none;}
-  .dot.Contacted{background:#f08c00;} .dot.Working{background:#1c5fd6;} .dot.Won{background:#2f9e44;} .dot.Lost{background:#aaa;}
+  .dot.Contacted{background:#f08c00;} .dot.Working{background:#1c5fd6;} .dot.Pending{background:#9333ea;} .dot.Won{background:#2f9e44;} .dot.Lost{background:#aaa;}
   .colcount{margin-left:auto;background:#eee;color:#555;border-radius:999px;padding:1px 8px;font-size:12px;}
   .card{background:#fff;border:1px solid #e1e6e1;border-radius:11px;padding:12px;margin-bottom:9px;box-shadow:0 1px 2px rgba(16,24,16,.05);transition:border-color .15s,box-shadow .15s;}
   .card:hover{border-color:#bcd8c2;box-shadow:0 3px 10px rgba(16,24,16,.08);}
@@ -74,7 +74,7 @@
   .closebtn{width:auto;background:#f1f1f1;color:#333;padding:8px 14px;font-size:14px;}
   .badge{font-size:12px;font-weight:bold;padding:3px 9px;border-radius:999px;background:#e8f5e9;color:#2f9e44;white-space:nowrap;}
   .badge.Contacted{background:#fff4e0;color:#e67700;} .badge.Working{background:#e7f0fe;color:#1c5fd6;}
-  .badge.Won{background:#2f9e44;color:#fff;} .badge.Lost{background:#f1f1f1;color:#888;}
+  .badge.Pending{background:#f3e8ff;color:#9333ea;} .badge.Won{background:#2f9e44;color:#fff;} .badge.Lost{background:#f1f1f1;color:#888;}
   .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 22px;}
   .group{margin:12px 0;}
   .group-title{font-size:13px;font-weight:bold;letter-spacing:.04em;text-transform:uppercase;color:#2f9e44;margin-bottom:4px;}
@@ -419,7 +419,7 @@ var ALL_LEADS = [];
 var EXPANDED = {};
 var STATUS_FILTER = "All";
 var MONTH_FILTER = false;
-var STATUSES = ["New", "Contacted", "Working", "Won", "Lost"];
+var STATUSES = ["New", "Contacted", "Working", "Pending", "Won", "Lost"];
 
 function renderChips() {
   var counts = { All: ALL_LEADS.length };
