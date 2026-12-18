@@ -1298,6 +1298,7 @@ document.getElementById("dealOverlay").addEventListener("input", function (e) {
 document.getElementById("dealOverlay").addEventListener("click", function (e) {
   if (e.target.id === "dealPdfBtn") makeDealPdf();
 });
+document.getElementById("quoteVin").addEventListener("input",function(){var v=this.value.trim().toUpperCase();this.value=v;if(v.length!==17)return;fetch("https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/"+encodeURIComponent(v)+"?format=json").then(function(r){return r.json()}).then(function(d){var x=d.Results&&d.Results[0];if(!x)return;if(x.ModelYear)document.getElementById("quoteYear").value=x.ModelYear;if(x.Make)document.getElementById("quoteMake").value=x.Make;if(x.Model)document.getElementById("quoteModel").value=x.Model;if(x.Trim)document.getElementById("quoteTrim").value=x.Trim;var f=(x.FuelTypePrimary||"").toLowerCase();var fuel=f.indexOf("diesel")>-1?"Diesel":f.indexOf("electric")>-1?"Electric":f.indexOf("hybrid")>-1?"Hybrid":f?"Gas":"";if(fuel)document.getElementById("quoteFuel").value=fuel;var b=(x.BodyClass||"").toLowerCase();var t=b.indexOf("suv")>-1||b.indexOf("sport utility")>-1?"SUV":b.indexOf("pickup")>-1||b.indexOf("truck")>-1?"Truck":b.indexOf("van")>-1?"Van":b.indexOf("convertible")>-1?"Convertible":b.indexOf("hatchback")>-1?"Hatchback":b.indexOf("wagon")>-1?"Wagon":b.indexOf("coupe")>-1?"Coupe":b?"Sedan":"";if(t)document.getElementById("quoteType").value=t;if(typeof updateQuotePreview==="function")updateQuotePreview();}).catch(function(){});});
 </script>
 </body>
 </html>
