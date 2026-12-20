@@ -63,29 +63,31 @@ a{color:#1a73e8}
 <table><thead><tr><th>Source</th><th id="srcMonthHead">This month</th><th id="srcYearHead">This year</th><th>Share</th></tr></thead><tbody id="sourceRows"><tr><td colspan="4">Loading…</td></tr></tbody></table>
 <p class="small">Use tagged links: ?src=fb-group · ?src=fb-page · ?src=dealer-monday · ?src=share. Google/Facebook detected automatically when the browser sends it.</p></section>
 
-<section id="performance" class="card" data-detail="Monthly and yearly performance: homepage, calculator, dashboard visits by month and year. Signups and revenue join this table when Airtable + Stripe wiring lands — no fake numbers.">
+<section id="performance" class="card" data-detail="Monthly and yearly performance: homepage, calculator, dashboard visits by month and year. Signups and MRR below are live from Airtable + Stripe once the admin token is entered — no fake numbers.">
 <h2>Monthly + yearly performance</h2>
 <div class="kpis">
 <div class="kpi"><div class="label" id="monthLabel">This month visits</div><b id="monthVisits">—</b><div class="note" id="monthSplit">home + calculator</div></div>
 <div class="kpi"><div class="label" id="yearLabel">This year visits</div><b id="yearVisits">—</b><div class="note" id="yearSplit">home + calculator</div></div>
-<div class="kpi"><div class="label">Signups</div><b>—</b><div class="note">Airtable wiring next</div></div>
-<div class="kpi"><div class="label">Revenue</div><b>—</b><div class="note">Stripe wiring next</div></div>
+<div class="kpi"><div class="label">Signups this month</div><b id="signupsMonth">—</b><div class="note" id="signupsNote">loading real members…</div></div>
+<div class="kpi"><div class="label">MRR</div><b id="mrr">—</b><div class="note" id="mrrNote">monthly recurring, not collected yet</div></div>
 </div>
 <table style="margin-top:14px"><thead><tr><th>Month</th><th>Homepage</th><th>Calculator</th><th>Total</th></tr></thead><tbody id="monthRows"><tr><td colspan="4">Loading…</td></tr></tbody></table>
 </section>
 
-<section id="conversions" class="card" data-detail="One flow: signup in Stripe → member created automatically → welcome email + QR → shows here once Airtable + Stripe are wired into this page. Members, tier, signup date/time, and revenue live in Airtable + Stripe until that wiring lands.">
+<section id="conversions" class="card" data-detail="One flow: signup in Stripe → member created automatically → welcome email + QR → shows here live from Airtable + Stripe after the admin token is entered once on this device.">
 <h2>Signups &amp; sales</h2>
 <p>Signup → member → QR → dashboard, one flow.</p>
-<p class="small">Members · tier/package · signup date &amp; time · revenue: wiring Airtable + Stripe into this screen is the next build, on the free backend you already have — no extra hosting.</p>
+<p class="small" id="adminDataMsg">Loading real signups + MRR…</p>
+<button type="button" id="adminTokenBtn" style="width:auto;padding:9px 16px;font-size:14px">Enter / change admin token</button>
 <p class="small">Calculator plan: first 200 free → $0.99 → $3.99 → $4.99.</p></section>
 
 <section id="people" class="card" data-detail="Every dealer associate who signs up: full name, phone, email, dealership name and address, tier/package purchased, signup date and time, and which sales rep sold them.">
 <h2>Dealer associates</h2><p>Name · Phone · Email · Dealership · Address · Tier/Package · Signup date &amp; time · Sales rep</p>
-<div style="border:2px dashed #f08c00;border-radius:12px;padding:14px;margin-top:12px;background:#fff8f0">
+<div id="memberList"></div>
+<div id="exampleCard" style="border:2px dashed #f08c00;border-radius:12px;padding:14px;margin-top:12px;background:#fff8f0">
 <p style="margin:0 0 6px"><b>EXAMPLE — not a real signup</b></p>
 <p style="margin:0;line-height:1.6">John Smith · 253-555-0100 · john@dealer.com<br>ABC Motors · Tacoma, WA<br>Cherry $19.99/month · Signed up Dec 17, 9:30 PM<br>Sales rep: Legend team · Status: Free trial</p>
-<p class="small">Real dealer associates will show here like this once Airtable + Stripe are wired in. This example comes out then.</p></div></section>
+<p class="small">Real dealer associates replace this example once the admin token loads live data.</p></div></section>
 
 <section class="card" data-detail="Potential dealer clients Legend's team is working: dealership, contact, phone/email, assigned rep, last visit, next follow-up. Move New → Contacted → Demo → Trial → Paid.">
 <h2>Potential clients</h2><p>New → Contacted → Demo → Trial → Paid</p></section>
@@ -149,6 +151,49 @@ async function loadPerf(){
  var mrows=await Promise.all(months.map(async function(dd){var k=dd.getFullYear()+'-'+String(dd.getMonth()+1).padStart(2,'0');var h=await perf('home-'+k),c=await perf('calc-'+k);return '<tr><td>'+dd.toLocaleString(undefined,{month:'long',year:'numeric'})+'</td><td>'+h+'</td><td>'+c+'</td><td><b>'+(h+c)+'</b></td></tr>'}));
  document.getElementById('monthRows').innerHTML=mrows.join('');
 }
+
+var ADMIN_API='https://script.google.com/macros/s/AKfycbx8invhFqPX4GMoF7I1JQmm9MyqgpCHzRwmanBP_lkaD6I3t4D664B8Kj1jxQmAwgoM/exec';
+function escAdmin(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function adminMsg(t){var e=document.getElementById('adminDataMsg');if(e)e.textContent=t;}
+async function loadAdminData(forcePrompt){
+ var token='';
+ try{token=localStorage.getItem('jb-admin-token')||'';}catch(e){}
+ if(!token||forcePrompt){
+  token=window.prompt('Enter your Jelliibean admin token (the ADMIN_TOKEN you set in Apps Script). It stays only on this device. Never share it in chat.')||'';
+  token=token.trim();
+  if(!token){adminMsg('Admin token not entered — signups, MRR and member list stay hidden. Tap “Enter / change admin token” when ready.');return;}
+  try{localStorage.setItem('jb-admin-token',token);}catch(e){}
+ }
+ adminMsg('Loading real signups + MRR…');
+ try{
+  var r=await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'adminStats',adminToken:token})});
+  var j=await r.json();
+  if(!j.ok){
+   if(j.code==='unauthorized'){try{localStorage.removeItem('jb-admin-token');}catch(e){}
+    adminMsg('That admin token was wrong, so nothing loaded. Tap “Enter / change admin token” and type the exact ADMIN_TOKEN from Apps Script.');}
+   else if(j.code==='admin_token_not_set'){adminMsg('ADMIN_TOKEN is not set in Apps Script yet — set it in Project Settings → Script properties, then tap “Enter / change admin token”.');}
+   else adminMsg(j.error||'Could not load admin data. Try again in a minute.');
+   return;
+  }
+  document.getElementById('signupsMonth').textContent=j.signupsThisMonth;
+  document.getElementById('signupsNote').textContent=j.signupsThisYear+' this year · '+j.memberCount+' members total';
+  if(j.mrrCents==null){document.getElementById('mrr').textContent='—';
+   document.getElementById('mrrNote').textContent=j.stripeError||'MRR unavailable';}
+  else{document.getElementById('mrr').textContent='$'+(j.mrrCents/100).toFixed(2)+'/mo';
+   document.getElementById('mrrNote').textContent='MRR incl. trials · $'+((j.mrrActiveCents||0)/100).toFixed(2)+' active · '+j.activeSubscriptions+' active, '+j.trialingSubscriptions+' trial — not collected yet';}
+  adminMsg('Live from Airtable + Stripe · updated '+new Date(j.generatedAt).toLocaleString()+(j.stripeError?' · '+j.stripeError:''));
+  var ex=document.getElementById('exampleCard');if(ex)ex.style.display='none';
+  var list=document.getElementById('memberList');
+  if(!j.members.length){list.innerHTML='<p class="small">No members yet — first real signup will show here.</p>';return;}
+  list.innerHTML=j.members.map(function(m){
+   var when=m.startDate?new Date(m.startDate.length<=10?m.startDate+'T12:00:00':m.startDate).toLocaleDateString():'';
+   return '<div style="border:1px solid #dadce0;border-radius:12px;padding:14px;margin-top:12px">'
+    +'<p style="margin:0;line-height:1.6"><b>'+escAdmin(m.name||m.email)+'</b> · Member '+escAdmin(m.memberId)
+    +'<br>'+escAdmin(m.phone)+(m.phone&&m.email?' · ':'')+escAdmin(m.email)
+    +'<br>'+escAdmin(m.tier)+(when?' · Signed up '+escAdmin(when):'')
+    +'<br>Status: '+escAdmin(m.status||'—')+'</p></div>';}).join('');
+ }catch(e){adminMsg('Could not reach the admin backend. Check connection and tap “Enter / change admin token” to retry.');}
+}
 async function unlock(){
  var msg=document.getElementById('msg'),pw=document.getElementById('pw').value.trim();
  if(!pw){msg.textContent='Type your password first.';return;}
@@ -165,6 +210,7 @@ async function unlock(){
  count('jelliibean-home','home','home');
  count('jelliibean-dashboard','dash','dash');
  loadPerf();
+ loadAdminData(false);
 }
 function signOut(){document.getElementById('stats').style.display='none';
  document.getElementById('detailView').style.display='none';
@@ -176,6 +222,7 @@ document.getElementById('eyeBtn').addEventListener('click',function(){var e=docu
  e.type=(e.type==='password')?'text':'password';
  this.textContent=(e.type==='password')?'👁 Show password':'🙈 Hide password';});
 document.getElementById('signOutBtn').addEventListener('click',signOut);
+document.getElementById('adminTokenBtn').addEventListener('click',function(){loadAdminData(true);});
 document.getElementById('minBtn').addEventListener('click',function(){document.getElementById('detailView').style.display='none';});
 document.querySelectorAll('.card,.kpi').forEach(function(c){
  c.addEventListener('click',function(ev){
