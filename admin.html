@@ -78,7 +78,7 @@ a{color:#1a73e8}
 <h2>Signups &amp; sales</h2>
 <p>Signup → member → QR → dashboard, one flow.</p>
 <p class="small" id="adminDataMsg">Loading real signups + MRR…</p>
-<button type="button" id="adminTokenBtn" style="width:auto;padding:9px 16px;font-size:14px">Enter / change admin token</button>
+<input id="adminTokenInput" type="password" placeholder="Paste admin token here" autocomplete="off" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #dadce0;border-radius:10px;margin:8px 0"><button type="button" id="adminTokenBtn" style="width:auto;padding:9px 16px;font-size:14px">Save token &amp; load data</button>
 <p class="small">Calculator plan: first 200 free → $0.99 → $3.99 → $4.99.</p></section>
 
 <section id="people" class="card" data-detail="Every dealer associate who signs up: full name, phone, email, dealership name and address, tier/package purchased, signup date and time, and which sales rep sold them.">
@@ -158,13 +158,8 @@ function adminMsg(t){var e=document.getElementById('adminDataMsg');if(e)e.textCo
 async function loadAdminData(forcePrompt){
  var token='';
  try{token=localStorage.getItem('jb-admin-token')||'';}catch(e){}
- if(!token||forcePrompt){
-  token=window.prompt('Enter your Jelliibean admin token (the ADMIN_TOKEN you set in Apps Script). It stays only on this device. Never share it in chat.')||'';
-  token=token.trim();
-  if(!token){adminMsg('Admin token not entered — signups, MRR and member list stay hidden. Tap “Enter / change admin token” when ready.');return;}
-  try{localStorage.setItem('jb-admin-token',token);}catch(e){}
- }
- adminMsg('Loading real signups + MRR…');
+ var inp=document.getElementById('adminTokenInput'); if(inp&&inp.value.trim())token=inp.value.trim(); if(!token){adminMsg('Admin token not entered — signups, MRR and member list stay hidden. Tap “Enter / change admin token” when ready.');return;}
+ try{localStorage.setItem('jb-admin-token',token);}catch(e){} adminMsg('Loading real signups + MRR…');
  try{
   var r=await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'adminStats',adminToken:token,token:token})});
   var j=await r.json();
