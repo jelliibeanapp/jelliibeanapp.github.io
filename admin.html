@@ -166,7 +166,7 @@ async function loadAdminData(forcePrompt){
  }
  adminMsg('Loading real signups + MRR…');
  try{
-  var r=await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'adminStats',adminToken:token})});
+  var r=await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'adminStats',adminToken:token,token:token})});
   var j=await r.json();
   if(!j.ok){
    if(j.code==='unauthorized'||j.error==='unauthorized'){try{localStorage.removeItem('jb-admin-token');}catch(e){}
