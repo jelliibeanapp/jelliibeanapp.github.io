@@ -42,9 +42,9 @@ a{color:#1a73e8}
 </div>
 
 <div id="stats" style="display:none">
-<nav><a href="#overview">Overview</a><a href="#acquisition">Where visits come from</a><a href="#conversions">Signups &amp; sales</a><a href="#people">Dealer associates</a><a href="#team">Sales team</a></nav>
-<div class="pills"><span class="pill on">All time</span><span class="pill off">Today</span><span class="pill off">Last 7 days</span><span class="pill off">Last 28 days</span></div>
-<p class="small">All-time totals are live now. Today / 7-day / 28-day history turns on with the free backend wiring — counters only hold totals today, so nothing here is made up.</p>
+<nav><a href="#overview">Overview</a><a href="#acquisition">Where visits come from</a><a href="#performance">Monthly + yearly</a><a href="#conversions">Signups &amp; sales</a><a href="#people">Dealer associates</a><a href="#team">Sales team</a></nav>
+<div class="pills"><span class="pill on">All time</span><span class="pill on">This month</span><span class="pill on">This year</span></div>
+<p class="small">Monthly + yearly performance tracking started Dec 19, 2026. Real counters only — earlier traffic stays in all-time totals.</p>
 
 <section id="overview">
 <div class="kpis">
@@ -58,13 +58,21 @@ a{color:#1a73e8}
 <p id="pieLegend" class="small">Loading counts…</p><p id="nowTime" class="small"></p></div>
 </section>
 
-<section id="acquisition" class="card" data-detail="Acquisition: homepage brings people in, calculator is the free hook, dashboard is members working. Source detail (Facebook, QR scan, direct) needs the backend step.">
+<section id="acquisition" class="card" data-detail="Real source counts from tagged links and referrers, tracked monthly and yearly from Dec 19, 2026.">
 <h2>Where visits come from</h2>
-<table><tr><th>Page</th><th>Visits</th><th>Job</th></tr>
-<tr><td>Homepage</td><td id="home2">—</td><td>Signup</td></tr>
-<tr><td>Calculator</td><td id="calc2">—</td><td>Free hook → trial</td></tr>
-<tr><td>Dashboard</td><td id="dash2">—</td><td>Members working leads</td></tr></table>
-<p class="small">Facebook / QR / direct source split: next backend step.</p></section>
+<table><thead><tr><th>Source</th><th id="srcMonthHead">This month</th><th id="srcYearHead">This year</th><th>Share</th></tr></thead><tbody id="sourceRows"><tr><td colspan="4">Loading…</td></tr></tbody></table>
+<p class="small">Use tagged links: ?src=fb-group · ?src=fb-page · ?src=dealer-monday · ?src=share. Google/Facebook detected automatically when the browser sends it.</p></section>
+
+<section id="performance" class="card" data-detail="Monthly and yearly performance: homepage, calculator, dashboard visits by month and year. Signups and revenue join this table when Airtable + Stripe wiring lands — no fake numbers.">
+<h2>Monthly + yearly performance</h2>
+<div class="kpis">
+<div class="kpi"><div class="label" id="monthLabel">This month visits</div><b id="monthVisits">—</b><div class="note" id="monthSplit">home + calculator</div></div>
+<div class="kpi"><div class="label" id="yearLabel">This year visits</div><b id="yearVisits">—</b><div class="note" id="yearSplit">home + calculator</div></div>
+<div class="kpi"><div class="label">Signups</div><b>—</b><div class="note">Airtable wiring next</div></div>
+<div class="kpi"><div class="label">Revenue</div><b>—</b><div class="note">Stripe wiring next</div></div>
+</div>
+<table style="margin-top:14px"><thead><tr><th>Month</th><th>Homepage</th><th>Calculator</th><th>Total</th></tr></thead><tbody id="monthRows"><tr><td colspan="4">Loading…</td></tr></tbody></table>
+</section>
 
 <section id="conversions" class="card" data-detail="One flow: signup in Stripe → member created automatically → welcome email + QR → shows here once Airtable + Stripe are wired into this page. Members, tier, signup date/time, and revenue live in Airtable + Stripe until that wiring lands.">
 <h2>Signups &amp; sales</h2>
@@ -76,14 +84,14 @@ a{color:#1a73e8}
 <h2>Dealer associates</h2><p>Name · Phone · Email · Dealership · Address · Tier/Package · Signup date &amp; time · Sales rep</p>
 <div style="border:2px dashed #f08c00;border-radius:12px;padding:14px;margin-top:12px;background:#fff8f0">
 <p style="margin:0 0 6px"><b>EXAMPLE — not a real signup</b></p>
-<p style="margin:0;line-height:1.6">John Smith · 253-555-0100 · john@dealer.com<br>ABC Motors · Tacoma, WA<br>Cherry $19.99/month · Signed up Dec 17, 9:30 PM<br>Sales rep: Asante team · Status: Free trial</p>
+<p style="margin:0;line-height:1.6">John Smith · 253-555-0100 · john@dealer.com<br>ABC Motors · Tacoma, WA<br>Cherry $19.99/month · Signed up Dec 17, 9:30 PM<br>Sales rep: Legend team · Status: Free trial</p>
 <p class="small">Real dealer associates will show here like this once Airtable + Stripe are wired in. This example comes out then.</p></div></section>
 
-<section class="card" data-detail="Potential dealer clients Asante's team is working: dealership, contact, phone/email, assigned rep, last visit, next follow-up. Move New → Contacted → Demo → Trial → Paid.">
+<section class="card" data-detail="Potential dealer clients Legend's team is working: dealership, contact, phone/email, assigned rep, last visit, next follow-up. Move New → Contacted → Demo → Trial → Paid.">
 <h2>Potential clients</h2><p>New → Contacted → Demo → Trial → Paid</p></section>
 
-<section id="team" class="card" data-detail="Master admin: Legend sees everything and assigns permissions. Manager: Asante. Sales staff each get their own login on this same admin page and see only their clients and progress. Invite by email with reset-password link, login location vs assigned dealer, and performance tracking are the next build — master login only today.">
-<h2>Sales team</h2><p>Master: Legend · Manager: Asante · Sales: own login, own dashboard</p>
+<section id="team" class="card" data-detail="Master admin: Legend sees everything and assigns permissions. Sales staff each get their own login on this same admin page and see only their clients and progress. Invite by email with reset-password link, login location vs assigned dealer, and performance tracking are the next build — master login only today.">
+<h2>Sales team</h2><p>Master: Legend · Sales: own login, own dashboard</p>
 <p class="small">Staff logins + permissions + location check: next build.</p></section>
 
 <section class="card" data-detail="Opportunity pipeline for dealer associates and potential clients. Live stage counts come from Airtable once wired — no fake numbers here.">
@@ -119,6 +127,28 @@ async function count(ns,id,key){
  }catch(e){document.getElementById(id).textContent='—';}
  draw();
 }
+
+async function perf(key){try{var r=await fetch('https://api.counterapi.dev/v1/jelliibean-perf/'+key+'/');var j=await r.json();return Number(j.count||j.value||0)}catch(e){return 0}}
+async function loadPerf(){
+ var d=new Date(),y=d.getFullYear(),m=y+'-'+String(d.getMonth()+1).padStart(2,'0');
+ var monthName=d.toLocaleString(undefined,{month:'long',year:'numeric'});
+ document.getElementById('srcMonthHead').textContent=monthName;
+ document.getElementById('srcYearHead').textContent=y;
+ document.getElementById('monthLabel').textContent=monthName+' visits';
+ document.getElementById('yearLabel').textContent=y+' visits';
+ var sources=[['fb-group','Facebook group'],['fb-page','Facebook Page'],['facebook','Facebook (auto)'],['google','Google'],['dealer-monday','Dealer Monday'],['share','Share / text'],['calculator-share','Calculator share'],['direct','Direct / QR / other']];
+ var rows=await Promise.all(sources.map(async function(s){return [s[1],await perf('src-'+s[0]+'-'+m),await perf('src-'+s[0]+'-'+y)]}));
+ var totalM=rows.reduce(function(a,r){return a+r[1]},0);
+ document.getElementById('sourceRows').innerHTML=rows.map(function(r){var pct=totalM?Math.round(r[1]/totalM*100):0;return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+pct+'%<div class="bar"><i style="width:'+pct+'%"></i></div></td></tr>'}).join('');
+ var vals=await Promise.all([perf('home-'+m),perf('calc-'+m),perf('home-'+y),perf('calc-'+y)]);
+ document.getElementById('monthVisits').textContent=vals[0]+vals[1];
+ document.getElementById('monthSplit').textContent='Homepage '+vals[0]+' · Calculator '+vals[1];
+ document.getElementById('yearVisits').textContent=vals[2]+vals[3];
+ document.getElementById('yearSplit').textContent='Homepage '+vals[2]+' · Calculator '+vals[3];
+ var months=[];for(var i=0;i<12;i++){var dd=new Date(y,d.getMonth()-i,1);months.push(dd)}
+ var mrows=await Promise.all(months.map(async function(dd){var k=dd.getFullYear()+'-'+String(dd.getMonth()+1).padStart(2,'0');var h=await perf('home-'+k),c=await perf('calc-'+k);return '<tr><td>'+dd.toLocaleString(undefined,{month:'long',year:'numeric'})+'</td><td>'+h+'</td><td>'+c+'</td><td><b>'+(h+c)+'</b></td></tr>'}));
+ document.getElementById('monthRows').innerHTML=mrows.join('');
+}
 async function unlock(){
  var msg=document.getElementById('msg'),pw=document.getElementById('pw').value.trim();
  if(!pw){msg.textContent='Type your password first.';return;}
@@ -134,6 +164,7 @@ async function unlock(){
  count('jelliibean-calculator-unique','uniq','uniq');
  count('jelliibean-home','home','home');
  count('jelliibean-dashboard','dash','dash');
+ loadPerf();
 }
 function signOut(){document.getElementById('stats').style.display='none';
  document.getElementById('detailView').style.display='none';
