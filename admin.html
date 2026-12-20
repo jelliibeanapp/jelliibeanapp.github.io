@@ -169,9 +169,9 @@ async function loadAdminData(forcePrompt){
   var r=await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'adminStats',adminToken:token})});
   var j=await r.json();
   if(!j.ok){
-   if(j.code==='unauthorized'){try{localStorage.removeItem('jb-admin-token');}catch(e){}
+   if(j.code==='unauthorized'||j.error==='unauthorized'){try{localStorage.removeItem('jb-admin-token');}catch(e){}
     adminMsg('That admin token was wrong, so nothing loaded. Tap “Enter / change admin token” and type the exact ADMIN_TOKEN from Apps Script.');}
-   else if(j.code==='admin_token_not_set'){adminMsg('ADMIN_TOKEN is not set in Apps Script yet — set it in Project Settings → Script properties, then tap “Enter / change admin token”.');}
+   else if(j.code==='admin_token_not_set'||j.error==='admin_token_not_set'){adminMsg('ADMIN_TOKEN is not set in Apps Script yet — set it in Project Settings → Script properties, then tap “Enter / change admin token”.');}
    else adminMsg(j.error||'Could not load admin data. Try again in a minute.');
    return;
   }
