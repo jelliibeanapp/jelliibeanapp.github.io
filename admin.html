@@ -122,7 +122,7 @@ function draw(){
  document.getElementById('progBar').style.width=pct+'%';
 }
 async function count(ns,id,key){
- try{var r=await fetch('https://abacus.jasoncameron.dev/info/'+ns+'/views');var j=await r.json();
+ try{var r=await fetch('https://abacus.jasoncameron.dev/info/'+ns+'/views');var txt=await r.text(); var j; try{j=JSON.parse(txt);}catch(pe){adminMsg('Backend replied non-JSON: '+txt.slice(0,140));return;}
   var n=Math.max(0,Number(j.count||j.value||0));counts[key]=n;document.getElementById(id).textContent=n;
   var id2=document.getElementById(id+'2');if(id2)id2.textContent=n;
   if(key==='uniq')document.getElementById('prog').textContent=n+' / 200 free, then $0.99';
@@ -130,7 +130,7 @@ async function count(ns,id,key){
  draw();
 }
 
-async function perf(key){try{var r=await fetch('https://abacus.jasoncameron.dev/info/jelliibean-perf/'+key);var j=await r.json();return Math.max(0,Number(j.count||j.value||0))}catch(e){return 0}}
+async function perf(key){try{var r=await fetch('https://abacus.jasoncameron.dev/info/jelliibean-perf/'+key);var txt=await r.text(); var j; try{j=JSON.parse(txt);}catch(pe){adminMsg('Backend replied non-JSON: '+txt.slice(0,140));return;}return Math.max(0,Number(j.count||j.value||0))}catch(e){return 0}}
 async function loadPerf(){
  var d=new Date(),y=d.getFullYear(),m=y+'-'+String(d.getMonth()+1).padStart(2,'0');
  var monthName=d.toLocaleString(undefined,{month:'long',year:'numeric'});
@@ -162,7 +162,7 @@ async function loadAdminData(forcePrompt){
  try{localStorage.setItem('jb-admin-token',token);}catch(e){} adminMsg('Loading real signups + MRR…');
  try{
   var r=await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'adminStats',adminToken:token,token:token})});
-  var j=await r.json();
+  var txt=await r.text(); var j; try{j=JSON.parse(txt);}catch(pe){adminMsg('Backend replied non-JSON: '+txt.slice(0,140));return;}
   if(!j.ok){
    if(j.code==='unauthorized'||j.error==='unauthorized'){try{localStorage.removeItem('jb-admin-token');}catch(e){}
     adminMsg('That admin token was wrong, so nothing loaded. Tap “Enter / change admin token” and type the exact ADMIN_TOKEN from Apps Script.');}
