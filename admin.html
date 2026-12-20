@@ -170,7 +170,7 @@ async function loadAdminData(forcePrompt){
    else adminMsg(j.error||'Could not load admin data. Try again in a minute.');
    return;
   }
-  document.getElementById('signupsMonth').textContent=j.signupsThisMonth;
+  j.members=j.members||j.recentMembers||[]; j.signupsThisMonth=(j.signupsThisMonth!=null?j.signupsThisMonth:(j.newThisMonth||0)); j.signupsThisYear=(j.signupsThisYear!=null?j.signupsThisYear:(j.newThisYear||0)); j.memberCount=(j.memberCount!=null?j.memberCount:(j.totalMembers!=null?j.totalMembers:j.members.length)); document.getElementById('signupsMonth').textContent=j.signupsThisMonth;
   document.getElementById('signupsNote').textContent=j.signupsThisYear+' this year · '+j.memberCount+' members total';
   if(j.mrrCents==null){document.getElementById('mrr').textContent='—';
    document.getElementById('mrrNote').textContent=j.stripeError||'MRR unavailable';}
@@ -181,13 +181,13 @@ async function loadAdminData(forcePrompt){
   var list=document.getElementById('memberList');
   if(!j.members.length){list.innerHTML='<p class="small">No members yet — first real signup will show here.</p>';return;}
   list.innerHTML=j.members.map(function(m){
-   var when=m.startDate?new Date(m.startDate.length<=10?m.startDate+'T12:00:00':m.startDate).toLocaleDateString():'';
+   var sd=m.startDate||m.createdAt||m.createdTime||''; var when=sd?new Date(String(sd).length<=10?sd+'T12:00:00':sd).toLocaleDateString():'';
    return '<div style="border:1px solid #dadce0;border-radius:12px;padding:14px;margin-top:12px">'
-    +'<p style="margin:0;line-height:1.6"><b>'+escAdmin(m.name||m.email)+'</b> · Member '+escAdmin(m.memberId)
+    +'<p style="margin:0;line-height:1.6"><b>'+escAdmin(m.name||m.email)+'</b> · Member '+escAdmin(m.memberId||m.id||'')
     +'<br>'+escAdmin(m.phone)+(m.phone&&m.email?' · ':'')+escAdmin(m.email)
     +'<br>'+escAdmin(m.tier)+(when?' · Signed up '+escAdmin(when):'')
     +'<br>Status: '+escAdmin(m.status||'—')+'</p></div>';}).join('');
- }catch(e){adminMsg('Could not reach the admin backend. Check connection and tap “Enter / change admin token” to retry.');}
+ }catch(e){adminMsg('Backend error: '+(e&&e.message?e.message:e)+' — tap Save token to retry.');}
 }
 async function unlock(){
  var msg=document.getElementById('msg'),pw=document.getElementById('pw').value.trim();
