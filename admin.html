@@ -170,12 +170,12 @@ async function loadAdminData(forcePrompt){
    else adminMsg(j.error||'Could not load admin data. Try again in a minute.');
    return;
   }
-  j.members=j.members||j.recentMembers||[]; j.signupsThisMonth=(j.signupsThisMonth!=null?j.signupsThisMonth:(j.newThisMonth||0)); j.signupsThisYear=(j.signupsThisYear!=null?j.signupsThisYear:(j.newThisYear||0)); j.memberCount=(j.memberCount!=null?j.memberCount:(j.totalMembers!=null?j.totalMembers:j.members.length)); document.getElementById('signupsMonth').textContent=j.signupsThisMonth;
+  j.members=j.members||j.recentMembers||[]; j.signupsThisMonth=(j.signupsThisMonth!=null?j.signupsThisMonth:(j.newThisMonth!=null?j.newThisMonth:(j.thisMonth||0))); j.signupsThisYear=(j.signupsThisYear!=null?j.signupsThisYear:(j.newThisYear!=null?j.newThisYear:((j.signupsByMonth||[]).reduce(function(a,x){return a+(x.count||0)},0)))); j.memberCount=(j.memberCount!=null?j.memberCount:(j.totalMembers!=null?j.totalMembers:j.members.length)); document.getElementById('signupsMonth').textContent=j.signupsThisMonth;
   document.getElementById('signupsNote').textContent=j.signupsThisYear+' this year · '+j.memberCount+' members total';
   if(j.mrrCents==null){document.getElementById('mrr').textContent='—';
    document.getElementById('mrrNote').textContent=j.stripeError||'MRR unavailable';}
   else{document.getElementById('mrr').textContent='$'+(j.mrrCents/100).toFixed(2)+'/mo';
-   document.getElementById('mrrNote').textContent='MRR incl. trials · $'+((j.mrrActiveCents||0)/100).toFixed(2)+' active · '+j.activeSubscriptions+' active, '+j.trialingSubscriptions+' trial — not collected yet';}
+   document.getElementById('mrrNote').textContent='MRR incl. trials · $'+((j.mrrActiveCents||0)/100).toFixed(2)+' active · '+j.activeSubscriptions+' active, '+(j.trialingSubscriptions||0)+' trial — not collected yet';}
   adminMsg('Live from Airtable + Stripe · updated '+new Date(j.generatedAt).toLocaleString()+(j.stripeError?' · '+j.stripeError:''));
   var ex=document.getElementById('exampleCard');if(ex)ex.style.display='none';
   var list=document.getElementById('memberList');
@@ -185,7 +185,7 @@ async function loadAdminData(forcePrompt){
    return '<div style="border:1px solid #dadce0;border-radius:12px;padding:14px;margin-top:12px">'
     +'<p style="margin:0;line-height:1.6"><b>'+escAdmin(m.name||m.email)+'</b> · Member '+escAdmin(m.memberId||m.id||'')
     +'<br>'+escAdmin(m.phone)+(m.phone&&m.email?' · ':'')+escAdmin(m.email)
-    +'<br>'+escAdmin(m.tier)+(when?' · Signed up '+escAdmin(when):'')
+    +'<br>'+escAdmin(m.tier||m.plan||'')+(when?' · Signed up '+escAdmin(when):'')
     +'<br>Status: '+escAdmin(m.status||'—')+'</p></div>';}).join('');
  }catch(e){adminMsg('Backend error: '+(e&&e.message?e.message:e)+' — tap Save token to retry.');}
 }
