@@ -130,7 +130,7 @@ async function count(ns,id,key){
  draw();
 }
 
-async function perf(key){try{var r=await fetch('https://abacus.jasoncameron.dev/info/jelliibean-perf/'+key);var txt=await r.text(); var j; try{j=JSON.parse(txt);}catch(pe){adminMsg('Backend replied non-JSON: '+txt.slice(0,140));return;}return Math.max(0,Number(j.count||j.value||0))}catch(e){return 0}}
+async function perf(key){for(var attempt=0;attempt<3;attempt++){try{var r=await fetch('https://abacus.jasoncameron.dev/info/jelliibean-perf/'+key);if(!r.ok)throw new Error('counter '+r.status);var j=await r.json();return Math.max(0,Number(j.count||j.value||0))}catch(e){if(attempt===2)return 0;await new Promise(function(res){setTimeout(res,400*(attempt+1))})}}return 0}
 async function loadPerf(){
  var d=new Date(),y=d.getFullYear(),m=y+'-'+String(d.getMonth()+1).padStart(2,'0');
  var monthName=d.toLocaleString(undefined,{month:'long',year:'numeric'});
@@ -147,8 +147,12 @@ async function loadPerf(){
  document.getElementById('monthSplit').textContent='Homepage '+vals[0]+' · Calculator '+vals[1];
  document.getElementById('yearVisits').textContent=vals[2]+vals[3];
  document.getElementById('yearSplit').textContent='Homepage '+vals[2]+' · Calculator '+vals[3];
- var months=[];for(var i=0;i<12;i++){var dd=new Date(y,d.getMonth()-i,1);months.push(dd)}
- var mrows=await Promise.all(months.map(async function(dd){var k=dd.getFullYear()+'-'+String(dd.getMonth()+1).padStart(2,'0');var h=await perf('home-'+k),c=await perf('calc-'+k);return '<tr><td>'+dd.toLocaleString(undefined,{month:'long',year:'numeric'})+'</td><td>'+h+'</td><td>'+c+'</td><td><b>'+(h+c)+'</b></td></tr>'}));
+ var mrows=[];
+ for(var i=0;i<12;i++){var dd=new Date(y,d.getMonth()-i,1);var k=dd.getFullYear()+'-'+String(dd.getMonth()+1).padStart(2,'0');
+  // Current month reuses the KPI counters above so the table can never disagree with the top cards.
+  var h=(i===0)?vals[0]:await perf('home-'+k);
+  var c=(i===0)?vals[1]:await perf('calc-'+k);
+  mrows.push('<tr><td>'+dd.toLocaleString(undefined,{month:'long',year:'numeric'})+'</td><td>'+h+'</td><td>'+c+'</td><td><b>'+(h+c)+'</b></td></tr>');}
  document.getElementById('monthRows').innerHTML=mrows.join('');
 }
 
