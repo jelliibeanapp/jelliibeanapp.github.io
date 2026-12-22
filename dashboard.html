@@ -257,14 +257,14 @@
         <div class="form-section">Deal numbers</div>
         <label>Vehicle price ($)<input id="calcPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="20000"></label>
         <label>Down payment ($)<input id="calcDown" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
-        <label>Trade-in value ($, minus if negative)<input id="calcTrade" type="text" inputmode="text" placeholder="0 or -3000"></label>
+        <label>Trade-in value ($, minus if negative)<input id="calcTrade" type="text" inputmode="decimal" placeholder="0 or -3000"></label>
         <label>Trade payoff owed ($)<input id="calcPayoff" type="number" min="0" step="any" inputmode="decimal" placeholder="0 if owned"></label>
-        <label>ZIP code (for tax)<input id="calcZip" type="text" inputmode="numeric" maxlength="5" placeholder="98467"></label>
+        <label>ZIP code (for tax)<input id="calcZip" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="98467"></label>
         <label>Sales tax % (ZIP fills it, or type %)<input id="calcTax" type="number" min="0" step="any" inputmode="decimal" placeholder="10.1"></label>
         
         <label>APR (%)<input id="calcApr" type="number" min="0" step="any" inputmode="decimal" placeholder="10"></label>
         <label style="display:none">Lease residual value ($)<input id="calcResidual" type="number" min="0" step="any" inputmode="decimal" placeholder="Lease only"></label>
-        <label>Term (months)<input id="calcTerm" type="number" min="1" max="120" step="1" inputmode="numeric" value="12"></label>
+        <label>Term (months)<input id="calcTerm" type="number" min="1" max="120" step="1" inputmode="decimal" value="12"></label>
       </div>
       <div class="termchips" id="termChips">
         <button type="button" class="termchip" data-term="3">3 mo</button>
