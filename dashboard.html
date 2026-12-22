@@ -243,9 +243,11 @@
           <label>Fuel type<select id="quoteFuel"><option value="">Select fuel</option><option>Gas</option><option>Diesel</option><option>Hybrid</option><option>Electric</option></select></label>
           <label>Payment type<select id="quotePayType"><option>Finance</option><option>Lease</option><option>Cash</option><option>Not sure yet</option></select></label>
           <div class="form-section">Customer</div>
-          <label>Customer name<input id="quoteName" type="text" placeholder="Customer name" autocomplete="off"></label>
+          <label>First name<input id="quoteFirst" type="text" placeholder="First name" autocomplete="off"></label>
+          <label>Last name<input id="quoteLast" type="text" placeholder="Last name" autocomplete="off"></label>
+          <input id="quoteName" type="hidden">
           <label>Phone<input id="quotePhone" type="tel" placeholder="555-010-0000" autocomplete="off"></label>
-          <label>Email<input id="quoteEmail" type="email" placeholder="customer@email.com" autocomplete="off"></label>
+          <label style="grid-column:1/-1">Email<input id="quoteEmail" type="email" placeholder="customer@email.com" autocomplete="off"></label>
           <div class="form-section">Test drive</div>
           <label style="font-size:14px;font-weight:bold;">Test drive date<input id="quoteTestDate" style="font-size:14px;font-weight:bold;padding:10px 4px;" type="date"></label>
           <label style="font-size:14px;font-weight:bold;">Test drive time<input id="quoteTestTime" style="font-size:14px;font-weight:bold;padding:10px 4px;" type="time"></label>
@@ -1362,5 +1364,5 @@ sessionStorage so a refresh / restored session still blocks. */
   if(logout)logout.addEventListener("click",function(){sessionStorage.removeItem(FLAG);tempPw="";});
   setInterval(maybeShow,500);
   maybeShow();
-})();</script><script>fetch('https://abacus.jasoncameron.dev/hit/jelliibean-dashboard/views').catch(()=>{})</script></body>
+})();</script><script>fetch('https://abacus.jasoncameron.dev/hit/jelliibean-dashboard/views').catch(()=>{})</script><script>(function(){function sync(){var f=document.getElementById('quoteFirst'),l=document.getElementById('quoteLast'),n=document.getElementById('quoteName');if(f&&l&&n)n.value=(f.value.trim()+' '+l.value.trim()).trim()}function split(){var f=document.getElementById('quoteFirst'),l=document.getElementById('quoteLast'),n=document.getElementById('quoteName');if(!f||!l||!n||f.value||l.value)return;var p=(n.value||'').trim().split(/\s+/);f.value=p.shift()||'';l.value=p.join(' ')}document.addEventListener('input',function(e){if(e.target.id=='quoteFirst'||e.target.id=='quoteLast')sync()});setInterval(split,500)})();</script></body>
 </html>
