@@ -82,10 +82,10 @@ a{color:#1a73e8}
 <p class="small">Calculator plan: first 200 free → $0.99 → $3.99 → $4.99.</p></section>
 
 <section id="customer-leads" class="card" style="cursor:default">
-<h2>🚗 Customer leads — Sell / Buy (Legend only)</h2>
-<p class="small">Customers scan <b>customer.html</b> (Sell my car / Buy a car). Sell leads can include VIN or license plate/tag + up to 4 car photos (private Drive links — open while signed into the JELLIIBEAN Google account; photos also attached to the email alert). Leads land here + email. Group them, download CSV, offer the bundle to dealerships through the network. <b>Written quote:</b> on a Sell lead enter amount + dealer + valid days, pick <b>Sell</b> (dealer buys it) or <b>Trade</b> (trade-in value), add appointment address + date/time, tap Send — quote + appointment email to the customer if they left an email, and a text-ready quote with the appointment appears to open in your Messages app or copy (no auto-text gateway, you tap send). Customer scans from home, you send the offer + where/when to bring the car. Phone is required on the form; email is only needed for the email copy. Consent to share info incl. VIN/plate/photos with the dealer network is collected on the form.</p>
+<h2>🚗 Customer leads — Sell / Buy / Trade-In (Legend only)</h2>
+<p class="small">Customers scan <b>customer.html</b> (Sell = no trade / Buy = no trade / Trade-In = switch cars). Sell and Trade-In leads can include VIN or license plate/tag + up to 4 car photos (private Drive links — open while signed into the JELLIIBEAN Google account; photos also attached to the email alert). Leads land here + email. Group them, download CSV, offer the bundle to dealerships through the network. <b>Written quote:</b> on a Sell or Trade-In lead enter amount + dealer + valid days (Sell quote = dealer buys it; Trade-In quote = trade-in value toward the car they want), add appointment address + date/time, tap Send — quote + appointment email to the customer if they left an email, and a text-ready quote with the appointment appears to open in your Messages app or copy (no auto-text gateway, you tap send). Customer scans from home, you send the offer + where/when to bring the car. Phone is required on the form; email is only needed for the email copy. Consent to share info incl. VIN/plate/photos with the dealer network is collected on the form.</p>
 <p id="clCounts"><b>Loading…</b></p>
-<div class="pills"><button class="pill on" data-clf="All">All</button><button class="pill" data-clf="Sell">Sell</button><button class="pill" data-clf="Buy">Buy</button><button class="pill" data-clf="New">New only</button><button class="pill" data-clf="Quoted">Quoted</button></div>
+<div class="pills"><button class="pill on" data-clf="All">All</button><button class="pill" data-clf="Sell">Sell</button><button class="pill" data-clf="Buy">Buy</button><button class="pill" data-clf="Trade">Trade-In</button><button class="pill" data-clf="New">New only</button><button class="pill" data-clf="Quoted">Quoted</button></div>
 <button id="clCsv" style="width:auto;padding:9px 16px;font-size:14px">⬇ Download CSV (bundle for dealership)</button>
 <div id="clList"><p class="small">Enter admin token above, then tap Save token &amp; load data.</p></div></section>
 
@@ -224,7 +224,7 @@ function clLocalInputValue(iso){
  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes());
 }
 function clQuoteHtml(l){
- if(l.type!=='Sell')return '';
+ if(l.type!=='Sell'&&l.type!=='Trade')return '';
  var has=l.quoteAmount&&l.quoteDealer;
  var html='<div style="border-top:1px solid #e8eaed;margin-top:12px;padding-top:12px">'
   +'<p style="margin:0 0 8px"><b>✍️ Written quote</b>'+(has?' — <b>'+escAdmin(clMoney(l.quoteAmount))+'</b> '+(l.quoteType==='Trade'?'trade-in at ':'purchase from ')+escAdmin(l.quoteDealer)
@@ -238,8 +238,7 @@ function clQuoteHtml(l){
   +'<input data-q="days" type="number" min="1" max="90" inputmode="numeric" placeholder="Days" value="7" style="padding:10px;font-size:16px"></div>'
   +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">'
   +'<select data-q="type" aria-label="Sell or trade" style="padding:10px;font-size:16px">'
-  +'<option value="Sell"'+(l.quoteType!=='Trade'?' selected':'')+'>Sell — dealer buys it</option>'
-  +'<option value="Trade"'+(l.quoteType==='Trade'?' selected':'')+'>Trade — trade-in value</option></select>'
+  +(l.type==='Trade'?'<option value="Trade" selected>Trade — trade-in value</option>':'<option value="Sell" selected>Sell — dealer buys it</option>')+'</select>'
   +'<input data-q="apptAt" type="datetime-local" aria-label="Appointment date and time" value="'+escAdmin(clLocalInputValue(l.appointmentAt))+'" style="padding:10px;font-size:16px"></div>'
   +'<input data-q="apptAddress" placeholder="Appointment address (dealer name + street, city)" value="'+escAdmin(l.appointmentAddress||'')+'" style="padding:10px;font-size:16px;margin-top:8px">'
   +'<p class="small" style="margin:6px 0 0">Appointment address + date/time go in the email + text. Both or neither; must be future and before the quote expires.</p>'
@@ -257,8 +256,9 @@ function clQuoteHtml(l){
 function clRender(){
  var rows=clLeads.filter(function(l){return clFilter==='All'||l.type===clFilter||l.status===clFilter});
  document.getElementById('clList').innerHTML=rows.length?rows.map(function(l){
-  var car=l.type==='Sell'?[l.year,l.make,l.model].filter(Boolean).join(' ')+(l.miles?' · '+Number(l.miles).toLocaleString()+' mi':'')+(l.condition?' · '+l.condition:'')+(l.askingPrice?' · wants $'+Number(l.askingPrice).toLocaleString():'')
-   :(l.want||'')+(l.budget?' · budget $'+Number(l.budget).toLocaleString():'')+(l.paymentGoal?' · $'+l.paymentGoal+'/mo':'')+(l.timeline?' · '+l.timeline:'');
+  var cur=[l.year,l.make,l.model].filter(Boolean).join(' ')+(l.miles?' · '+Number(l.miles).toLocaleString()+' mi':'')+(l.condition?' · '+l.condition:'')+(l.askingPrice?' · wants $'+Number(l.askingPrice).toLocaleString():'');
+  var wantTxt=(l.want||'')+(l.budget?' · budget $'+Number(l.budget).toLocaleString():'')+(l.paymentGoal?' · $'+l.paymentGoal+'/mo':'')+(l.downPayment?' · down $'+Number(l.downPayment).toLocaleString():'')+(l.timeline?' · '+l.timeline:'');
+  var car=l.type==='Sell'?cur:(l.type==='Trade'?'Current: '+cur+' → Wants: '+wantTxt:wantTxt);
   var photoLinks=(l.photos&&l.photos.length)?l.photos.map(function(p,i){return {url:p.url,thumb:p.thumb||p.url,n:i+1}})
    :(l.photoUrls||[]).map(function(u,i){var id=(l.photoFileIds||[])[i];return {url:u,thumb:id?'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w300':u,n:i+1}});
   var photoHtml=photoLinks.length?'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'+photoLinks.map(function(p){
@@ -273,7 +273,7 @@ async function loadCustomerLeads(token){
   var j=await r.json();
   if(!j.ok){document.getElementById('clCounts').textContent=j.error||'Customer leads not loaded.';return;}
   clLeads=j.leads||[];
-  document.getElementById('clCounts').innerHTML='<b>'+clLeads.length+' total · '+j.sellCount+' Sell · '+j.buyCount+' Buy · '+j.newCount+' New · '+(j.quotedCount||0)+' Quoted</b>';
+  document.getElementById('clCounts').innerHTML='<b>'+clLeads.length+' total · '+j.sellCount+' Sell · '+j.buyCount+' Buy · '+(j.tradeCount||0)+' Trade-In · '+j.newCount+' New · '+(j.quotedCount||0)+' Quoted</b>';
   clRender();
  }catch(e){document.getElementById('clCounts').textContent='Customer leads backend not deployed yet — email alerts are the record until then.';}
 }
