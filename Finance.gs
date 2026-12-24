@@ -165,6 +165,7 @@ function submitFinanceLead(api) {
     GmailApp.sendEmail('legendthompsoncleaning@gmail.com',
       '💳 Finance pre-qual ' + code + ': ' + car + ' — ' + name, lines.join('\n'));
   } catch (err2) { Logger.log('finance lead email failed: ' + err2); }
+  if (recordId && typeof crmAutoRouteLead_ === 'function') crmAutoRouteLead_('finance', recordId);
   return { ok: true, financeCode: code, id: recordId };
 }
 
@@ -188,7 +189,11 @@ function finMap_(r) {
     city: f['CITY'] || '', state: f['STATE'] || '', zip: f['ZIP'] || '',
     pageSource: f['PAGE SOURCE'] || '',
     status: f['STATUS'] || 'New', notes: f['NOTES'] || '',
-    createdAt: f['CREATED AT'] || r.createdTime, updatedAt: f['UPDATED AT'] || ''
+    createdAt: f['CREATED AT'] || r.createdTime, updatedAt: f['UPDATED AT'] || '',
+    assignedDealerId: f['ASSIGNED DEALER ID'] || '',
+    assignedDealerName: f['ASSIGNED DEALER NAME'] || '',
+    assignedAt: f['ASSIGNED AT'] || '',
+    dealerStatus: f['DEALER STATUS'] || '', dealerNotes: f['DEALER NOTES'] || ''
   };
 }
 

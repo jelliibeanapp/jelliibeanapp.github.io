@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dealer CRM — JELLIIBEAN</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f8f4;color:#202124}
+header{background:#fff;border-bottom:1px solid #e3e8e0;padding:14px 18px;position:sticky;top:0;z-index:5}
+.brand{font-size:26px;font-weight:900;letter-spacing:.5px}.brand .g{color:#2f9e44}.brand .o{color:#f08c00}
+.sub{color:#5f6368;font-size:13px;margin-top:2px}
+main{max-width:900px;margin:auto;padding:16px}
+.card{background:#fff;border:1px solid #e3e8e0;border-radius:14px;padding:18px;margin:14px 0}
+input,button,select,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #dadce0;font-size:16px;background:#fff;font-family:inherit}
+button{background:#2f9e44;color:#fff;font-weight:700;border:0;margin-top:10px;cursor:pointer}
+button.orange{background:#f08c00}button.ghost{background:#fff;color:#2f9e44;border:1px solid #2f9e44}
+button.small{width:auto;padding:9px 14px;font-size:14px;margin-top:0}
+label{font-size:13px;color:#5f6368;display:block;margin:12px 0 4px}
+.msg{min-height:22px;font-size:14px}.msg.err{color:#b3261e}.msg.ok{color:#14532d}
+.small{font-size:13px;color:#5f6368;line-height:1.5}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.pill{width:auto;border:1px solid #dadce0;background:#fff;color:#202124;border-radius:999px;padding:8px 14px;font-size:14px;margin-top:0}
+.pill.on{background:#e6f4ea;color:#14532d;border-color:#2f9e44;font-weight:700}
+.pill.hot.on{background:#fdecea;color:#b3261e;border-color:#b3261e}
+.pill.warm.on{background:#fff4e0;color:#8a5300;border-color:#f08c00}
+.pill.cold.on{background:#e8f0fe;color:#1a56db;border-color:#1a56db}
+.lead{border:1px solid #e3e8e0;border-left:6px solid #dadce0;border-radius:12px;padding:14px;margin:12px 0;background:#fff}
+.lead.Hot{border-left-color:#d93025}.lead.Warm{border-left-color:#f08c00}
+.lead.Cold{border-left-color:#1a56db}.lead.Closed{opacity:.65}
+.heat{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;vertical-align:middle}
+.heat.Hot{background:#fdecea;color:#b3261e}.heat.Warm{background:#fff4e0;color:#8a5300}
+.heat.Cold{background:#e8f0fe;color:#1a56db}.heat.Closed{background:#eee;color:#5f6368}
+.tag{display:inline-block;background:#e6f4ea;color:#14532d;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}.row .narrow{flex:0 0 auto}
+a.btn{display:inline-block;background:#f08c00;color:#fff;font-weight:700;text-decoration:none;border-radius:10px;padding:11px 16px;text-align:center}
+a.btn.green{background:#2f9e44}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:12px 0}
+.kpi{background:#fff;border:1px solid #e3e8e0;border-radius:12px;padding:12px;text-align:center}
+.kpi b{display:block;font-size:26px}.kpi span{font-size:12px;color:#5f6368}
+details{margin-top:10px}summary{cursor:pointer;color:#2f9e44;font-weight:700}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.tabs button{width:auto;margin-top:0;padding:10px 14px;border-radius:999px;background:#fff;color:#14532d;border:1px solid #2f9e44;font-size:14px}
+.tabs button.on{background:#2f9e44;color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.pipecol{background:#f6f8f4;border:1px solid #e3e8e0;border-radius:12px;padding:10px}
+.pipecol h4{margin:4px 0 8px}
+.barrow{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:14px}
+.barrow span{flex:0 0 150px}.barrow .bar{flex:1;background:#e8f0e8;border-radius:999px;height:14px;overflow:hidden}
+.barrow .bar i{display:block;height:100%;background:linear-gradient(90deg,#2f9e44,#f08c00)}
+</style></head><body>
+<header><div class="brand"><span class="g">JELLII</span><span class="o">BEAN</span></div>
+<div class="sub">Dealer CRM · dashboard · pipeline · leads · tasks · appointments · inventory · reports · team — no barcode, just log in</div></header>
+<main>
+
+<section id="loginCard" class="card" style="max-width:480px;margin:24px auto">
+<h2 style="margin-top:0">🏢 Dealer log in</h2>
+<p class="small">Your dealership CRM: JELLIIBEAN leads + your own leads, pipeline, follow-ups, appointments, inventory, reports and team logins. No outside CRM needed.</p>
+<form id="loginForm">
+<label for="email">Login email</label>
+<input id="email" type="email" autocomplete="username" autocapitalize="off" placeholder="you@dealership.com">
+<label for="pw">Password</label>
+<input id="pw" type="password" autocomplete="current-password" placeholder="Your password">
+<button type="submit" id="loginBtn">Log in to my CRM</button>
+</form>
+<p class="msg" id="loginMsg"></p>
+<p class="small"><a href="#" id="forgotLink">Forgot password?</a></p>
+<div id="resetBox" style="display:none">
+<label for="resetEmail">Email for reset link</label>
+<input id="resetEmail" type="email" autocomplete="email" placeholder="you@dealership.com">
+<button type="button" class="ghost" id="resetBtn">Email me a reset link</button>
+</div>
+<div id="newPwBox" style="display:none">
+<label for="newPw">Set a new password (8+ characters)</label>
+<input id="newPw" type="password" autocomplete="new-password">
+<button type="button" class="orange" id="newPwBtn">Save new password</button>
+</div>
+</section>
+
+<section id="portal" style="display:none">
+<nav class="tabs" id="crmTabs">
+<button type="button" data-tab="dashboard" class="on">🏠 Dashboard</button>
+<button type="button" data-tab="pipeline">📊 Pipeline</button>
+<button type="button" data-tab="leads">👥 Leads</button>
+<button type="button" data-tab="tasks">✅ Tasks</button>
+<button type="button" data-tab="appointments">📅 Appointments</button>
+<button type="button" data-tab="inventory">🚗 Inventory</button>
+<button type="button" data-tab="reports">📈 Reports</button>
+<button type="button" data-tab="team">🧑‍🤝‍🧑 Team</button>
+<button type="button" data-tab="settings">⚙️ Settings</button>
+</nav>
+<p class="small" id="meLine"></p>
+
+<section data-pane="dashboard">
+<div class="kpis" id="dashKpis"></div>
+<div class="card"><h3 style="margin-top:0">🔥 Hot leads — work these first</h3><div id="dashHot"><p class="small">Loading…</p></div></div>
+<div class="card"><h3 style="margin-top:0">✅ Tasks due</h3><div id="dashTasks"></div></div>
+<div class="card"><h3 style="margin-top:0">📅 Upcoming appointments</h3><div id="dashAppts"></div></div>
+<div class="card"><h3 style="margin-top:0">Pipeline by stage</h3><div id="dashStages"></div></div>
+</section>
+
+<section data-pane="pipeline" style="display:none">
+<div class="card"><h3 style="margin-top:0">📊 Pipeline</h3>
+<p class="small">Every lead by stage, hottest first in each column. Change a stage right on the card.</p>
+<div class="pipe" id="pipeBoard"></div></div>
+</section>
+
+<section data-pane="tasks" style="display:none">
+<div class="card"><h3 style="margin-top:0">✅ Tasks &amp; follow-ups</h3>
+<div class="grid2">
+<input id="taskTitle" placeholder="Task (Call Maria about the Camry)">
+<select id="taskType"><option>Call</option><option>Text</option><option>Email</option><option selected>Follow-up</option><option>Appointment</option><option>Other</option></select>
+<input id="taskDue" type="datetime-local">
+<select id="taskPriority"><option>High</option><option selected>Normal</option><option>Low</option></select>
+<select id="taskUser"></select>
+<input id="taskNotes" placeholder="Notes (optional)">
+</div>
+<button type="button" class="orange" id="taskAdd">Add task</button>
+<p class="msg" id="taskMsg"></p><div id="taskList"></div></div>
+</section>
+
+<section data-pane="appointments" style="display:none">
+<div class="card"><h3 style="margin-top:0">📅 Appointments</h3>
+<div class="grid2">
+<input id="apptName" placeholder="Customer name">
+<input id="apptPhone" placeholder="Customer phone">
+<input id="apptWhen" type="datetime-local">
+<select id="apptType"><option>Test drive</option><option selected>Sales</option><option>Finance</option><option>Trade appraisal</option><option>Delivery</option><option>Other</option></select>
+<input id="apptLoc" placeholder="Location (dealership / address)">
+<select id="apptUser"></select>
+</div>
+<button type="button" class="orange" id="apptAdd">Book appointment</button>
+<p class="msg" id="apptMsg"></p><div id="apptList"></div></div>
+</section>
+
+<section data-pane="inventory" style="display:none">
+<div class="card"><h3 style="margin-top:0">🚗 My inventory</h3>
+<p class="small">Your stock, in your CRM right away. New vehicles start <b>Pending</b> — JELLIIBEAN reviews before they show on the public Vehicle Inventory page. Cost + internal notes are private to your dealership.</p>
+<div class="kpis" id="invKpis"></div>
+<details><summary>➕ Add a vehicle</summary>
+<div class="grid2" style="margin-top:10px">
+<input id="invYear" placeholder="Year (2021)" inputmode="numeric">
+<input id="invMake" placeholder="Make (Toyota)">
+<input id="invModel" placeholder="Model (Camry)">
+<input id="invTrim" placeholder="Trim (SE)">
+<input id="invPrice" placeholder="Price $" inputmode="decimal">
+<input id="invMiles" placeholder="Miles" inputmode="numeric">
+<input id="invVin" placeholder="VIN (optional)">
+<input id="invStock" placeholder="Stock #">
+<input id="invCost" placeholder="Your cost $ (private)" inputmode="decimal">
+<input id="invColor" placeholder="Exterior color">
+<input id="invPhotos" placeholder="Photo URLs (one per line — optional)">
+<input id="invNotes" placeholder="Internal notes (private)">
+</div>
+<textarea id="invDesc" rows="2" placeholder="Public description (optional)" style="margin-top:8px"></textarea>
+<button type="button" class="orange" id="invAdd">Add vehicle</button>
+<p class="msg" id="invMsg"></p></details>
+<div id="invList"></div></div>
+</section>
+
+<section data-pane="reports" style="display:none">
+<div class="card"><h3 style="margin-top:0">📈 Reports</h3>
+<div class="kpis" id="repKpis"></div>
+<div id="repTables"></div>
+<button type="button" class="ghost" id="repCsv">⬇ Download leads CSV</button>
+<p class="msg" id="repMsg"></p></div>
+</section>
+
+<section data-pane="team" style="display:none">
+<div class="card"><h3 style="margin-top:0">🧑‍🤝‍🧑 Team &amp; roles</h3>
+<p class="small"><b>Owner</b> full access · <b>Manager</b> runs the store · <b>Sales</b> works own + unassigned leads · <b>Finance</b> finance + appointments · <b>Viewer</b> read-only. Each person gets their own login — no barcode.</p>
+<div class="grid2">
+<input id="teamName" placeholder="Full name">
+<input id="teamEmail" type="email" placeholder="Login email">
+<select id="teamRole"><option>Manager</option><option selected>Sales</option><option>Finance</option><option>Viewer</option><option>Owner</option></select>
+<input id="teamPhone" placeholder="Phone (optional)">
+</div>
+<button type="button" class="orange" id="teamAdd">Add team member</button>
+<p class="msg" id="teamMsg"></p><div id="teamList"></div></div>
+</section>
+
+<div class="card" data-pane="leads" id="addLeadCard" style="display:none">
+<details><summary>➕ Add my own lead (walk-in / phone / referral)</summary>
+<div class="grid2" style="margin-top:10px">
+<input id="alName" placeholder="Customer name *">
+<input id="alPhone" placeholder="Phone *">
+<input id="alEmail" type="email" placeholder="Email">
+<input id="alZip" placeholder="ZIP">
+<select id="alType"><option>Buy</option><option>Sell</option><option>Trade</option></select>
+<input id="alWant" placeholder="Vehicle they want / have">
+<input id="alBudget" placeholder="Budget $" inputmode="decimal">
+<input id="alSource" placeholder="Source (walk-in, phone, referral…)">
+</div>
+<textarea id="alNotes" rows="2" placeholder="Notes" style="margin-top:8px"></textarea>
+<button type="button" class="orange" id="alAdd">Add lead to pipeline</button>
+<p class="msg" id="alMsg"></p></details></div>
+<div class="card" id="queueCard" style="display:none">
+<div class="row"><div><h2 id="dealerName" style="margin:0">Dealer</h2>
+<p class="small" id="dealerMeta" style="margin:4px 0 0"></p></div>
+<button type="button" class="ghost small narrow" id="refreshBtn">↻ Refresh queue</button>
+<button type="button" class="ghost small narrow" id="logoutBtn">Log out</button></div>
+<div class="kpis">
+<div class="kpi"><b id="kHot">—</b><span>🔥 Hot</span></div>
+<div class="kpi"><b id="kWarm">—</b><span>🌤 Warm</span></div>
+<div class="kpi"><b id="kCold">—</b><span>❄️ Cold</span></div>
+<div class="kpi"><b id="kTotal">—</b><span>Total queue</span></div>
+</div>
+<p class="small">Sorted <b>hottest first</b>: newest leads + strongest intent (finance, picked a vehicle, trade-in, appointment) rise to the top. Tap a lead's heat label reasons to see why.</p>
+<div class="pills" id="heatPills">
+<button type="button" class="pill on" data-heat="All">All</button>
+<button type="button" class="pill hot" data-heat="Hot">🔥 Hot</button>
+<button type="button" class="pill warm" data-heat="Warm">🌤 Warm</button>
+<button type="button" class="pill cold" data-heat="Cold">❄️ Cold</button>
+<button type="button" class="pill" data-heat="Closed">Closed</button>
+</div>
+<div class="pills" id="typePills">
+<button type="button" class="pill on" data-type="All">All types</button>
+<button type="button" class="pill" data-type="customer">Sell / Buy / Trade-In</button>
+<button type="button" class="pill" data-type="referral">Vehicle interest</button>
+<button type="button" class="pill" data-type="finance">Finance pre-qual</button>
+</div>
+<label for="sortSel">Sort</label>
+<select id="sortSel">
+<option value="hot" selected>Hottest first (recommended)</option>
+<option value="new">Newest first</option>
+<option value="old">Oldest first</option>
+</select>
+<p class="msg" id="queueMsg"></p>
+</div>
+<div id="queue"></div>
+
+<div class="card" id="crmCard">
+<details><summary>🔌 Send my leads to my CRM (VinSolutions / Elead / webhook) + routing</summary>
+<p class="small">Leads can land straight in your CRM. For <b>VinSolutions or Elead</b>, paste the lead-import email your CRM gave you and pick that CRM type — JELLIIBEAN sends standard ADF XML. Or use CSV email, or a webhook URL (JSON or ADF XML; set a secret to verify our signature header). Turn on <b>automatic routing</b> and set your territory/vehicle preferences so matching new leads come to you first. Priority and daily cap are set by JELLIIBEAN.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<select id="dcrmType" style="padding:10px;font-size:16px"><option>None</option><option>ADF XML Email</option><option>VinSolutions (ADF Email)</option><option>Elead (ADF Email)</option><option>Generic CSV Email</option><option>Webhook JSON</option><option>Webhook ADF XML</option></select>
+<input id="dcrmSource" placeholder="Source name in CRM (JELLIIBEAN)" style="padding:10px;font-size:16px">
+<input id="dcrmLeadEmail" type="email" placeholder="CRM lead-import email (from VinSolutions/Elead)" style="padding:10px;font-size:16px">
+<input id="dcrmWebhook" placeholder="Webhook URL (https://…)" style="padding:10px;font-size:16px">
+<input id="dcrmSecret" type="password" autocomplete="off" placeholder="Webhook secret (blank = keep current)" style="padding:10px;font-size:16px">
+<input id="dcrmTerrZips" placeholder="Territory ZIPs/prefixes (984, 98501, 98400-98499)" style="padding:10px;font-size:16px">
+<input id="dcrmTerrStates" placeholder="Territory states (WA, OR)" style="padding:10px;font-size:16px">
+<input id="dcrmTerrCities" placeholder="Territory cities (Tacoma, Seattle)" style="padding:10px;font-size:16px">
+<input id="dcrmMakes" placeholder="Makes wanted (Toyota, Ford)" style="padding:10px;font-size:16px">
+<input id="dcrmModels" placeholder="Models wanted (Camry, F-150)" style="padding:10px;font-size:16px">
+<input id="dcrmLeadTypes" placeholder="Lead types (customer, referral, finance, Sell, Buy, Trade)" style="padding:10px;font-size:16px">
+<input id="dcrmMinPrice" type="number" placeholder="Min price/budget $" style="padding:10px;font-size:16px">
+<input id="dcrmMaxPrice" type="number" placeholder="Max price/budget $" style="padding:10px;font-size:16px">
+<select id="dcrmFinance" style="padding:10px;font-size:16px"><option>Any</option><option>Finance only</option><option>No finance</option></select>
+<select id="dcrmTrade" style="padding:10px;font-size:16px"><option>Any</option><option>Trade only</option><option>No trade</option></select>
+</div>
+<label class="small"><input type="checkbox" id="dcrmAutoSend"> Auto-send to CRM when a lead is assigned/routed</label><br>
+<label class="small"><input type="checkbox" id="dcrmRouting"> Automatic routing ON (new leads matching territory/vehicle/needs come here)</label><br>
+<label class="small"><input type="checkbox" id="dcrmInvOnly"> Only route leads matching my live inventory</label><br>
+<button type="button" class="orange" id="dcrmSave">Save CRM + routing</button>
+<button type="button" class="ghost" id="dcrmPreview">Preview test payload</button>
+<button type="button" class="ghost" id="dcrmSendTest">Send TEST lead to my CRM</button>
+<p class="msg" id="dcrmMsg"></p>
+<pre id="dcrmPayload" style="white-space:pre-wrap;word-break:break-word;background:#f8f9fa;border:1px solid #dadce0;border-radius:10px;padding:12px;font-size:12px;display:none;max-height:420px;overflow:auto"></pre>
+</details></div>
+<div class="card" id="pwCard" style="display:none">
+<details><summary>Change my password</summary>
+<label for="curPw">Current password</label>
+<input id="curPw" type="password" autocomplete="current-password">
+<label for="chgPw">New password (8+ characters)</label>
+<input id="chgPw" type="password" autocomplete="new-password">
+<button type="button" class="orange" id="chgBtn">Change password</button>
+<p class="msg" id="chgMsg"></p></details>
+<p class="small">Leads are shared with your dealership under the customer's consent. Use them only to contact that customer about their request. Finance leads are pre-qualification only — no credit was pulled; your dealership takes the full application directly.</p>
+</div>
+</section>
+</main>
+<script>
+var API='https://script.google.com/macros/s/AKfycbx8invhFqPX4GMoF7I1JQmm9MyqgpCHzRwmanBP_lkaD6I3t4D664B8Kj1jxQmAwgoM/exec';
+var token='';try{token=sessionStorage.getItem('jb-dealer-token')||'';}catch(e){}
+var leads=[],heatFilter='All',typeFilter='All';
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function money(n){n=Number(n||0);return '$'+n.toLocaleString(undefined,{maximumFractionDigits:0})}
+async function post(p){var r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)});return r.json();}
+function setMsg(id,t,ok){var e=document.getElementById(id);e.textContent=t||'';e.className='msg '+(ok?'ok':'err');}
+var resetToken=new URLSearchParams(location.search).get('reset')||'';
+if(resetToken){document.getElementById('newPwBox').style.display='block';}
+document.getElementById('forgotLink').addEventListener('click',function(e){e.preventDefault();var b=document.getElementById('resetBox');b.style.display=b.style.display==='none'?'block':'none';});
+document.getElementById('resetBtn').addEventListener('click',async function(){
+ var email=document.getElementById('resetEmail').value.trim();
+ try{var j=await post({action:'dealerRequestReset',email:email});
+  setMsg('loginMsg',j.message||j.error||'Done.',!!j.ok);}catch(e){setMsg('loginMsg','Network error — try again.');}});
+document.getElementById('newPwBtn').addEventListener('click',async function(){
+ try{var j=await post({action:'dealerResetPassword',resetToken:resetToken,newPw:document.getElementById('newPw').value});
+  if(j.ok){setMsg('loginMsg','Password saved ✓ Log in with your new password.',true);
+   document.getElementById('newPwBox').style.display='none';
+   history.replaceState(null,'','dealer.html');}
+  else setMsg('loginMsg',j.error||'Reset failed.');}catch(e){setMsg('loginMsg','Network error — try again.');}});
+document.getElementById('loginForm').addEventListener('submit',async function(e){
+ e.preventDefault();var btn=document.getElementById('loginBtn');
+ btn.disabled=true;btn.textContent='Logging in…';setMsg('loginMsg','');
+ try{var j=await post({action:'dealerLogin',email:document.getElementById('email').value.trim(),password:document.getElementById('pw').value});
+  if(!j.ok){setMsg('loginMsg',j.error||'Email or password is wrong.');return;}
+  token=j.dealerToken;try{sessionStorage.setItem('jb-dealer-token',token);}catch(x){}
+  showPortal(j.dealer);loadQueue();loadDealerCrm();
+ }catch(err){setMsg('loginMsg','Dealer portal backend not live yet, or network error. Try again in a minute.');}
+ finally{btn.disabled=false;btn.textContent='Log in to my CRM';}});
+function showPortal(d){
+ document.getElementById('loginCard').style.display='none';
+ document.getElementById('portal').style.display='block';
+ if(d){document.getElementById('dealerName').textContent=d.dealerName||'Dealer';
+  document.getElementById('dealerMeta').textContent=[d.contactName,d.email,d.plan].filter(Boolean).join(' · ');}}
+function logout(){post({action:'dealerLogout',dealerToken:token}).catch(function(){});
+ token='';try{sessionStorage.removeItem('jb-dealer-token');}catch(e){}
+ document.getElementById('portal').style.display='none';
+ document.getElementById('loginCard').style.display='block';
+ setMsg('loginMsg','Logged out.',true);}
+document.getElementById('logoutBtn').addEventListener('click',logout);
+document.getElementById('refreshBtn').addEventListener('click',loadQueue);
+document.querySelectorAll('#heatPills .pill').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('#heatPills .pill').forEach(function(x){x.classList.remove('on')});
+ b.classList.add('on');heatFilter=b.getAttribute('data-heat');render();});});
+document.querySelectorAll('#typePills .pill').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('#typePills .pill').forEach(function(x){x.classList.remove('on')});
+ b.classList.add('on');typeFilter=b.getAttribute('data-type');render();});});
+document.getElementById('sortSel').addEventListener('change',render);
+async function loadQueue(){
+ setMsg('queueMsg','Loading your queue…',true);
+ try{var j=await post({action:'dealerQueue',dealerToken:token});
+  if(!j.ok){if(j.error==='login'){logout();setMsg('loginMsg','Session expired — log in again.');}
+   else setMsg('queueMsg',j.error||'Could not load queue.');return;}
+  showPortal(j.dealer);leads=j.leads||[];
+  document.getElementById('kHot').textContent=j.counts.hot;
+  document.getElementById('kWarm').textContent=j.counts.warm;
+  document.getElementById('kCold').textContent=j.counts.cold;
+  document.getElementById('kTotal').textContent=j.counts.total;
+  setMsg('queueMsg',leads.length?'':'No leads assigned yet — new leads JELLIIBEAN sends you will appear here, hottest first.',true);
+  render();
+ }catch(e){setMsg('queueMsg','Network error — tap Refresh queue.');}}
+function typeLabel(l){
+ if(l.leadType==='finance')return '💳 Finance pre-qual';
+ if(l.leadType==='referral')return '🚗 Vehicle interest';
+ return '👤 Customer '+(l.subType==='Trade'?'Trade-In':l.subType||'');}
+function detailLines(l){
+ var out=[];
+ if(l.car)out.push('<b>'+esc(l.car)+'</b>'+(l.price?' · '+money(l.price):'')+(l.miles?' · '+Number(l.miles).toLocaleString()+' mi':'')+(l.condition?' · '+esc(l.condition):''));
+ if(l.askingPrice)out.push('Asking '+money(l.askingPrice));
+ if(l.want)out.push('Wants: '+esc(l.want));
+ if(l.budget)out.push('Budget '+money(l.budget));
+ if(l.paymentGoal)out.push('Payment goal '+money(l.paymentGoal)+'/mo');
+ if(l.downPayment)out.push('Down payment '+money(l.downPayment));
+ if(l.monthlyIncome)out.push('Income '+money(l.monthlyIncome)+'/mo · '+esc(l.employment)+(l.employer?' · '+esc(l.employer):'')+(l.jobTime?' · '+esc(l.jobTime):''));
+ if(l.hasTradeIn&&l.leadType!=='customer')out.push('Has trade-in'+(l.tradeDetails?': '+esc(l.tradeDetails):'')+(l.tradePayoff?' · owes '+money(l.tradePayoff):''));
+ if(l.timeline)out.push('Timeline: '+esc(l.timeline));
+ if(l.preferredContact)out.push('Prefers: '+esc(l.preferredContact));
+ if(l.vin)out.push('VIN: '+esc(l.vin));
+ if(l.plate)out.push('Plate: '+esc(l.plate)+(l.plateState?' ('+esc(l.plateState)+')':''));
+ if(l.quoteAmount)out.push('Quote: '+money(l.quoteAmount)+(l.quoteDealer?' at '+esc(l.quoteDealer):''));
+ if(l.appointmentAt)out.push('📅 Appointment: '+esc(new Date(l.appointmentAt).toLocaleString())+(l.appointmentAddress?' · '+esc(l.appointmentAddress):''));
+ if(l.message)out.push('“'+esc(l.message)+'”');
+ return out.join('<br>');}
+function render(){
+ var rows=leads.filter(function(l){
+  return (heatFilter==='All'||l.heat===heatFilter)&&(typeFilter==='All'||l.leadType===typeFilter);});
+ var sort=document.getElementById('sortSel').value;
+ rows=rows.slice();
+ if(sort==='new')rows.sort(function(a,b){return String(b.createdAt).localeCompare(String(a.createdAt))});
+ else if(sort==='old')rows.sort(function(a,b){return String(a.createdAt).localeCompare(String(b.createdAt))});
+ /* 'hot' keeps backend Hot->Warm->Cold score order */
+ var heatIcon={Hot:'🔥 Hot',Warm:'🌤 Warm',Cold:'❄️ Cold',Closed:'Closed'};
+ document.getElementById('queue').innerHTML=rows.length?rows.map(function(l){
+  var digits=String(l.phone||'').replace(/[^0-9]/g,'');
+  var when=l.createdAt?new Date(l.createdAt).toLocaleString():'';
+  var photos=(l.photoUrls||[]).filter(function(u){return /^https?:\/\//.test(u)});
+  return '<div class="lead '+esc(l.heat)+'" data-lead="'+esc(l.id)+'" data-type="'+esc(l.leadType)+'">'
+   +'<p style="margin:0;line-height:1.6"><span class="heat '+esc(l.heat)+'" title="'+esc((l.heatReasons||[]).join(' · '))+'">'+heatIcon[l.heat]+' · '+esc(l.heatScore)+'</span> '
+   +'<span class="tag">'+esc(typeLabel(l))+'</span> '+(l.code?'<span class="small">'+esc(l.code)+'</span>':'')
+   +'<br><b style="font-size:18px">'+esc(l.name)+'</b> · ZIP '+esc(l.zip)
+   +'<br>'+esc(l.phone)+(l.email?' · '+esc(l.email):'')
+   +'<br>'+detailLines(l)
+   +'<br><span class="small">Why '+esc(l.heat.toLowerCase())+': '+esc((l.heatReasons||[]).join(' · '))+'<br>Lead in: '+esc(when)+(l.assignedAt?' · Sent to you: '+esc(new Date(l.assignedAt).toLocaleString()):'')+' · Stage: '+esc(l.dealerStatus||l.status)+'</span></p>'
+   +(photos.length?'<p class="small">'+photos.map(function(u,i){return '<a href="'+esc(u)+'" target="_blank" rel="noopener">Photo '+(i+1)+'</a>'}).join(' · ')+'</p>':'')
+   +'<div class="row" style="margin-top:10px">'
+   +(digits?'<a class="btn green" href="tel:+'+esc(digits)+'">📞 Call</a><a class="btn" href="sms:+'+esc(digits)+'">💬 Text</a>':'')
+   +(l.email?'<a class="btn" href="mailto:'+esc(l.email)+'">✉️ Email</a>':'')
+   +'</div>'
+   +'<div class="row" style="margin-top:10px"><select data-status aria-label="Lead status">'
+   +['New','Contacted','Appointment','Working','Sold','Dead'].map(function(s){
+      return '<option'+((l.dealerStatus||'New')===s?' selected':'')+'>'+s+'</option>'}).join('')
+   +'</select><button type="button" class="small narrow" data-save>Save status</button></div>'
+   +'<label>Your notes (only your dealership + JELLIIBEAN see these)</label>'
+   +'<textarea data-notes rows="2" placeholder="Called, left voicemail…">'+esc(l.dealerNotes||'')+'</textarea>'
+   +'<p class="msg" data-msg></p></div>'}).join('')
+  :'<div class="card"><p class="small">No leads in this view.</p></div>';
+ document.querySelectorAll('[data-save]').forEach(function(btn){
+  btn.addEventListener('click',async function(){
+   var card=btn.closest('[data-lead]');
+   var msg=card.querySelector('[data-msg]');
+   btn.disabled=true;btn.textContent='Saving…';
+   try{var j=await post({action:'dealerLeadUpdate',dealerToken:token,
+     leadType:card.getAttribute('data-type'),leadId:card.getAttribute('data-lead'),
+     dealerStatus:card.querySelector('[data-status]').value,
+     dealerNotes:card.querySelector('[data-notes]').value});
+    if(j.ok){msg.textContent='Saved ✓ Refreshing queue…';msg.className='msg ok';loadQueue();}
+    else{msg.textContent=j.error||'Save failed.';msg.className='msg err';
+     btn.disabled=false;btn.textContent='Save status';}
+   }catch(e){msg.textContent='Network error — try again.';msg.className='msg err';
+    btn.disabled=false;btn.textContent='Save status';}});});}
+document.getElementById('chgBtn').addEventListener('click',async function(){
+ try{var j=await post({action:'dealerChangePassword',dealerToken:token,
+   currentPw:document.getElementById('curPw').value,
+   newPw:document.getElementById('chgPw').value});
+  setMsg('chgMsg',j.ok?'Password changed ✓':(j.error||'Change failed.'),!!j.ok);
+  if(j.ok){document.getElementById('curPw').value='';document.getElementById('chgPw').value='';}
+ }catch(e){setMsg('chgMsg','Network error — try again.');}});
+if(token){showPortal(null);loadQueue();}
+
+function dcrmFill(c){if(!c)return;var m={dcrmType:c.crmType,dcrmSource:c.crmSourceName,dcrmLeadEmail:c.crmLeadEmail,dcrmWebhook:c.crmWebhookUrl,dcrmTerrZips:c.territoryZips,dcrmTerrStates:c.territoryStates,dcrmTerrCities:c.territoryCities,dcrmMakes:c.routingMakes,dcrmModels:c.routingModels,dcrmLeadTypes:c.routingLeadTypes,dcrmMinPrice:c.routingMinPrice,dcrmMaxPrice:c.routingMaxPrice,dcrmFinance:c.routingFinance,dcrmTrade:c.routingTrade};
+Object.keys(m).forEach(function(id){var e=document.getElementById(id);if(e)e.value=(m[id]==null?'':m[id]);});
+document.getElementById('dcrmSecret').placeholder=c.crmSecretSet?'Webhook secret saved (blank = keep)':'Webhook secret (optional)';
+document.getElementById('dcrmAutoSend').checked=!!c.crmAutoSend;document.getElementById('dcrmRouting').checked=!!c.routingEnabled;document.getElementById('dcrmInvOnly').checked=!!c.routingInventoryOnly;
+setMsg('dcrmMsg',c.crmType+(c.crmLastResult?' · Last delivery: '+c.crmLastResult:''),true);}
+async function loadDealerCrm(){try{var j=await post({action:'dealerCrmConfig',dealerToken:token});
+if(j.ok)dcrmFill(j.config);else if(j.error!=='login')setMsg('dcrmMsg',j.error||'CRM config not loaded.');}catch(e){}}
+function dcrmForm(){function v(id){return document.getElementById('dcrm'+id).value.trim();}
+return {crmType:v('Type'),crmSourceName:v('Source'),crmLeadEmail:v('LeadEmail'),crmWebhookUrl:v('Webhook'),crmWebhookSecret:v('Secret'),territoryZips:v('TerrZips'),territoryStates:v('TerrStates'),territoryCities:v('TerrCities'),routingMakes:v('Makes'),routingModels:v('Models'),routingLeadTypes:v('LeadTypes'),routingMinPrice:v('MinPrice'),routingMaxPrice:v('MaxPrice'),routingFinance:v('Finance'),routingTrade:v('Trade'),crmAutoSend:document.getElementById('dcrmAutoSend').checked,routingEnabled:document.getElementById('dcrmRouting').checked,routingInventoryOnly:document.getElementById('dcrmInvOnly').checked};}
+document.getElementById('dcrmSave').addEventListener('click',async function(){setMsg('dcrmMsg','Saving…',true);
+try{var p=dcrmForm();p.action='dealerCrmConfigUpdate';p.dealerToken=token;var j=await post(p);
+if(j.ok){dcrmFill(j.config);setMsg('dcrmMsg','Saved ✓',true);}else setMsg('dcrmMsg',j.error||'Save failed.');
+}catch(e){setMsg('dcrmMsg','CRM backend not live yet, or network error.');}});
+async function dcrmTest(send){setMsg('dcrmMsg',send?'Sending TEST lead…':'Building test payload…',true);
+try{var j=await post({action:'crmTestPayload',dealerToken:token,sendTest:!!send});
+if(!j.ok){setMsg('dcrmMsg',j.error||'Failed.');return;}
+var pre=document.getElementById('dcrmPayload');pre.style.display='block';
+pre.textContent='ADF XML (VinSolutions / Elead / generic):\n'+j.adfXml+'\nCSV:\n'+j.csv;
+setMsg('dcrmMsg',send?('TEST delivery: '+(j.delivery?j.delivery.result:'')):'Preview only — nothing sent.',true);
+}catch(e){setMsg('dcrmMsg','CRM backend not live yet, or network error.');}}
+document.getElementById('dcrmPreview').addEventListener('click',function(){dcrmTest(false);});
+document.getElementById('dcrmSendTest').addEventListener('click',function(){if(window.confirm('Send a clearly-marked TEST lead to your CRM?'))dcrmTest(true);});
+
+/* ===== Standalone Dealer CRM: dashboard/pipeline/tasks/appointments/
+   inventory/reports/team. Backend: DealerCrm.gs ===== */
+var me=null,teamUsers=[],crmTab='dashboard';
+function el(id){return document.getElementById(id);}
+function fmtWhen(v){return v?new Date(v).toLocaleString():'—';}
+function barRows(obj){
+ var keys=Object.keys(obj||{});if(!keys.length)return '<p class="small">No data yet.</p>';
+ var max=Math.max.apply(null,keys.map(function(k){return obj[k];}).concat([1]));
+ return keys.sort(function(a,b){return obj[b]-obj[a];}).map(function(k){
+  return '<div class="barrow"><span>'+esc(k)+'</span><div class="bar"><i style="width:'+Math.round(100*obj[k]/max)+'%"></i></div><b>'+obj[k]+'</b></div>';}).join('');}
+function kpiCards(list){
+ return list.map(function(x){return '<div class="kpi"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>';}).join('');}
+function userOptions(sel,includeMe){
+ var opts='<option value="">Unassigned</option>'+teamUsers.filter(function(u){return u.status==='Active';})
+  .map(function(u){return '<option value="'+esc(u.id)+'" data-name="'+esc(u.name)+'">'+esc(u.name)+' ('+esc(u.role)+')</option>';}).join('');
+ [sel].forEach(function(id){var e=el(id);if(e)e.innerHTML=opts;});}
+function fillUserSelects(){['taskUser','apptUser'].forEach(userOptions);}
+async function loadTeam(){
+ try{var j=await post({action:'dealerUsersList',dealerToken:token});
+  if(j.ok){teamUsers=j.users||[];me=j.me||me;fillUserSelects();renderTeam();showMe();}
+ }catch(e){}}
+function showMe(){
+ if(me)el('meLine').textContent='Signed in as '+(me.name||me.email||'')+' · '+me.role+
+  (me.role==='Viewer'?' · read-only':'');}
+function renderTeam(){
+ el('teamList').innerHTML=teamUsers.length?teamUsers.map(function(u){
+  return '<div class="lead"><b>'+esc(u.name)+'</b> <span class="tag">'+esc(u.role)+'</span> '+
+   '<span class="small">'+esc(u.email)+(u.phone?' · '+esc(u.phone):'')+' · '+esc(u.status)+
+   (u.lastLoginAt?' · last login '+fmtWhen(u.lastLoginAt):' · never logged in')+'</span>'+
+   '<div class="row" style="margin-top:8px"><select data-role="'+esc(u.id)+'">'+
+   ['Owner','Manager','Sales','Finance','Viewer'].map(function(r){
+     return '<option'+(u.role===r?' selected':'')+'>'+r+'</option>';}).join('')+'</select>'+
+   '<button type="button" class="small narrow ghost" data-user-save="'+esc(u.id)+'">Save role</button>'+
+   '<button type="button" class="small narrow ghost" data-user-toggle="'+esc(u.id)+'" data-st="'+esc(u.status)+'">'+
+   (u.status==='Active'?'Disable':'Enable')+'</button>'+
+   '<button type="button" class="small narrow ghost" data-user-reset="'+esc(u.id)+'">Reset password</button></div></div>';}).join('')
+  :'<p class="small">No team logins yet — add your salespeople above. You (Owner) already have full access.</p>';
+ document.querySelectorAll('[data-user-save]').forEach(function(b){b.addEventListener('click',async function(){
+  var id=b.getAttribute('data-user-save');
+  var j=await post({action:'dealerUserUpdate',dealerToken:token,userId:id,
+   role:document.querySelector('[data-role="'+id+'"]').value});
+  setMsg('teamMsg',j.ok?'Role saved ✓':(j.error||'Failed.'),!!j.ok);loadTeam();});});
+ document.querySelectorAll('[data-user-toggle]').forEach(function(b){b.addEventListener('click',async function(){
+  var j=await post({action:'dealerUserUpdate',dealerToken:token,
+   userId:b.getAttribute('data-user-toggle'),
+   status:b.getAttribute('data-st')==='Active'?'Disabled':'Active'});
+  setMsg('teamMsg',j.ok?'Saved ✓':(j.error||'Failed.'),!!j.ok);loadTeam();});});
+ document.querySelectorAll('[data-user-reset]').forEach(function(b){b.addEventListener('click',async function(){
+  if(!window.confirm('Reset this person\'s password?'))return;
+  var j=await post({action:'dealerUserUpdate',dealerToken:token,
+   userId:b.getAttribute('data-user-reset'),resetPassword:true});
+  setMsg('teamMsg',j.ok?('New temporary password: '+j.tempPassword+' — hand it to them, they change it after login.'):(j.error||'Failed.'),!!j.ok);});});}
+el('teamAdd').addEventListener('click',async function(){
+ setMsg('teamMsg','Adding…',true);
+ try{var j=await post({action:'dealerUserCreate',dealerToken:token,
+   name:el('teamName').value.trim(),email:el('teamEmail').value.trim(),
+   role:el('teamRole').value,phone:el('teamPhone').value.trim()});
+  if(j.ok){setMsg('teamMsg','Added ✓ '+(j.emailed?'Login emailed to them.':'Email failed — temporary password: '+j.tempPassword),true);
+   el('teamName').value='';el('teamEmail').value='';el('teamPhone').value='';loadTeam();}
+  else setMsg('teamMsg',j.error||'Failed.');
+ }catch(e){setMsg('teamMsg','CRM backend not live yet, or network error.');}});
+
+function leadMini(l){
+ return '<div class="lead '+esc(l.heat)+'"><span class="heat '+esc(l.heat)+'">'+esc(l.heat)+' · '+esc(l.heatScore)+'</span> '+
+  '<b>'+esc(l.name)+'</b> <span class="small">'+esc(typeLabel(l))+' · '+esc(l.dealerStatus||l.status)+
+  (l.assignedUserName?' · 👤 '+esc(l.assignedUserName):'')+'<br>'+esc(l.car||l.want||'')+
+  (l.price||l.budget?' · '+money(l.price||l.budget):'')+' · '+esc(l.phone)+'</span> '+
+  '<button type="button" class="small narrow ghost" data-goto-leads>Open in Leads</button></div>';}
+function bindGoto(){document.querySelectorAll('[data-goto-leads]').forEach(function(b){
+ b.addEventListener('click',function(){showTab('leads');});});}
+async function loadDashboard(){
+ try{var j=await post({action:'dealerCrmDashboard',dealerToken:token});
+  if(!j.ok){el('dashHot').innerHTML='<p class="small">'+esc(j.error==='login'?'Log in again.':(j.error||'Dashboard not ready.'))+'</p>';return;}
+  me=j.me||me;showMe();var s=j.summary;
+  el('dashKpis').innerHTML=kpiCards([[s.openLeads,'Open leads'],[s.hot,'🔥 Hot'],
+   [s.tasksOverdue,'⚠️ Overdue tasks'],[s.appointmentsUpcoming,'📅 Upcoming appts'],
+   [s.sold,'Sold'],[s.conversionPct+'%','Conversion'],
+   [money(s.pipelineValue),'Pipeline value'],[s.inventoryLive+' / '+s.inventoryTotal,'Inventory live / total']]);
+  el('dashHot').innerHTML=j.hotLeads.length?j.hotLeads.map(leadMini).join(''):'<p class="small">No hot leads right now.</p>';
+  el('dashTasks').innerHTML=j.todayTasks.length?j.todayTasks.map(taskRow).join(''):'<p class="small">No open tasks. Add follow-ups from Tasks or any lead.</p>';
+  el('dashAppts').innerHTML=j.upcomingAppointments.length?j.upcomingAppointments.map(apptRow).join(''):'<p class="small">No upcoming appointments.</p>';
+  el('dashStages').innerHTML=barRows(s.byStage);
+  bindGoto();bindTaskRows();bindApptRows();
+ }catch(e){el('dashHot').innerHTML='<p class="small">CRM backend not live yet, or network error.</p>';}}
+
+var PIPE_STAGES=['New','Contacted','Appointment','Working','Sold','Dead'];
+function renderPipeline(){
+ el('pipeBoard').innerHTML=PIPE_STAGES.map(function(stage){
+  var rows=leads.filter(function(l){return (l.dealerStatus||'New')===stage;});
+  return '<div class="pipecol"><h4>'+esc(stage)+' ('+rows.length+')</h4>'+
+   (rows.length?rows.map(function(l){
+     return '<div class="lead '+esc(l.heat)+'" style="margin:8px 0;padding:10px">'+
+      '<span class="heat '+esc(l.heat)+'">'+esc(l.heat)+'</span> <b>'+esc(l.name)+'</b>'+
+      '<br><span class="small">'+esc(typeLabel(l))+'<br>'+esc(l.car||l.want||'')+
+      (l.price||l.budget?'<br>'+money(l.price||l.budget):'')+
+      (l.assignedUserName?'<br>👤 '+esc(l.assignedUserName):'')+'</span>'+
+      '<select data-pipe-stage data-id="'+esc(l.id)+'" data-type="'+esc(l.leadType)+'" style="margin-top:8px;padding:8px">'+
+      PIPE_STAGES.map(function(s){return '<option'+(s===stage?' selected':'')+'>'+s+'</option>';}).join('')+
+      '</select></div>';}).join(''):'<p class="small">—</p>')+'</div>';}).join('');
+ document.querySelectorAll('[data-pipe-stage]').forEach(function(sel){
+  sel.addEventListener('change',async function(){
+   var j=await post({action:'dealerLeadUpdate',dealerToken:token,
+    leadType:sel.getAttribute('data-type'),leadId:sel.getAttribute('data-id'),
+    dealerStatus:sel.value});
+   if(j.ok){loadQueue();}else{window.alert(j.error||'Move failed.');renderPipeline();}});});}
+
+function taskRow(t){
+ var overdue=t.status!=='Done'&&t.dueAt&&new Date(t.dueAt).getTime()<Date.now();
+ return '<div class="lead'+(overdue?' Hot':'')+'"><b>'+(t.status==='Done'?'✅ ':'')+esc(t.title)+'</b> '+
+  '<span class="tag">'+esc(t.type)+'</span> <span class="small">'+esc(t.priority)+' priority'+
+  (t.leadName?' · '+esc(t.leadName):'')+(t.assignedUserName?' · 👤 '+esc(t.assignedUserName):'')+
+  '<br>'+(overdue?'⚠️ Overdue · ':'')+'Due '+fmtWhen(t.dueAt)+' · '+esc(t.status)+
+  (t.notes?'<br>'+esc(t.notes):'')+'</span>'+
+  (t.status!=='Done'?'<div class="row" style="margin-top:8px">'+
+   '<button type="button" class="small narrow" data-task-done="'+esc(t.id)+'">Done ✓</button>'+
+   '<button type="button" class="small narrow ghost" data-task-snooze="'+esc(t.id)+'">Snooze 1 day</button></div>':'')+'</div>';}
+function bindTaskRows(){
+ document.querySelectorAll('[data-task-done]').forEach(function(b){b.addEventListener('click',async function(){
+  await post({action:'dealerTaskUpdate',dealerToken:token,taskId:b.getAttribute('data-task-done'),status:'Done'});
+  loadTasks();loadDashboard();});});
+ document.querySelectorAll('[data-task-snooze]').forEach(function(b){b.addEventListener('click',async function(){
+  var d=new Date(Date.now()+86400000);
+  await post({action:'dealerTaskUpdate',dealerToken:token,taskId:b.getAttribute('data-task-snooze'),
+   status:'Snoozed',dueAt:d.toISOString()});
+  loadTasks();loadDashboard();});});}
+async function loadTasks(){
+ try{var j=await post({action:'dealerTaskList',dealerToken:token});
+  if(!j.ok){setMsg('taskMsg',j.error||'Tasks not ready.');return;}
+  setMsg('taskMsg',j.counts.open+' open · '+j.counts.overdue+' overdue · '+j.counts.dueToday+' due today',true);
+  el('taskList').innerHTML=j.tasks.length?j.tasks.map(taskRow).join(''):'<p class="small">No tasks yet.</p>';
+  bindTaskRows();
+ }catch(e){setMsg('taskMsg','CRM backend not live yet, or network error.');}}
+el('taskAdd').addEventListener('click',async function(){
+ var u=el('taskUser');
+ try{var j=await post({action:'dealerTaskCreate',dealerToken:token,
+   title:el('taskTitle').value.trim(),type:el('taskType').value,
+   dueAt:el('taskDue').value?new Date(el('taskDue').value).toISOString():'',
+   priority:el('taskPriority').value,assignedUserId:u.value,
+   assignedUserName:u.value?u.options[u.selectedIndex].getAttribute('data-name'):'',
+   notes:el('taskNotes').value.trim()});
+  if(j.ok){el('taskTitle').value='';el('taskNotes').value='';loadTasks();}
+  else setMsg('taskMsg',j.error||'Failed.');
+ }catch(e){setMsg('taskMsg','CRM backend not live yet, or network error.');}});
+
+function apptRow(a){
+ var digits=String(a.leadPhone||'').replace(/[^0-9]/g,'');
+ return '<div class="lead"><b>'+esc(a.title)+'</b> <span class="tag">'+esc(a.type)+'</span> '+
+  '<span class="small">'+esc(a.status)+'<br>📅 '+fmtWhen(a.startAt)+
+  (a.location?' · '+esc(a.location):'')+(a.assignedUserName?' · 👤 '+esc(a.assignedUserName):'')+
+  (a.leadPhone?'<br>'+esc(a.leadPhone):'')+'</span>'+
+  '<div class="row" style="margin-top:8px">'+
+  (digits?'<a class="btn green" href="tel:+'+esc(digits)+'">📞 Call</a>':'')+
+  ['Confirmed','Showed','No-show','Cancelled'].map(function(s){
+   return '<button type="button" class="small narrow ghost" data-appt-st="'+esc(a.id)+'" data-v="'+s+'">'+s+'</button>';}).join('')+
+  '</div></div>';}
+function bindApptRows(){
+ document.querySelectorAll('[data-appt-st]').forEach(function(b){b.addEventListener('click',async function(){
+  await post({action:'dealerAppointmentUpdate',dealerToken:token,
+   appointmentId:b.getAttribute('data-appt-st'),status:b.getAttribute('data-v')});
+  loadAppts();loadDashboard();});});}
+async function loadAppts(){
+ try{var j=await post({action:'dealerAppointmentList',dealerToken:token});
+  if(!j.ok){setMsg('apptMsg',j.error||'Appointments not ready.');return;}
+  setMsg('apptMsg',j.counts.upcoming+' upcoming · '+j.counts.showed+' showed · '+j.counts.noShow+' no-show',true);
+  el('apptList').innerHTML=j.appointments.length?j.appointments.map(apptRow).join(''):'<p class="small">No appointments yet.</p>';
+  bindApptRows();
+ }catch(e){setMsg('apptMsg','CRM backend not live yet, or network error.');}}
+el('apptAdd').addEventListener('click',async function(){
+ var u=el('apptUser');
+ try{var j=await post({action:'dealerAppointmentCreate',dealerToken:token,
+   leadName:el('apptName').value.trim(),leadPhone:el('apptPhone').value.trim(),
+   startAt:el('apptWhen').value?new Date(el('apptWhen').value).toISOString():'',
+   type:el('apptType').value,location:el('apptLoc').value.trim(),
+   assignedUserId:u.value,
+   assignedUserName:u.value?u.options[u.selectedIndex].getAttribute('data-name'):''});
+  if(j.ok){el('apptName').value='';el('apptPhone').value='';loadAppts();}
+  else setMsg('apptMsg',j.error||'Failed.');
+ }catch(e){setMsg('apptMsg','CRM backend not live yet, or network error.');}});
+
+async function loadInventory(){
+ try{var j=await post({action:'dealerInventoryList',dealerToken:token});
+  if(!j.ok){setMsg('invMsg',j.error||'Inventory not ready.');return;}
+  el('invKpis').innerHTML=kpiCards([[j.counts.total,'Total stock'],[j.counts.live,'Live public'],
+   [j.counts.pending,'Pending review'],[j.counts.sold,'Sold']]);
+  el('invList').innerHTML=j.inventory.length?j.inventory.map(function(x){
+   var photo=(x.photoUrls||[])[0];
+   return '<div class="lead"><b>'+esc([x.year,x.make,x.model,x.trim].filter(Boolean).join(' '))+'</b> '+
+    '<span class="tag">'+esc(x.status)+'</span> <span class="small">'+money(x.price)+
+    (x.miles?' · '+Number(x.miles).toLocaleString()+' mi':'')+
+    (x.stockNumber?' · Stock #'+esc(x.stockNumber):'')+
+    (x.vin?' · VIN '+esc(x.vin):'')+'<br>'+x.daysInStock+' days in stock'+
+    (x.cost?' · cost '+money(x.cost)+' · gross '+money(Number(x.price||0)-Number(x.cost||0)):'')+
+    (x.internalNotes?'<br>🔒 '+esc(x.internalNotes):'')+'</span>'+
+    (photo?'<br><img src="'+esc(photo)+'" alt="" style="max-width:220px;border-radius:10px;margin-top:8px">':'')+
+    '<div class="row" style="margin-top:8px"><input data-inv-price="'+esc(x.id)+'" value="'+esc(x.price||'')+'" placeholder="Price $" inputmode="decimal">'+
+    '<button type="button" class="small narrow" data-inv-save="'+esc(x.id)+'">Save price</button>'+
+    '<button type="button" class="small narrow ghost" data-inv-st="'+esc(x.id)+'" data-v="Sold">Mark sold</button>'+
+    '<button type="button" class="small narrow ghost" data-inv-st="'+esc(x.id)+'" data-v="Pending">Re-list (Pending)</button>'+
+    '<button type="button" class="small narrow ghost" data-inv-st="'+esc(x.id)+'" data-v="Expired">Expire</button></div></div>';}).join('')
+   :'<p class="small">No inventory yet — add your first vehicle above.</p>';
+  document.querySelectorAll('[data-inv-save]').forEach(function(b){b.addEventListener('click',async function(){
+   var id=b.getAttribute('data-inv-save');
+   var j2=await post({action:'dealerInventoryUpdate',dealerToken:token,listingId:id,
+    price:document.querySelector('[data-inv-price="'+id+'"]').value});
+   setMsg('invMsg',j2.ok?'Price saved ✓':(j2.error||'Failed.'),!!j2.ok);loadInventory();});});
+  document.querySelectorAll('[data-inv-st]').forEach(function(b){b.addEventListener('click',async function(){
+   var j2=await post({action:'dealerInventoryUpdate',dealerToken:token,
+    listingId:b.getAttribute('data-inv-st'),status:b.getAttribute('data-v')});
+   setMsg('invMsg',j2.ok?'Saved ✓':(j2.error||'Failed.'),!!j2.ok);loadInventory();});});
+ }catch(e){setMsg('invMsg','CRM backend not live yet, or network error.');}}
+el('invAdd').addEventListener('click',async function(){
+ setMsg('invMsg','Adding…',true);
+ try{var j=await post({action:'dealerInventoryCreate',dealerToken:token,
+   year:el('invYear').value.trim(),make:el('invMake').value.trim(),
+   model:el('invModel').value.trim(),trim:el('invTrim').value.trim(),
+   price:el('invPrice').value.trim(),miles:el('invMiles').value.trim(),
+   vin:el('invVin').value.trim(),stockNumber:el('invStock').value.trim(),
+   cost:el('invCost').value.trim(),exteriorColor:el('invColor').value.trim(),
+   photoUrls:el('invPhotos').value.trim(),internalNotes:el('invNotes').value.trim(),
+   description:el('invDesc').value.trim()});
+  if(j.ok){setMsg('invMsg','Vehicle added ✓ Pending public review.',true);loadInventory();}
+  else setMsg('invMsg',j.error||'Failed.');
+ }catch(e){setMsg('invMsg','CRM backend not live yet, or network error.');}});
+
+var lastLeadsCsv='';
+async function loadReports(){
+ try{var j=await post({action:'dealerReports',dealerToken:token});
+  if(!j.ok){setMsg('repMsg',j.error||'Reports not ready.');return;}
+  lastLeadsCsv=j.leadsCsv||'';var s=j.summary;
+  el('repKpis').innerHTML=kpiCards([[s.totalLeads,'Total leads'],[s.openLeads,'Open'],
+   [s.sold,'Sold'],[s.conversionPct+'%','Conversion'],[money(s.pipelineValue),'Pipeline value'],
+   [s.showRatePct+'%','Appt show rate'],[money(s.inventoryValue),'Inventory value'],
+   [money(s.grossPotential),'Gross potential'],[s.aged60,'Aged 60+ days']]);
+  el('repTables').innerHTML=
+   '<h4>Leads by stage</h4>'+barRows(s.byStage)+
+   '<h4>Leads by type</h4>'+barRows(s.byType)+
+   '<h4>Leads by salesperson</h4>'+barRows(s.byUser)+
+   '<h4>Sold by salesperson</h4>'+barRows(s.soldByUser)+
+   '<p class="small">Tasks: '+s.tasksOpen+' open · '+s.tasksOverdue+' overdue · '+s.tasksDone+' done<br>'+
+   'Appointments: '+s.appointmentsUpcoming+' upcoming · '+s.appointmentsShowed+' showed · '+s.appointmentsNoShow+' no-show<br>'+
+   'Inventory: '+s.inventoryLive+' live · '+s.inventoryPending+' pending · '+s.inventorySold+' sold</p>';
+ }catch(e){setMsg('repMsg','CRM backend not live yet, or network error.');}}
+el('repCsv').addEventListener('click',function(){
+ if(!lastLeadsCsv){setMsg('repMsg','Load reports first.');return;}
+ var a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([lastLeadsCsv],{type:'text/csv'}));
+ a.download='jelliibean-dealer-leads.csv';a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},2000);});
+
+el('alAdd').addEventListener('click',async function(){
+ setMsg('alMsg','Adding…',true);
+ try{var j=await post({action:'dealerLeadCreate',dealerToken:token,
+   name:el('alName').value.trim(),phone:el('alPhone').value.trim(),
+   email:el('alEmail').value.trim(),zip:el('alZip').value.trim(),
+   type:el('alType').value,want:el('alWant').value.trim(),
+   budget:el('alBudget').value.trim(),source:el('alSource').value.trim(),
+   notes:el('alNotes').value.trim()});
+  if(j.ok){setMsg('alMsg','Lead added ✓ It is in your pipeline, assigned to you.',true);
+   ['alName','alPhone','alEmail','alZip','alWant','alBudget','alSource','alNotes']
+    .forEach(function(id){el(id).value='';});loadQueue();}
+  else setMsg('alMsg',j.error||'Failed.');
+ }catch(e){setMsg('alMsg','CRM backend not live yet, or network error.');}});
+
+/* Lead-card quick actions (task / appointment / log / assign / timeline),
+   injected after each queue render. */
+function enhanceLeadCards(){
+ document.querySelectorAll('#queue [data-lead]').forEach(function(card){
+  if(card.querySelector('[data-crm-actions]'))return;
+  var id=card.getAttribute('data-lead'),type=card.getAttribute('data-type');
+  var lead=leads.filter(function(l){return l.id===id&&l.leadType===type;})[0]||{};
+  var box=document.createElement('div');box.setAttribute('data-crm-actions','1');
+  box.innerHTML='<div class="row" style="margin-top:10px">'+
+   '<select data-assign-user aria-label="Assign to salesperson"><option value="">Assign to…</option>'+
+   teamUsers.filter(function(u){return u.status==='Active';}).map(function(u){
+     return '<option value="'+esc(u.id)+'"'+(lead.assignedUserId===u.id?' selected':'')+'>'+esc(u.name)+'</option>';}).join('')+
+   '</select><button type="button" class="small narrow ghost" data-act="assign">Assign</button></div>'+
+   (lead.assignedUserName?'<p class="small">👤 Assigned to '+esc(lead.assignedUserName)+'</p>':'')+
+   '<div class="row" style="margin-top:8px">'+
+   '<button type="button" class="small narrow ghost" data-act="task">✅ Follow-up task</button>'+
+   '<button type="button" class="small narrow ghost" data-act="appt">📅 Appointment</button>'+
+   '<button type="button" class="small narrow ghost" data-act="log">📝 Log call/note</button>'+
+   '<button type="button" class="small narrow ghost" data-act="timeline">🕘 Timeline</button></div>'+
+   '<div data-crm-out></div>';
+  card.appendChild(box);
+  box.querySelectorAll('[data-act]').forEach(function(btn){
+   btn.addEventListener('click',async function(){
+    var act=btn.getAttribute('data-act'),out=box.querySelector('[data-crm-out]');
+    try{
+     if(act==='assign'){
+      var sel=box.querySelector('[data-assign-user]');
+      var j=await post({action:'dealerLeadAssignUser',dealerToken:token,
+       leadType:type,leadId:id,userId:sel.value});
+      out.innerHTML='<p class="msg '+(j.ok?'ok':'err')+'">'+esc(j.ok?('Assigned to '+(j.assignedUserName||'unassigned')+' ✓'):(j.error||'Failed.'))+'</p>';
+      if(j.ok)loadQueue();
+     }else if(act==='task'){
+      var title=window.prompt('Follow-up task for '+(lead.name||'this lead')+':','Call '+(lead.name||''));
+      if(!title)return;
+      var when=window.prompt('Due when? (YYYY-MM-DD HH:MM, blank = tomorrow)',
+       new Date(Date.now()+86400000).toISOString().slice(0,16).replace('T',' '));
+      var j2=await post({action:'dealerTaskCreate',dealerToken:token,title:title,
+       type:'Follow-up',leadType:type,leadId:id,leadName:lead.name||'',
+       dueAt:when?new Date(when.replace(' ','T')).toISOString():''});
+      out.innerHTML='<p class="msg '+(j2.ok?'ok':'err')+'">'+esc(j2.ok?'Task added ✓ See Tasks tab.':(j2.error||'Failed.'))+'</p>';
+     }else if(act==='appt'){
+      var when2=window.prompt('Appointment date/time (YYYY-MM-DD HH:MM):',
+       new Date(Date.now()+86400000).toISOString().slice(0,16).replace('T',' '));
+      if(!when2)return;
+      var j3=await post({action:'dealerAppointmentCreate',dealerToken:token,
+       leadType:type,leadId:id,leadName:lead.name||'',leadPhone:lead.phone||'',
+       type:'Sales',startAt:new Date(when2.replace(' ','T')).toISOString()});
+      out.innerHTML='<p class="msg '+(j3.ok?'ok':'err')+'">'+esc(j3.ok?'Appointment booked ✓ See Appointments tab.':(j3.error||'Failed.'))+'</p>';
+     }else if(act==='log'){
+      var note=window.prompt('Log what happened (call/text/email/note):','');
+      if(!note)return;
+      var j4=await post({action:'dealerActivityCreate',dealerToken:token,
+       type:'Note',summary:note,leadType:type,leadId:id,leadName:lead.name||''});
+      out.innerHTML='<p class="msg '+(j4.ok?'ok':'err')+'">'+esc(j4.ok?'Logged ✓':(j4.error||'Failed.'))+'</p>';
+     }else if(act==='timeline'){
+      out.innerHTML='<p class="small">Loading timeline…</p>';
+      var j5=await post({action:'dealerActivityList',dealerToken:token,leadId:id});
+      out.innerHTML=j5.ok?(j5.activities.length?j5.activities.map(function(a){
+        return '<p class="small">🕘 '+fmtWhen(a.createdAt)+' · <b>'+esc(a.type)+'</b> '+esc(a.summary)+
+         (a.userName?' · '+esc(a.userName):'')+'</p>';}).join('')
+        :'<p class="small">No activity logged yet.</p>')
+       :'<p class="msg err">'+esc(j5.error||'Failed.')+'</p>';
+     }
+    }catch(e){out.innerHTML='<p class="msg err">CRM backend not live yet, or network error.</p>';}});});});
+}
+var _renderQueue=render;
+render=function(){_renderQueue();enhanceLeadCards();renderPipeline();};
+
+function showTab(tab){
+ crmTab=tab;
+ document.querySelectorAll('#crmTabs button').forEach(function(b){
+  b.classList.toggle('on',b.getAttribute('data-tab')===tab);});
+ document.querySelectorAll('[data-pane]').forEach(function(p){
+  p.style.display=p.getAttribute('data-pane')===tab?'block':'none';});
+ el('queueCard').style.display=tab==='leads'?'block':'none';
+ el('queue').style.display=tab==='leads'?'block':'none';
+ el('crmCard').style.display=tab==='settings'?'block':'none';
+ el('pwCard').style.display=tab==='settings'?'block':'none';
+ if(tab==='dashboard')loadDashboard();
+ if(tab==='pipeline')renderPipeline();
+ if(tab==='tasks')loadTasks();
+ if(tab==='appointments')loadAppts();
+ if(tab==='inventory')loadInventory();
+ if(tab==='reports')loadReports();
+ if(tab==='team')loadTeam();
+}
+document.querySelectorAll('#crmTabs button').forEach(function(b){
+ b.addEventListener('click',function(){showTab(b.getAttribute('data-tab'));});});
+var _showPortal=showPortal;
+showPortal=function(d){_showPortal(d);showTab(crmTab||'dashboard');loadTeam();loadDashboard();};
+var _loadQueue=loadQueue;
+loadQueue=async function(){await _loadQueue();renderPipeline();};
+if(token){showTab('dashboard');loadTeam();}
+</script></body></html>

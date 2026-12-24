@@ -42,7 +42,7 @@ a{color:#1a73e8}
 </div>
 
 <div id="stats" style="display:none">
-<nav><a href="#overview">Overview</a><a href="#acquisition">Where visits come from</a><a href="#performance">Monthly + yearly</a><a href="#conversions">Signups &amp; sales</a><a href="#customer-leads">Customer leads</a><a href="#listings">Listings</a><a href="#referrals">Referrals</a><a href="#people">Dealer associates</a><a href="#team">Sales team</a></nav>
+<nav><a href="#overview">Overview</a><a href="#acquisition">Where visits come from</a><a href="#performance">Monthly + yearly</a><a href="#conversions">Signups &amp; sales</a><a href="#customer-leads">Customer leads</a><a href="#listings">Listings</a><a href="#referrals">Referrals</a><a href="#dealer-portal">Dealer portal</a><a href="#financeLeads">Finance</a><a href="#people">Dealer associates</a><a href="#team">Sales team</a></nav>
 <div class="pills"><span class="pill on">All time</span><span class="pill on">This month</span><span class="pill on">This year</span></div>
 <p class="small">Monthly + yearly performance tracking started Dec 19, 2026. Real counters only — earlier traffic stays in all-time totals.</p>
 
@@ -52,6 +52,8 @@ a{color:#1a73e8}
 <div class="kpi" data-detail="First-time calculator browsers, once per browser. This is the count toward the first 200 free, then $0.99 → $3.99 → $4.99."><div class="label">First-time users</div><b id="uniq">—</b><div class="note" id="prog">toward first 200 free</div><div class="bar"><i id="progBar"></i></div></div>
 <div class="kpi" data-detail="Homepage visits, counted every load."><div class="label">Homepage visits</div><b id="home">—</b><div class="note">every load</div></div>
 <div class="kpi" data-detail="Member dashboard visits, counted every load."><div class="label">Dashboard visits</div><b id="dash">—</b><div class="note">every load</div></div>
+<div class="kpi" data-detail="Cars marketplace visits, counted every load. Tracking starts when this update goes live."><div class="label">Cars visits</div><b id="carsVisits">—</b><div class="note">every load</div></div>
+<div class="kpi" data-detail="List your car page visits, counted every load. Tracking starts when this update goes live."><div class="label">List your car visits</div><b id="listVisits">—</b><div class="note">every load</div></div>
 </div>
 <div class="card" data-detail="Bars are built from the real counters above. No placeholder graph.">
 <h2>Visits by page</h2><canvas id="visitsChart" width="900" height="300" style="width:100%"></canvas>
@@ -71,7 +73,7 @@ a{color:#1a73e8}
 <div class="kpi"><div class="label">Signups this month</div><b id="signupsMonth">—</b><div class="note" id="signupsNote">loading real members…</div></div>
 <div class="kpi"><div class="label">MRR</div><b id="mrr">—</b><div class="note" id="mrrNote">monthly recurring, not collected yet</div></div>
 </div>
-<table style="margin-top:14px"><thead><tr><th>Month</th><th>Homepage</th><th>Calculator</th><th>Total</th></tr></thead><tbody id="monthRows"><tr><td colspan="4">Loading…</td></tr></tbody></table>
+<table style="margin-top:14px"><thead><tr><th>Month</th><th>Homepage</th><th>Calculator</th><th>Cars</th><th>List car</th><th>Total</th></tr></thead><tbody id="monthRows"><tr><td colspan="6">Loading…</td></tr></tbody></table>
 </section>
 
 <section id="conversions" class="card" data-detail="One flow: signup in Stripe → member created automatically → welcome email + QR → shows here live from Airtable + Stripe after the admin token is entered once on this device.">
@@ -90,8 +92,52 @@ a{color:#1a73e8}
 <div id="clList"><p class="small">Enter admin token above, then tap Save token &amp; load data.</p></div></section>
 
 <section id="listings" class="card"><h2>🚘 Auto Trader listings (Legend only)</h2><p class="small">Approve / reject / feature / sold. Dealer inventory: import CSV or XML feed ONLY with dealer permission — no scraping other sites.</p><p id="liCounts">Enter token.</p><div id="liList"></div>
-<h3>Dealer feed import</h3><input id="impDealer" placeholder="Dealer name" style="width:100%;padding:10px;margin:4px 0"><input id="impPhone" placeholder="Dealer phone" style="width:100%;padding:10px;margin:4px 0"><input id="impState" placeholder="Dealer state if feed has none (e.g. WA)" maxlength="2" style="width:100%;padding:10px;margin:4px 0"><input id="impFile" type="file" accept=".csv,.xml,text/csv,text/xml"><label class="small"><input type="checkbox" id="impPerm"> Dealer gave permission to advertise this inventory + photos</label><br><label class="small"><input type="checkbox" id="impAuto"> Auto-approve imported</label><br><button id="impBtn">Import feed</button><p id="impMsg" class="small">CSV/XML columns: year,make,model,price,miles,vin,city,state,zip,description,photoUrls,externalId,phone,email</p></section>
+<h3>Dealer feed import</h3><input id="impDealer" list="dealerNames" autocomplete="off" placeholder="Dealer name — start typing" style="width:100%;padding:10px;margin:4px 0"><datalist id="dealerNames"></datalist><input id="impPhone" placeholder="Dealer phone" style="width:100%;padding:10px;margin:4px 0"><input id="impDealerEmail" placeholder="Dealer email (public directory)" style="width:100%;padding:10px;margin:4px 0"><input id="impDealerAddress" placeholder="Dealer address (public directory)" style="width:100%;padding:10px;margin:4px 0"><input id="impDealerCity" placeholder="Dealer city (public directory)" style="width:100%;padding:10px;margin:4px 0"><input id="impState" placeholder="Dealer state if feed has none (e.g. WA)" maxlength="2" style="width:100%;padding:10px;margin:4px 0"><input id="impDealerZip" placeholder="Dealer ZIP (public directory)" maxlength="5" inputmode="numeric" style="width:100%;padding:10px;margin:4px 0"><input id="impFile" type="file" accept=".csv,.xml,text/csv,text/xml"><label class="small"><input type="checkbox" id="impPerm"> Dealer gave permission to advertise this inventory + photos</label><br><label class="small"><input type="checkbox" id="impAuto"> Auto-approve imported</label><br><label class="small"><input type="checkbox" id="impDealerPublic"> Dealer consented to publish name/address/email/phone/city/state/ZIP in public dealer directory + autocomplete</label><br><button id="impBtn">Import feed</button><p id="impMsg" class="small">CSV/XML columns: year,make,model,trim,bodyStyle,drivetrain,transmission,engine,fuelType,mpgCity,mpgHighway,exteriorColor,interiorColor,doors,seats,condition,titleStatus,owners,accidents,serviceHistory,features (| separated),price,miles,vin,city,state,zip,description,photoUrls (| separated),externalId,phone,email</p></section>
 <section id="referrals" class="card"><h2>🤝 Car referrals — buyer picked a car (Legend only)</h2><p class="small">Buyer taps <b>I'm interested</b> on cars.html → lead lands here + email to you first. You introduce/forward to the seller/dealer, then track: New → Sent to dealer → Appointment → Sold → Fee paid. Referral code + listing source/VIN prove the buyer came from JELLIIBEAN. <b>Default fee: $39.99 per qualified lead buy-or-not, +$159.01 if they buy = $199 total.</b> New referrals start at $39.99 and count as owed once you send a qualified lead to the dealer; marking <b>Sold</b> bumps the default to $199 owed (if the $39.99 was already paid, only the $159.01 bonus is owed). Change the amount on a card only if a signed dealer agreement says different — a custom amount is preserved and not auto-bumped.</p><p id="refCounts">Enter token.</p><button id="refCsv" style="width:auto;padding:9px 16px;font-size:14px">⬇ Download CSV</button><div id="refList"></div></section>
+<section id="financeLeads" class="card"><h2>💳 Finance pre-qual leads (Legend only)</h2><p class="small">Buyer taps <b>Check Financing</b> on a car detail → pre-qual lead lands here + email to you first. <b>No SSN / DOB / bank info is collected and no credit is pulled</b> — this is not a loan application or approval. Forward to the seller/dealer (buyer consented to dealer + finance-partner sharing), then track: New → Sent to dealer → Dealer contacted → Appointment → Bought / Dead.</p><p id="finCounts">Enter token.</p><button id="finCsv" style="width:auto;padding:9px 16px;font-size:14px">⬇ Download CSV</button><div id="finList"></div></section>
+<section id="dealer-portal" class="card" style="cursor:default"><h2>🏢 Dealer portal accounts (Legend only)</h2><p class="small">Corporate/Watermelon dealers get <b>no barcode</b> — they log in at <b>dealer.html</b> with email + password and see only the queue you assign them (customer + referral + finance leads, 🔥 Hot → 🌤 Warm → ❄️ Cold). Create the account here; a temporary password is emailed to the dealer and shown once below. Then use the <b>Assign to dealer</b> dropdown on any lead card to send it to their queue.</p><p id="dpCounts">Enter token.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<input id="dpName" list="dealerNames" autocomplete="off" placeholder="Dealer name — start typing" style="padding:10px;font-size:16px">
+<input id="dpEmail" type="email" placeholder="Dealer login email" style="padding:10px;font-size:16px">
+<input id="dpContact" placeholder="Contact name" style="padding:10px;font-size:16px">
+<input id="dpPhone" placeholder="Dealer phone" style="padding:10px;font-size:16px">
+<input id="dpAddress" placeholder="Dealer address" style="padding:10px;font-size:16px">
+<input id="dpCity" placeholder="City" style="padding:10px;font-size:16px">
+<input id="dpState" placeholder="State (WA)" maxlength="2" style="padding:10px;font-size:16px">
+<input id="dpZip" placeholder="ZIP" maxlength="5" inputmode="numeric" style="padding:10px;font-size:16px">
+</div>
+<button type="button" id="dpCreate" style="width:auto;padding:10px 16px;font-size:15px">Create dealer login + email temp password</button>
+<p class="small" id="dpMsg"></p><div id="dpList"></div></section>
+<section id="crm-routing" class="card" style="cursor:default"><h2>🔌 CRM delivery + automatic routing (Legend only)</h2>
+<p class="small">Push assigned leads into the dealer's own CRM: <b>VinSolutions / Elead / generic ADF XML email</b> (dealer gives you their CRM lead-import email — never guess it), <b>CSV email</b>, or <b>webhook</b> (JSON or ADF XML, signed if a secret is set). <b>Automatic routing:</b> new customer/referral/finance leads go to the best dealer by territory ZIP, vehicle make/model, live inventory match, finance/trade needs, price range, daily cap + priority. Manual assign always overrides and auto-routing never moves a manual lead. On any lead card: <b>Auto-route</b>, <b>Why?</b> (score preview), <b>Send to CRM</b>.</p>
+<select id="crmDealer" style="width:100%;padding:10px;font-size:16px;margin:4px 0"><option value="">— Pick dealer —</option></select>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<select id="crmType" style="padding:10px;font-size:16px"><option>None</option><option>ADF XML Email</option><option>VinSolutions (ADF Email)</option><option>Elead (ADF Email)</option><option>Generic CSV Email</option><option>Webhook JSON</option><option>Webhook ADF XML</option></select>
+<input id="crmSource" placeholder="Source name in CRM (JELLIIBEAN)" style="padding:10px;font-size:16px">
+<input id="crmLeadEmail" type="email" placeholder="CRM lead-import email (from VinSolutions/Elead)" style="padding:10px;font-size:16px">
+<input id="crmWebhook" placeholder="Webhook URL (https://…)" style="padding:10px;font-size:16px">
+<input id="crmSecret" type="password" autocomplete="off" placeholder="Webhook secret (blank = keep current)" style="padding:10px;font-size:16px">
+<input id="crmTerrZips" placeholder="Territory ZIPs/prefixes (984, 98501, 98400-98499)" style="padding:10px;font-size:16px">
+<input id="crmTerrStates" placeholder="Territory states (WA, OR)" style="padding:10px;font-size:16px">
+<input id="crmTerrCities" placeholder="Territory cities (Tacoma, Seattle)" style="padding:10px;font-size:16px">
+<input id="crmMakes" placeholder="Makes wanted (Toyota, Ford)" style="padding:10px;font-size:16px">
+<input id="crmModels" placeholder="Models wanted (Camry, F-150)" style="padding:10px;font-size:16px">
+<input id="crmLeadTypes" placeholder="Lead types (customer, referral, finance, Sell, Buy, Trade)" style="padding:10px;font-size:16px">
+<input id="crmMinPrice" type="number" placeholder="Min price/budget $" style="padding:10px;font-size:16px">
+<input id="crmMaxPrice" type="number" placeholder="Max price/budget $" style="padding:10px;font-size:16px">
+<select id="crmFinance" style="padding:10px;font-size:16px"><option>Any</option><option>Finance only</option><option>No finance</option></select>
+<select id="crmTrade" style="padding:10px;font-size:16px"><option>Any</option><option>Trade only</option><option>No trade</option></select>
+<input id="crmPriority" type="number" placeholder="Routing priority (higher wins ties)" style="padding:10px;font-size:16px"><input id="crmDailyCap" type="number" placeholder="Daily cap (blank = no cap)" style="padding:10px;font-size:16px"></div>
+<label class="small"><input type="checkbox" id="crmAutoSend"> Auto-send to CRM when a lead is assigned/routed</label><br>
+<label class="small"><input type="checkbox" id="crmRouting"> Automatic routing ON (new leads matching territory/vehicle/needs come here)</label><br>
+<label class="small"><input type="checkbox" id="crmInvOnly"> Only route leads matching my live inventory</label><br>
+<button type="button" id="crmSave" style="width:auto;padding:10px 16px;font-size:15px">Save CRM + routing</button>
+<button type="button" id="crmPreview" style="width:auto;padding:10px 16px;font-size:15px">Preview test payload</button>
+<button type="button" id="crmSendTest" style="width:auto;padding:10px 16px;font-size:15px">Send TEST lead to CRM</button>
+<button type="button" id="crmRouteAll" style="width:auto;padding:10px 16px;font-size:15px">Auto-route all unassigned</button>
+<p class="small" id="crmMsg">Enter token.</p>
+<pre id="crmPayload" style="white-space:pre-wrap;word-break:break-word;background:#f8f9fa;border:1px solid #dadce0;border-radius:10px;padding:12px;font-size:12px;display:none;max-height:420px;overflow:auto"></pre>
+<h3>Recent CRM deliveries</h3><div id="crmDeliveries"><p class="small">—</p></div></section>
 <section id="people" class="card" data-detail="Every dealer associate who signs up: full name, phone, email, dealership name and address, tier/package purchased, signup date and time, and which sales rep sold them.">
 <h2>Dealer associates</h2><p>Name · Phone · Email · Dealership · Address · Tier/Package · Signup date &amp; time · Sales rep</p>
 <div id="memberList"></div>
@@ -118,13 +164,13 @@ a{color:#1a73e8}
 </main>
 <script>
 var HASH='11a9fea8aa2e14921842f8aa9d113800812083f9d0d0ce85f804f6abd28c67c0';
-var counts={calc:0,uniq:0,home:0,dash:0};
+var counts={calc:0,uniq:0,home:0,dash:0,cars:0,list:0};
 function draw(){
  var v=document.getElementById('visitsChart'),x=v.getContext('2d');
- var parts=[['Calculator',counts.calc,'#2f9e44'],['Homepage',counts.home,'#f08c00'],['Dashboard',counts.dash,'#1a73e8'],['First-time',counts.uniq,'#e64980']];
+ var parts=[['Calculator',counts.calc,'#2f9e44'],['Homepage',counts.home,'#f08c00'],['Dashboard',counts.dash,'#1a73e8'],['First-time',counts.uniq,'#e64980'],['Cars',counts.cars,'#7b2d8b'],['List car',counts.list,'#00838f']];
  var max=Math.max.apply(null,parts.map(function(p){return p[1]}).concat([1]));
  x.clearRect(0,0,900,300);x.font='24px system-ui';
- parts.forEach(function(p,i){var y=30+i*65,w=(p[1]/max)*560;
+ parts.forEach(function(p,i){var y=18+i*46,w=(p[1]/max)*560;
   x.fillStyle='#5f6368';x.fillText(p[0],10,y+28);
   x.fillStyle=p[2];x.fillRect(210,y,Math.max(w,p[1]?8:0),36);
   x.fillStyle='#202124';x.fillText(String(p[1]),225+Math.max(w,p[1]?8:0),y+28);});
@@ -153,28 +199,32 @@ async function loadPerf(){
  var rows=await Promise.all(sources.map(async function(s){return [s[1],await perf('src-'+s[0]+'-'+m),await perf('src-'+s[0]+'-'+y)]}));
  var totalM=rows.reduce(function(a,r){return a+r[1]},0);
  document.getElementById('sourceRows').innerHTML=rows.map(function(r){var pct=totalM?Math.round(r[1]/totalM*100):0;return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+pct+'%<div class="bar"><i style="width:'+pct+'%"></i></div></td></tr>'}).join('');
- var vals=await Promise.all([perf('home-'+m),perf('calc-'+m),perf('home-'+y),perf('calc-'+y)]);
- document.getElementById('monthVisits').textContent=vals[0]+vals[1];
- document.getElementById('monthSplit').textContent='Homepage '+vals[0]+' · Calculator '+vals[1];
- document.getElementById('yearVisits').textContent=vals[2]+vals[3];
- document.getElementById('yearSplit').textContent='Homepage '+vals[2]+' · Calculator '+vals[3];
+ var vals=await Promise.all([perf('home-'+m),perf('calc-'+m),perf('home-'+y),perf('calc-'+y),perf('cars-'+m),perf('list-'+m),perf('cars-'+y),perf('list-'+y)]);
+ document.getElementById('monthVisits').textContent=vals[0]+vals[1]+vals[4]+vals[5];
+ document.getElementById('monthSplit').textContent='Homepage '+vals[0]+' · Calculator '+vals[1]+' · Cars '+vals[4]+' · List car '+vals[5];
+ document.getElementById('yearVisits').textContent=vals[2]+vals[3]+vals[6]+vals[7];
+ document.getElementById('yearSplit').textContent='Homepage '+vals[2]+' · Calculator '+vals[3]+' · Cars '+vals[6]+' · List car '+vals[7];
  var mrows=[];
  for(var i=0;i<12;i++){var dd=new Date(y,d.getMonth()-i,1);var k=dd.getFullYear()+'-'+String(dd.getMonth()+1).padStart(2,'0');
   // Current month reuses the KPI counters above so the table can never disagree with the top cards.
   var h=(i===0)?vals[0]:await perf('home-'+k);
   var c=(i===0)?vals[1]:await perf('calc-'+k);
-  mrows.push('<tr><td>'+dd.toLocaleString(undefined,{month:'long',year:'numeric'})+'</td><td>'+h+'</td><td>'+c+'</td><td><b>'+(h+c)+'</b></td></tr>');}
+  var ca=(i===0)?vals[4]:await perf('cars-'+k);
+  var li=(i===0)?vals[5]:await perf('list-'+k);
+  mrows.push('<tr><td>'+dd.toLocaleString(undefined,{month:'long',year:'numeric'})+'</td><td>'+h+'</td><td>'+c+'</td><td>'+ca+'</td><td>'+li+'</td><td><b>'+(h+c+ca+li)+'</b></td></tr>');}
  document.getElementById('monthRows').innerHTML=mrows.join('');
 }
 
 var ADMIN_API='https://script.google.com/macros/s/AKfycbx8invhFqPX4GMoF7I1JQmm9MyqgpCHzRwmanBP_lkaD6I3t4D664B8Kj1jxQmAwgoM/exec';
+var DEALER_NAMES=[],DEALER_DIRECTORY={};function fillDealerNames(names,directory){(directory||[]).forEach(function(d){if(d&&d.name)DEALER_DIRECTORY[String(d.name).trim().toLowerCase()]=d;});var seen={},out=DEALER_NAMES.slice();out.forEach(function(n){seen[n.toLowerCase()]=1});(names||[]).forEach(function(n){n=String(n||'').trim().replace(/\s+/g,' ');var k=n.toLowerCase();if(n&&!seen[k]){seen[k]=1;out.push(n)}});out.sort(function(a,b){return a.toLowerCase()<b.toLowerCase()?-1:1});DEALER_NAMES=out;var dl=document.getElementById('dealerNames');if(!dl)return;dl.innerHTML='';out.forEach(function(n){var o=document.createElement('option');o.value=n;dl.appendChild(o)});}function dealerEntry(name){return DEALER_DIRECTORY[String(name||'').trim().toLowerCase()]||null;}/* Dealer autocomplete: public dealer names from Approved listings only (dealerNamesList); fallback derives names from the already-live public listingsList until backend deploys. */function loadDealerNames(){fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'dealerNamesList'})}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok&&j.dealers&&j.dealers.length){fillDealerNames(j.dealers,j.directory);return;}throw 0;}).catch(function(){fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'listingsList'})}).then(function(r){return r.json()}).then(function(j){fillDealerNames((j.listings||[]).map(function(x){return x.dealerName}))}).catch(function(){})});}loadDealerNames();
+document.addEventListener('input',function(e){if(e.target.id==='impDealer'){var d=dealerEntry(e.target.value);if(!d)return;[['impPhone',d.phone],['impDealerEmail',d.email],['impDealerAddress',d.address],['impDealerCity',d.city],['impState',d.state],['impDealerZip',d.zip]].forEach(function(p){if(p[1])document.getElementById(p[0]).value=p[1];});return;}if(e.target.getAttribute&&e.target.getAttribute('data-q')==='dealer'){var d2=dealerEntry(e.target.value);if(!d2)return;var card=e.target.closest('[data-lead-card]');if(!card)return;var appt=card.querySelector('[data-q="apptAddress"]');var addr=[d2.name,d2.address,([d2.city,d2.state].filter(Boolean).join(', ')+(d2.zip?' '+d2.zip:''))].filter(Boolean).join(', ');if(appt&&addr)appt.value=addr;}});
 function escAdmin(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function adminMsg(t){var e=document.getElementById('adminDataMsg');if(e)e.textContent=t;}
 async function loadAdminData(forcePrompt){
  var token='';
  try{token=localStorage.getItem('jb-admin-token')||'';}catch(e){}
  var inp=document.getElementById('adminTokenInput'); if(inp&&inp.value.trim())token=inp.value.trim(); if(!token){adminMsg('Admin token not entered — signups, MRR and member list stay hidden. Tap “Enter / change admin token” when ready.');return;}
- try{localStorage.setItem('jb-admin-token',token);}catch(e){} adminMsg('Loading real signups + MRR…'); loadCustomerLeads(token);loadListings(token);loadReferrals(token);
+ try{localStorage.setItem('jb-admin-token',token);}catch(e){} adminMsg('Loading real signups + MRR…'); loadCustomerLeads(token);loadListings(token);loadReferrals(token);loadFinanceLeads(token);loadDealerAccounts(token);loadCrmConfigs(token);
  try{
   var r=await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'adminStats',adminToken:token,token:token})});
   var txt=await r.text(); var j; try{j=JSON.parse(txt);}catch(pe){adminMsg('Backend replied non-JSON: '+txt.slice(0,140));return;}
@@ -237,7 +287,7 @@ function clQuoteHtml(l){
   +'<br><span class="small">'+(l.email?'Emails to '+escAdmin(l.email)+' + text-ready below.':'No email on file — text quote only (phone '+escAdmin(l.phone)+').')+'</span></p>'
   +'<div style="display:grid;grid-template-columns:1fr 1fr 90px;gap:8px">'
   +'<input data-q="amount" type="number" min="0" inputmode="decimal" placeholder="Amount $" value="'+escAdmin(l.quoteAmount||'')+'" style="padding:10px;font-size:16px">'
-  +'<input data-q="dealer" placeholder="Dealer name" value="'+escAdmin(l.quoteDealer||'')+'" style="padding:10px;font-size:16px">'
+  +'<input data-q="dealer" list="dealerNames" autocomplete="off" placeholder="Dealer name — start typing" value="'+escAdmin(l.quoteDealer||'')+'" style="padding:10px;font-size:16px">'
   +'<input data-q="days" type="number" min="1" max="90" inputmode="numeric" placeholder="Days" value="7" style="padding:10px;font-size:16px"></div>'
   +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">'
   +'<select data-q="type" aria-label="Sell or trade" style="padding:10px;font-size:16px">'
@@ -267,7 +317,7 @@ function clRender(){
   var photoHtml=photoLinks.length?'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'+photoLinks.map(function(p){
    return '<a href="'+escAdmin(p.url)+'" target="_blank" rel="noopener"><img alt="Car photo '+p.n+'" src="'+escAdmin(p.thumb)+'" onerror="this.style.display=\'none\'" style="width:96px;height:96px;object-fit:cover;border-radius:10px;border:1px solid #dadce0"></a>'}).join('')
    +'</div><p class="small" style="margin:6px 0 0">'+photoLinks.map(function(p){return '<a href="'+escAdmin(p.url)+'" target="_blank" rel="noopener">Photo '+p.n+'</a>'}).join(' · ')+'</p>':'';
-  return '<div data-lead-card="'+escAdmin(l.id)+'" style="border:1px solid #dadce0;border-radius:12px;padding:14px;margin-top:12px"><p style="margin:0;line-height:1.6"><b>'+escAdmin(l.type)+'</b> · <b>'+escAdmin(l.name)+'</b> · '+escAdmin(l.zip)+' · '+escAdmin(l.status)+(l.bundle?' · Bundle: '+escAdmin(l.bundle):'')+(l.soldTo?' · Sold to: '+escAdmin(l.soldTo):'')+'<br>'+escAdmin(l.phone)+(l.email?' · '+escAdmin(l.email):'')+'<br>'+escAdmin(car)+(l.vin?'<br>VIN: <b>'+escAdmin(l.vin)+'</b>':'')+(l.plate?'<br>Plate: <b>'+escAdmin(l.plate)+(l.plateState?' ('+escAdmin(l.plateState)+')':'')+'</b>':'')+(l.notes?'<br>'+escAdmin(l.notes):'')+'<br><span class="small">'+escAdmin(l.requestedAt?new Date(l.requestedAt).toLocaleString():'')+' · '+escAdmin(l.source)+'</span></p>'+photoHtml+clQuoteHtml(l)+'</div>'}).join('')
+  return '<div data-lead-card="'+escAdmin(l.id)+'" style="border:1px solid #dadce0;border-radius:12px;padding:14px;margin-top:12px"><p style="margin:0;line-height:1.6"><b>'+escAdmin(l.type)+'</b> · <b>'+escAdmin(l.name)+'</b> · '+escAdmin(l.zip)+' · '+escAdmin(l.status)+(l.bundle?' · Bundle: '+escAdmin(l.bundle):'')+(l.soldTo?' · Sold to: '+escAdmin(l.soldTo):'')+'<br>'+escAdmin(l.phone)+(l.email?' · '+escAdmin(l.email):'')+'<br>'+escAdmin(car)+(l.vin?'<br>VIN: <b>'+escAdmin(l.vin)+'</b>':'')+(l.plate?'<br>Plate: <b>'+escAdmin(l.plate)+(l.plateState?' ('+escAdmin(l.plateState)+')':'')+'</b>':'')+(l.notes?'<br>'+escAdmin(l.notes):'')+'<br><span class="small">'+escAdmin(l.requestedAt?new Date(l.requestedAt).toLocaleString():'')+' · '+escAdmin(l.source)+'</span></p>'+photoHtml+assignHtml('customer',l)+clQuoteHtml(l)+'</div>'}).join('')
   :'<p class="small">No customer leads in this view yet.</p>';
 }
 async function loadCustomerLeads(token){
@@ -359,6 +409,8 @@ async function unlock(){
  count('jelliibean-calculator-unique','uniq','uniq');
  count('jelliibean-home','home','home');
  count('jelliibean-dashboard','dash','dash');
+ count('jelliibean-cars','carsVisits','cars');
+ count('jelliibean-list','listVisits','list');
  loadPerf();
  loadAdminData(false);
 }
@@ -389,7 +441,7 @@ document.getElementById('refCounts').innerHTML='<b>'+refRows.length+' referrals 
 document.getElementById('refList').innerHTML=refRows.length?refRows.map(function(x){var car=[x.year,x.make,x.model].filter(Boolean).join(' ');
 return '<div style="border-top:1px solid #eee;padding:10px 0"><b>'+escAdmin(x.code)+' · '+escAdmin(car)+' $'+Number(x.price).toLocaleString()+'</b> · '+escAdmin(x.status)+'<br>Buyer: <b>'+escAdmin(x.buyerName)+'</b> '+escAdmin(x.buyerPhone)+(x.buyerEmail?' · '+escAdmin(x.buyerEmail):'')+' · ZIP '+escAdmin(x.buyerZip)+' · prefers '+escAdmin(x.preferredContact)+(x.hasTradeIn?' · HAS TRADE-IN':'')+(x.message?'<br>'+escAdmin(x.message):'')+'<br>Seller: '+escAdmin(x.dealerName||x.sellerName)+' ('+escAdmin(x.sellerType)+') '+escAdmin(x.sellerPhone)+(x.sellerEmail?' · '+escAdmin(x.sellerEmail):'')+'<br><span class="small">'+escAdmin([x.city,x.state].filter(Boolean).join(', '))+' '+escAdmin(x.zip)+' · VIN '+escAdmin(x.vin||'—')+' · listing '+escAdmin(x.listingId)+' · source '+escAdmin(x.listingSource||'—')+(x.externalId?' · ext '+escAdmin(x.externalId):'')+' · page '+escAdmin(x.pageSource)+' · '+escAdmin(x.createdAt?new Date(x.createdAt).toLocaleString():'')+'</span><br>'
 +['Sent to dealer','Appointment','Sold','Fee paid','Dead'].map(function(st){return '<button onclick="refUpd(\''+x.id+'\',\''+st+'\')">'+st+'</button>'}).join(' ')
-+' <input id="fee-'+x.id+'" type="number" min="0" placeholder="Fee $ (39.99 lead / 199 sold)" step="0.01" value="'+escAdmin(x.feeAmount===''||x.feeAmount==null?39.99:x.feeAmount)+'" style="width:90px;padding:6px"> <button onclick="refFee(\''+x.id+'\')">Set fee</button> <span class="small">Fee: '+escAdmin(x.feeStatus)+(x.feeAmount!==''?' $'+Number(x.feeAmount).toLocaleString():'')+'</span></div>'}).join(''):'<p class="small">No referrals yet — buyers tap I\'m interested on cars.html.</p>';
++' <input id="fee-'+x.id+'" type="number" min="0" placeholder="Fee $ (39.99 lead / 199 sold)" step="0.01" value="'+escAdmin(x.feeAmount===''||x.feeAmount==null?39.99:x.feeAmount)+'" style="width:90px;padding:6px"> <button onclick="refFee(\''+x.id+'\')">Set fee</button> <span class="small">Fee: '+escAdmin(x.feeStatus)+(x.feeAmount!==''?' $'+Number(x.feeAmount).toLocaleString():'')+'</span>'+assignHtml('referral',x)+'</div>'}).join(''):'<p class="small">No referrals yet — buyers tap I\'m interested on cars.html.</p>';
 }catch(e){document.getElementById('refCounts').textContent='Referrals backend not deployed yet — email alerts are the record.'}}
 async function refPost(p){p.adminToken=refToken;p.token=refToken;await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)});loadReferrals(refToken);}
 function refUpd(id,st){refPost({action:'carReferralUpdate',referralId:id,status:st})}
@@ -397,12 +449,134 @@ function refFee(id){var v=document.getElementById('fee-'+id).value;var r=refRows
 document.getElementById('refCsv').addEventListener('click',function(){var head=['Code','Status','Buyer','Phone','Email','BuyerZIP','Prefers','TradeIn','Message','Car','Price','VIN','ListingId','ListingSource','ExternalId','Seller','SellerType','SellerPhone','SellerEmail','City','State','ZIP','PageSource','FeeAmount','FeeStatus','CreatedAt'];
 var csv=[head.join(',')].concat(refRows.map(function(x){return [x.code,x.status,x.buyerName,x.buyerPhone,x.buyerEmail,x.buyerZip,x.preferredContact,x.hasTradeIn?'Yes':'',x.message,[x.year,x.make,x.model].filter(Boolean).join(' '),x.price,x.vin,x.listingId,x.listingSource,x.externalId,x.dealerName||x.sellerName,x.sellerType,x.sellerPhone,x.sellerEmail,x.city,x.state,x.zip,x.pageSource,x.feeAmount,x.feeStatus,x.createdAt].map(function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}).join(',')})).join('\n');
 var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='jelliibean-car-referrals.csv';a.click();});
+var finRows=[],finToken='';
+async function loadFinanceLeads(token){finToken=token;try{var r=await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'financeLeadsList',adminToken:token,token:token})});var j=await r.json();if(!j.ok){document.getElementById('finCounts').textContent=j.error||'Not loaded';return;}
+finRows=j.leads||[];
+document.getElementById('finCounts').innerHTML='<b>'+finRows.length+' finance leads · '+j.newCount+' new · '+j.boughtCount+' bought</b>';
+document.getElementById('finList').innerHTML=finRows.length?finRows.map(function(x){var car=[x.year,x.make,x.model].filter(Boolean).join(' ');
+return '<div style="border-top:1px solid #eee;padding:10px 0"><b>'+escAdmin(x.code)+' · '+escAdmin(car)+' $'+Number(x.price).toLocaleString()+'</b> · '+escAdmin(x.status)+'<br>Buyer: <b>'+escAdmin(x.buyerName)+'</b> '+escAdmin(x.buyerPhone)+' · '+escAdmin(x.buyerEmail)+' · ZIP '+escAdmin(x.buyerZip)+'<br>Income $'+Number(x.monthlyIncome||0).toLocaleString()+'/mo · '+escAdmin(x.employment)+(x.employer?' · '+escAdmin(x.employer):'')+(x.jobTime?' · '+escAdmin(x.jobTime):'')+' · Down $'+Number(x.downPayment||0).toLocaleString()+(x.paymentGoal?' · Goal $'+Number(x.paymentGoal).toLocaleString()+'/mo':'')+(x.hasTradeIn?'<br>Trade-in: '+escAdmin(x.tradeDetails)+(x.tradePayoff?' · owes $'+Number(x.tradePayoff).toLocaleString():''):'')+'<br>Seller: '+escAdmin(x.dealerName||x.sellerName)+' ('+escAdmin(x.sellerType)+') '+escAdmin(x.sellerPhone)+(x.sellerEmail?' · '+escAdmin(x.sellerEmail):'')+'<br><span class="small">VIN '+escAdmin(x.vin||'—')+' · listing '+escAdmin(x.listingId)+' · page '+escAdmin(x.pageSource)+' · '+escAdmin(x.createdAt?new Date(x.createdAt).toLocaleString():'')+'</span><br>'
++['Sent to dealer','Dealer contacted','Appointment','Bought','Dead'].map(function(st){return '<button onclick="finUpd(\''+x.id+'\',\''+st+'\')">'+st+'</button>'}).join(' ')+assignHtml('finance',x)+'</div>'}).join(''):'<p class="small">No finance leads yet — buyers tap Check Financing on a car detail.</p>';
+}catch(e){document.getElementById('finCounts').textContent='Finance backend not deployed yet — email alerts are the record.'}}
+async function finPost(p){p.adminToken=finToken;p.token=finToken;await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)});loadFinanceLeads(finToken);}
+function finUpd(id,st){finPost({action:'financeLeadUpdate',leadId:id,status:st})}
+document.getElementById('finCsv').addEventListener('click',function(){var head=['Code','Status','Buyer','Phone','Email','BuyerZIP','MonthlyIncome','Employment','Employer','JobTime','DownPayment','PaymentGoal','TradeIn','TradeDetails','TradePayoff','Car','Price','VIN','ListingId','Seller','SellerType','SellerPhone','SellerEmail','PageSource','CreatedAt'];
+var csv=[head.join(',')].concat(finRows.map(function(x){return [x.code,x.status,x.buyerName,x.buyerPhone,x.buyerEmail,x.buyerZip,x.monthlyIncome,x.employment,x.employer,x.jobTime,x.downPayment,x.paymentGoal,x.hasTradeIn?'Yes':'',x.tradeDetails,x.tradePayoff,[x.year,x.make,x.model].filter(Boolean).join(' '),x.price,x.vin,x.listingId,x.dealerName||x.sellerName,x.sellerType,x.sellerPhone,x.sellerEmail,x.pageSource,x.createdAt].map(function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}).join(',')})).join('\n');
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='jelliibean-finance-leads.csv';a.click();});
 async function loadListings(token){liToken=token;try{var r=await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'listingsAdminList',adminToken:token,token:token})});var j=await r.json();if(!j.ok){document.getElementById('liCounts').textContent=j.error||'Not loaded';return;}
 document.getElementById('liCounts').innerHTML='<b>'+j.listings.length+' listings · '+j.listings.filter(function(x){return x.status==='Pending'}).length+' pending · '+j.listings.filter(function(x){return x.status==='Approved'}).length+' live</b>';
-document.getElementById('liList').innerHTML=j.listings.map(function(x){return '<div style="border-top:1px solid #eee;padding:10px 0"><b>'+x.year+' '+x.make+' '+x.model+' $'+Number(x.price).toLocaleString()+'</b> '+x.status+(x.featured?' ⭐':'')+'<br>'+x.sellerType+' '+x.dealerName+' '+[x.city,x.state].filter(Boolean).join(', ')+(x.zip?' '+x.zip:'')+' '+x.phone+' VIN '+x.vin+'<br>'+['Approved','Rejected','Sold'].map(function(s){return '<button onclick="liUpd(\''+x.id+'\',\''+s+'\')">'+s+'</button>'}).join(' ')+' <button onclick="liFeat(\''+x.id+'\','+(!x.featured)+')">Feature</button></div>'}).join('');}catch(e){document.getElementById('liCounts').textContent='Listings backend not deployed yet.'}}
+document.getElementById('liList').innerHTML=j.listings.map(function(x){return '<div style="border-top:1px solid #eee;padding:10px 0"><b>'+x.year+' '+x.make+' '+x.model+' $'+Number(x.price).toLocaleString()+'</b> '+x.status+(x.featured?' ⭐':'')+'<br>'+x.sellerType+' '+x.dealerName+' '+[x.city,x.state].filter(Boolean).join(', ')+(x.zip?' '+x.zip:'')+' '+escAdmin(x.phone)+' VIN '+escAdmin(x.vin)+([x.trim,x.bodyStyle,x.drivetrain,x.transmission,x.engine,x.fuelType,x.exteriorColor,x.interiorColor,x.titleStatus].filter(Boolean).length?'<br>'+escAdmin([x.trim,x.bodyStyle,x.drivetrain,x.transmission,x.engine,x.fuelType,x.exteriorColor,x.interiorColor,x.titleStatus].filter(Boolean).join(' · ')):'')+((x.mpgCity||x.mpgHighway)?'<br>'+escAdmin((x.mpgCity||'—')+' city / '+(x.mpgHighway||'—')+' hwy MPG'):'')+(x.features?'<br>Features: '+escAdmin(x.features):'')+((x.photoUrls&&x.photoUrls.length)?'<br>📷 '+x.photoUrls.length+' photos':'')+(x.createdAt?'<br><span class="small">Uploaded '+escAdmin(new Date(x.createdAt).toLocaleString())+'</span>':'')+'<br>'+['Approved','Rejected','Sold'].map(function(s){return '<button onclick="liUpd(\''+x.id+'\',\''+s+'\')">'+s+'</button>'}).join(' ')+' <button onclick="liFeat(\''+x.id+'\','+(!x.featured)+')">Feature</button></div>'}).join('');}catch(e){document.getElementById('liCounts').textContent='Listings backend not deployed yet.'}}
 async function liPost(p){p.adminToken=liToken;p.token=liToken;await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)});loadListings(liToken);}
 function liUpd(id,s){liPost({action:'listingUpdate',listingId:id,status:s})} function liFeat(id,f){liPost({action:'listingUpdate',listingId:id,featured:f})}
-function parseFeed(t,name){var rows=[];if(name.toLowerCase().endsWith('.xml')||t.trim().startsWith('<')){var doc=new DOMParser().parseFromString(t,'text/xml');[].forEach.call(doc.querySelectorAll('vehicle,listing,item,car'),function(n){var o={};['year','make','model','price','miles','vin','city','state','zip','description','externalId','phone','email'].forEach(function(k){var e=n.querySelector(k);o[k]=e?e.textContent.trim():''});o.photoUrls=[].map.call(n.querySelectorAll('photo,image,photoUrl'),function(e){return e.textContent.trim()});rows.push(o)});return rows;}
+function parseFeed(t,name){var rows=[];if(name.toLowerCase().endsWith('.xml')||t.trim().startsWith('<')){var doc=new DOMParser().parseFromString(t,'text/xml');[].forEach.call(doc.querySelectorAll('vehicle,listing,item,car'),function(n){var o={};['year','make','model','trim','bodyStyle','drivetrain','transmission','engine','fuelType','mpgCity','mpgHighway','exteriorColor','interiorColor','doors','seats','condition','titleStatus','owners','accidents','serviceHistory','features','price','miles','vin','city','state','zip','description','externalId','phone','email'].forEach(function(k){var e=n.querySelector(k);o[k]=e?e.textContent.trim():''});o.photoUrls=[].map.call(n.querySelectorAll('photo,image,photoUrl'),function(e){return e.textContent.trim()});rows.push(o)});return rows;}
 var lines=t.trim().split(/\r?\n/),h=lines[0].split(',').map(function(x){return x.trim()});for(var i=1;i<lines.length;i++){var v=lines[i].split(','),o={};h.forEach(function(k,j){o[k]=(v[j]||'').trim()});o.photoUrls=o.photoUrls?o.photoUrls.split('|'):[];rows.push(o)}return rows;}
-document.addEventListener('click',async function(e){if(e.target.id!=='impBtn')return;var f=document.getElementById('impFile').files[0];if(!f||!document.getElementById('impPerm').checked){document.getElementById('impMsg').textContent='Pick file + confirm dealer permission.';return;}var rows=parseFeed(await f.text(),f.name);var r=await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'listingsImport',adminToken:liToken,token:liToken,dealerName:document.getElementById('impDealer').value,dealerPhone:document.getElementById('impPhone').value,dealerState:document.getElementById('impState').value.toUpperCase(),permissionConfirmed:true,autoApprove:document.getElementById('impAuto').checked,source:'dealer-feed:'+f.name,rows:rows})});var j=await r.json();document.getElementById('impMsg').textContent=j.ok?('Imported '+j.imported+', skipped '+j.skipped.length):j.error;loadListings(liToken);});
+document.addEventListener('click',async function(e){if(e.target.id!=='impBtn')return;var f=document.getElementById('impFile').files[0];if(!f||!document.getElementById('impPerm').checked){document.getElementById('impMsg').textContent='Pick file + confirm dealer permission.';return;}var rows=parseFeed(await f.text(),f.name);var r=await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'listingsImport',adminToken:liToken,token:liToken,dealerName:document.getElementById('impDealer').value,dealerPhone:document.getElementById('impPhone').value,dealerState:document.getElementById('impState').value.toUpperCase(),dealerEmail:document.getElementById('impDealerEmail').value,dealerAddress:document.getElementById('impDealerAddress').value,dealerCity:document.getElementById('impDealerCity').value,dealerZip:document.getElementById('impDealerZip').value,dealerPublicConsent:document.getElementById('impDealerPublic').checked,permissionConfirmed:true,autoApprove:document.getElementById('impAuto').checked,source:'dealer-feed:'+f.name,rows:rows})});var j=await r.json();document.getElementById('impMsg').textContent=j.ok?('Imported '+j.imported+', skipped '+j.skipped.length):j.error;loadListings(liToken);});
+
+var dpDealers=[],dpToken='';
+function assignHtml(type,x){
+ var cur=x.assignedDealerId||'';
+ var opts='<option value="">— Not assigned —</option>'+dpDealers.filter(function(d){return d.status==='Active'}).map(function(d){
+  return '<option value="'+escAdmin(d.id)+'"'+(d.id===cur?' selected':'')+'>'+escAdmin(d.dealerName)+'</option>'}).join('');
+ return '<div style="border-top:1px dashed #dadce0;margin-top:10px;padding-top:10px"><label class="small"><b>🏢 Assign to dealer queue</b>'+(x.assignedDealerName?' — now: <b>'+escAdmin(x.assignedDealerName)+'</b>'+(x.dealerStatus?' · dealer stage: '+escAdmin(x.dealerStatus):''):'')+'</label>'
+ +'<select onchange="assignLead(\''+type+'\',\''+x.id+'\',this)" style="width:100%;padding:10px;font-size:16px;margin-top:6px">'+opts+'</select>'
+ +'<div style="margin-top:8px"><button type="button" onclick="crmRouteBtn(\''+type+'\',\''+x.id+'\',this)">⚡ Auto-route</button> <button type="button" onclick="crmWhyBtn(\''+type+'\',\''+x.id+'\',this)">Why?</button> <button type="button" onclick="crmSendBtn(\''+type+'\',\''+x.id+'\',this)">🔌 Send to CRM</button> <span class="small" data-crm-msg></span></div>'
+ +'<span class="small" data-assign-msg></span></div>';}
+async function assignLead(type,id,sel){
+ var msg=sel.parentElement.querySelector('[data-assign-msg]');msg.textContent=' Assigning…';
+ try{var r=await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'dealerAssignLead',adminToken:dpToken,token:dpToken,leadType:type,leadId:id,dealerId:sel.value})});
+  var j=await r.json();
+  msg.textContent=j.ok?(sel.value?' Sent to dealer queue ✓':' Unassigned ✓'):(' '+(j.error||'Assign failed.'));
+  if(j.ok){if(type==='customer')loadCustomerLeads(dpToken);else if(type==='referral')loadReferrals(dpToken);else loadFinanceLeads(dpToken);}
+ }catch(e){msg.textContent=' Dealer portal backend not deployed yet.';}}
+async function loadDealerAccounts(token){dpToken=token;
+ try{var r=await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'dealerAccountsList',adminToken:token,token:token})});
+  var j=await r.json();
+  if(!j.ok){document.getElementById('dpCounts').textContent=j.error||'Dealer accounts not loaded.';return;}
+  dpDealers=j.dealers||[];
+  document.getElementById('dpCounts').innerHTML='<b>'+dpDealers.length+' dealer accounts · '+dpDealers.filter(function(d){return d.status==='Active'}).length+' active</b> · portal: <a href="dealer.html">dealer.html</a>';
+  document.getElementById('dpList').innerHTML=dpDealers.length?dpDealers.map(function(d){
+   return '<div style="border-top:1px solid #eee;padding:10px 0"><b>'+escAdmin(d.dealerName)+'</b> · '+escAdmin(d.status)+' · '+escAdmin(d.plan||'')
+   +'<br>'+escAdmin(d.contactName)+(d.contactName&&d.email?' · ':'')+escAdmin(d.email)+(d.phone?' · '+escAdmin(d.phone):'')
+   +'<br><span class="small">'+escAdmin([d.address,d.city,d.state,d.zip].filter(Boolean).join(', '))+(d.lastLoginAt?' · Last login '+escAdmin(new Date(d.lastLoginAt).toLocaleString()):' · Never logged in')+'</span><br>'
+   +(d.status==='Active'?'<button onclick="dpUpd(\''+d.id+'\',\'Disabled\')">Disable login</button>':'<button onclick="dpUpd(\''+d.id+'\',\'Active\')">Enable login</button>')
+   +' <button onclick="dpReset(\''+d.id+'\')">Reset password</button></div>'}).join('')
+   :'<p class="small">No dealer accounts yet — create the first one above when a dealer signs up.</p>';
+  /* Re-render lead cards so assign dropdowns list the dealers. */
+  if(typeof clRender==='function'&&clLeads.length)clRender();
+  if(typeof refRows!=='undefined'&&refRows.length)loadReferrals(dpToken);
+  if(typeof finRows!=='undefined'&&finRows.length)loadFinanceLeads(dpToken);
+ }catch(e){document.getElementById('dpCounts').textContent='Dealer portal backend not deployed yet.';}}
+async function dpPost(p){p.adminToken=dpToken;p.token=dpToken;
+ var r=await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)});return r.json();}
+async function dpUpd(id,st){var j=await dpPost({action:'dealerAccountUpdate',dealerId:id,status:st});
+ document.getElementById('dpMsg').textContent=j.ok?'Updated ✓':(j.error||'Update failed.');loadDealerAccounts(dpToken);}
+async function dpReset(id){if(!window.confirm('Reset this dealer password? A new temporary password will show here once.'))return;
+ var j=await dpPost({action:'dealerAccountUpdate',dealerId:id,resetPassword:true});
+ document.getElementById('dpMsg').innerHTML=j.ok?('<b>New temporary password (shown once): '+escAdmin(j.tempPassword)+'</b> — give it to the dealer; they change it after login.'):(j.error||'Reset failed.');}
+document.getElementById('dpCreate').addEventListener('click',async function(){
+ var name=document.getElementById('dpName').value.trim(),email=document.getElementById('dpEmail').value.trim();
+ var msg=document.getElementById('dpMsg');
+ if(!name||!email){msg.textContent='Dealer name + login email required.';return;}
+ msg.textContent='Creating…';
+ try{var j=await dpPost({action:'dealerAccountCreate',dealerName:name,email:email,
+   contactName:document.getElementById('dpContact').value.trim(),
+   phone:document.getElementById('dpPhone').value.trim(),
+   address:document.getElementById('dpAddress').value.trim(),
+   city:document.getElementById('dpCity').value.trim(),
+   state:document.getElementById('dpState').value.trim(),
+   zip:document.getElementById('dpZip').value.trim()});
+  if(!j.ok){msg.textContent=j.error||'Create failed.';return;}
+  msg.innerHTML='<b>Dealer login created ✓</b> '+(j.emailed?'Temp password emailed to '+escAdmin(email)+'.':'Email failed — hand it over yourself.')
+   +'<br><b>Temporary password (shown once): '+escAdmin(j.tempPassword)+'</b><br>Portal: dealer.html — they log in (no barcode) and change the password.';
+  loadDealerAccounts(dpToken);
+ }catch(e){msg.textContent='Dealer portal backend not deployed yet.';}});
+document.addEventListener('input',function(e){
+ if(e.target.id!=='dpName')return;var d=dealerEntry(e.target.value);if(!d)return;
+ [['dpPhone',d.phone],['dpEmail',d.email],['dpAddress',d.address],['dpCity',d.city],['dpState',d.state],['dpZip',d.zip]].forEach(function(p){if(p[1])document.getElementById(p[0]).value=p[1];});});
+
+var crmConfigs=[];
+function crmFill(c){if(!c)return;var m={crmType:c.crmType,crmSource:c.crmSourceName,crmLeadEmail:c.crmLeadEmail,crmWebhook:c.crmWebhookUrl,crmTerrZips:c.territoryZips,crmTerrStates:c.territoryStates,crmTerrCities:c.territoryCities,crmMakes:c.routingMakes,crmModels:c.routingModels,crmLeadTypes:c.routingLeadTypes,crmMinPrice:c.routingMinPrice,crmMaxPrice:c.routingMaxPrice,crmFinance:c.routingFinance,crmTrade:c.routingTrade,crmPriority:c.routingPriority,crmDailyCap:c.routingDailyCap};
+Object.keys(m).forEach(function(id){var e=document.getElementById(id);if(e)e.value=(m[id]==null?'':m[id]);});
+document.getElementById('crmSecret').value='';document.getElementById('crmSecret').placeholder=c.crmSecretSet?'Webhook secret saved (blank = keep)':'Webhook secret (optional)';
+document.getElementById('crmAutoSend').checked=!!c.crmAutoSend;document.getElementById('crmRouting').checked=!!c.routingEnabled;document.getElementById('crmInvOnly').checked=!!c.routingInventoryOnly;
+document.getElementById('crmMsg').textContent=c.dealerName+' · '+c.crmType+(c.crmLastResult?' · Last: '+c.crmLastResult:'');}
+function crmCurrent(){var id=document.getElementById('crmDealer').value;return crmConfigs.filter(function(c){return c.dealerId===id})[0]||null;}
+async function loadCrmConfigs(token){try{var j=await dpPost({action:'crmConfigList'});if(!j.ok){document.getElementById('crmMsg').textContent=j.error||'CRM config not loaded.';return;}
+crmConfigs=j.configs||[];var sel=document.getElementById('crmDealer');var cur=sel.value;
+sel.innerHTML='<option value="">— Pick dealer —</option>'+crmConfigs.map(function(c){return '<option value="'+escAdmin(c.dealerId)+'">'+escAdmin(c.dealerName)+' · '+escAdmin(c.crmType)+(c.routingEnabled?' · routing ON':'')+'</option>'}).join('');
+if(cur)sel.value=cur;if(sel.value)crmFill(crmCurrent());else document.getElementById('crmMsg').textContent=crmConfigs.length?crmConfigs.length+' dealers — pick one to set CRM + routing.':'Create a dealer account above first.';
+loadCrmDeliveries();}catch(e){document.getElementById('crmMsg').textContent='CRM backend not deployed yet.';}}
+async function loadCrmDeliveries(){try{var j=await dpPost({action:'crmDeliveriesList'});var el=document.getElementById('crmDeliveries');
+if(!j.ok){el.innerHTML='<p class="small">'+escAdmin(j.error||'No deliveries yet.')+'</p>';return;}
+el.innerHTML=j.deliveries.length?j.deliveries.map(function(d){return '<div style="border-top:1px solid #eee;padding:8px 0"><b>'+escAdmin(d.status)+'</b> · '+escAdmin(d.channel)+' → '+escAdmin(d.destination)+' · '+escAdmin(d.dealerName)+' · lead '+escAdmin(d.leadCode)+'<br><span class="small">'+escAdmin(d.result)+' · '+escAdmin(d.createdAt?new Date(d.createdAt).toLocaleString():'')+'</span></div>'}).join(''):'<p class="small">No CRM deliveries yet.</p>';}catch(e){}}
+document.getElementById('crmDealer').addEventListener('change',function(){crmFill(crmCurrent());});
+function crmForm(p){function v(id){return document.getElementById(p+id).value.trim();}
+return {crmType:v('Type'),crmSourceName:v('Source'),crmLeadEmail:v('LeadEmail'),crmWebhookUrl:v('Webhook'),crmWebhookSecret:v('Secret'),territoryZips:v('TerrZips'),territoryStates:v('TerrStates'),territoryCities:v('TerrCities'),routingMakes:v('Makes'),routingModels:v('Models'),routingLeadTypes:v('LeadTypes'),routingMinPrice:v('MinPrice'),routingMaxPrice:v('MaxPrice'),routingFinance:v('Finance'),routingTrade:v('Trade'),crmAutoSend:document.getElementById(p+'AutoSend').checked,routingEnabled:document.getElementById(p+'Routing').checked,routingInventoryOnly:document.getElementById(p+'InvOnly').checked};}
+document.getElementById('crmSave').addEventListener('click',async function(){var id=document.getElementById('crmDealer').value;var msg=document.getElementById('crmMsg');
+if(!id){msg.textContent='Pick a dealer first.';return;}msg.textContent='Saving…';
+var p=crmForm('crm');p.action='crmConfigUpdate';p.dealerId=id;
+p.routingPriority=document.getElementById('crmPriority').value;p.routingDailyCap=document.getElementById('crmDailyCap').value;
+try{var j=await dpPost(p);msg.textContent=j.ok?'Saved ✓':(j.error||'Save failed.');if(j.ok)loadCrmConfigs(dpToken);}catch(e){msg.textContent='CRM backend not deployed yet.';}});
+async function crmTest(send){var id=document.getElementById('crmDealer').value;var msg=document.getElementById('crmMsg');var pre=document.getElementById('crmPayload');
+if(!id){msg.textContent='Pick a dealer first.';return;}msg.textContent=send?'Sending TEST lead…':'Building test payload…';
+try{var j=await dpPost({action:'crmTestPayload',dealerId:id,sendTest:!!send});
+if(!j.ok){msg.textContent=j.error||'Failed.';return;}
+pre.style.display='block';pre.textContent='ADF XML (VinSolutions / Elead / generic):\n'+j.adfXml+'\nCSV:\n'+j.csv+'\nWebhook JSON lead:\n'+JSON.stringify(j.json.lead,null,2);
+msg.textContent=send?('TEST delivery: '+(j.delivery?j.delivery.result:'')):'Test payload preview — nothing sent.';
+if(send)loadCrmDeliveries();}catch(e){msg.textContent='CRM backend not deployed yet.';}}
+document.getElementById('crmPreview').addEventListener('click',function(){crmTest(false);});
+document.getElementById('crmSendTest').addEventListener('click',function(){if(window.confirm('Send a clearly-marked TEST lead to this dealer CRM?'))crmTest(true);});
+document.getElementById('crmRouteAll').addEventListener('click',async function(){var msg=document.getElementById('crmMsg');msg.textContent='Auto-routing unassigned leads…';
+try{var j=await dpPost({action:'crmRouteUnassigned'});if(!j.ok){msg.textContent=j.error||'Routing failed.';return;}
+msg.textContent='Routed '+j.routed+' of '+j.results.length+' unassigned leads.'+(j.results.length?' '+j.results.map(function(r){return r.code+': '+(r.routed?r.dealerName+' ('+r.score+')':r.reason)}).join(' · '):'');
+loadCustomerLeads(dpToken);loadReferrals(dpToken);loadFinanceLeads(dpToken);loadCrmDeliveries();}catch(e){msg.textContent='CRM backend not deployed yet.';}});
+function crmBtnMsg(btn,t){var s=btn.parentElement.querySelector('[data-crm-msg]');if(s)s.textContent=' '+t;}
+async function crmRouteBtn(type,id,btn){crmBtnMsg(btn,'Routing…');try{var j=await dpPost({action:'crmRouteLead',leadType:type,leadId:id});
+crmBtnMsg(btn,j.ok?('Auto-routed → '+j.assignedDealerName+' (score '+j.score+') ✓'):(j.error||'No match.'));
+if(j.ok){if(type==='customer')loadCustomerLeads(dpToken);else if(type==='referral')loadReferrals(dpToken);else loadFinanceLeads(dpToken);}}catch(e){crmBtnMsg(btn,'CRM backend not deployed yet.');}}
+async function crmWhyBtn(type,id,btn){crmBtnMsg(btn,'Scoring dealers…');try{var j=await dpPost({action:'crmRoutePreview',leadType:type,leadId:id});
+if(!j.ok){crmBtnMsg(btn,j.error||'Preview failed.');return;}
+crmBtnMsg(btn,j.ranked.map(function(r){return r.dealerName+': '+(r.rejected?('✕ '+r.rejected):(r.score+' — '+r.reasons.join('; ')))}).join(' | ')||'No dealer accounts.');}catch(e){crmBtnMsg(btn,'CRM backend not deployed yet.');}}
+async function crmSendBtn(type,id,btn){crmBtnMsg(btn,'Sending to CRM…');try{var j=await dpPost({action:'crmSendLead',leadType:type,leadId:id});
+crmBtnMsg(btn,j.ok?('CRM: '+j.result+' ✓'):(j.error||j.result||'Send failed.'));loadCrmDeliveries();}catch(e){crmBtnMsg(btn,'CRM backend not deployed yet.');}}
+
 </script></body></html>
