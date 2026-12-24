@@ -18,7 +18,7 @@ main{max-width:980px;margin:auto;padding:16px}
 .pill.on{background:#e8f0fe;color:#1a73e8;border-color:#1a73e8;font-weight:600}
 .pill.off{color:#9aa0a6}
 nav{display:flex;gap:8px;overflow:auto;padding:4px 0}nav a{white-space:nowrap;color:#1a73e8;text-decoration:none;background:#fff;border:1px solid #dadce0;border-radius:999px;padding:8px 12px;font-size:14px}
-input,button{width:100%;padding:13px;border-radius:10px;border:1px solid #dadce0;font-size:17px;background:#fff}
+input,button,select{width:100%;padding:13px;border-radius:10px;border:1px solid #dadce0;font-size:17px;background:#fff}
 button{background:#1a73e8;color:#fff;font-weight:700;border:0;margin-top:10px;cursor:pointer}
 #eyeBtn{background:#fff;color:#1a73e8;border:1px solid #dadce0}
 #msg{min-height:22px;color:#b3261e}.bar{height:10px;background:#e8eaed;border-radius:999px;overflow:hidden;margin-top:10px}
@@ -42,7 +42,7 @@ a{color:#1a73e8}
 </div>
 
 <div id="stats" style="display:none">
-<nav><a href="#overview">Overview</a><a href="#acquisition">Where visits come from</a><a href="#performance">Monthly + yearly</a><a href="#conversions">Signups &amp; sales</a><a href="#people">Dealer associates</a><a href="#team">Sales team</a></nav>
+<nav><a href="#overview">Overview</a><a href="#acquisition">Where visits come from</a><a href="#performance">Monthly + yearly</a><a href="#conversions">Signups &amp; sales</a><a href="#customer-leads">Customer leads</a><a href="#people">Dealer associates</a><a href="#team">Sales team</a></nav>
 <div class="pills"><span class="pill on">All time</span><span class="pill on">This month</span><span class="pill on">This year</span></div>
 <p class="small">Monthly + yearly performance tracking started Dec 19, 2026. Real counters only — earlier traffic stays in all-time totals.</p>
 
@@ -80,6 +80,14 @@ a{color:#1a73e8}
 <p class="small" id="adminDataMsg">Loading real signups + MRR…</p>
 <input id="adminTokenInput" type="password" placeholder="Paste admin token here" autocomplete="off" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #dadce0;border-radius:10px;margin:8px 0"><button type="button" id="adminTokenBtn" style="width:auto;padding:9px 16px;font-size:14px">Save token &amp; load data</button>
 <p class="small">Calculator plan: first 200 free → $0.99 → $3.99 → $4.99.</p></section>
+
+<section id="customer-leads" class="card" style="cursor:default">
+<h2>🚗 Customer leads — Sell / Buy (Legend only)</h2>
+<p class="small">Customers scan <b>customer.html</b> (Sell my car / Buy a car). Sell leads can include VIN or license plate/tag + up to 4 car photos (private Drive links — open while signed into the JELLIIBEAN Google account; photos also attached to the email alert). Leads land here + email. Group them, download CSV, offer the bundle to dealerships through the network. <b>Written quote:</b> on a Sell lead enter amount + dealer + valid days, pick <b>Sell</b> (dealer buys it) or <b>Trade</b> (trade-in value), add appointment address + date/time, tap Send — quote + appointment email to the customer if they left an email, and a text-ready quote with the appointment appears to open in your Messages app or copy (no auto-text gateway, you tap send). Customer scans from home, you send the offer + where/when to bring the car. Phone is required on the form; email is only needed for the email copy. Consent to share info incl. VIN/plate/photos with the dealer network is collected on the form.</p>
+<p id="clCounts"><b>Loading…</b></p>
+<div class="pills"><button class="pill on" data-clf="All">All</button><button class="pill" data-clf="Sell">Sell</button><button class="pill" data-clf="Buy">Buy</button><button class="pill" data-clf="New">New only</button><button class="pill" data-clf="Quoted">Quoted</button></div>
+<button id="clCsv" style="width:auto;padding:9px 16px;font-size:14px">⬇ Download CSV (bundle for dealership)</button>
+<div id="clList"><p class="small">Enter admin token above, then tap Save token &amp; load data.</p></div></section>
 
 <section id="people" class="card" data-detail="Every dealer associate who signs up: full name, phone, email, dealership name and address, tier/package purchased, signup date and time, and which sales rep sold them.">
 <h2>Dealer associates</h2><p>Name · Phone · Email · Dealership · Address · Tier/Package · Signup date &amp; time · Sales rep</p>
@@ -163,7 +171,7 @@ async function loadAdminData(forcePrompt){
  var token='';
  try{token=localStorage.getItem('jb-admin-token')||'';}catch(e){}
  var inp=document.getElementById('adminTokenInput'); if(inp&&inp.value.trim())token=inp.value.trim(); if(!token){adminMsg('Admin token not entered — signups, MRR and member list stay hidden. Tap “Enter / change admin token” when ready.');return;}
- try{localStorage.setItem('jb-admin-token',token);}catch(e){} adminMsg('Loading real signups + MRR…');
+ try{localStorage.setItem('jb-admin-token',token);}catch(e){} adminMsg('Loading real signups + MRR…'); loadCustomerLeads(token);
  try{
   var r=await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'adminStats',adminToken:token,token:token})});
   var txt=await r.text(); var j; try{j=JSON.parse(txt);}catch(pe){adminMsg('Backend replied non-JSON: '+txt.slice(0,140));return;}
@@ -193,6 +201,146 @@ async function loadAdminData(forcePrompt){
     +'<br>Status: '+escAdmin(m.status||'—')+'</p></div>';}).join('');
  }catch(e){adminMsg('Backend error: '+(e&&e.message?e.message:e)+' — tap Save token to retry.');}
 }
+
+var clLeads=[],clFilter='All';
+function clMoney(n){n=Number(n);return '$'+n.toLocaleString(undefined,{minimumFractionDigits:(n%1?2:0),maximumFractionDigits:2});}
+function clSmsHref(phone,text){var d=String(phone||'').replace(/[^0-9]/g,'');if(d.length===10)d='1'+d;return 'sms:+'+d+'?&body='+encodeURIComponent(text);}
+function clApptText(l){
+ if(!l.appointmentAt||!l.appointmentAddress)return '';
+ var when=new Date(l.appointmentAt).toLocaleString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'});
+ var car=[l.year,l.make,l.model].filter(Boolean).join(' ')||'your car';
+ var action=l.quoteType==='Trade'?'trade in your '+car:'sell your '+car+' to '+(l.quoteDealer||'the dealer');
+ return ' Appointment: '+when+' at '+l.appointmentAddress+' — bring your car, title, and ID to '+action+'.';
+}
+function clQuoteText(l){
+ var car=[l.year,l.make,l.model].filter(Boolean).join(' ')||'your car';
+ var thru=l.quoteValidUntil?new Date(l.quoteValidUntil).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'}):'';
+ return 'JELLIIBEAN written quote: '+clMoney(l.quoteAmount)+(l.quoteType==='Trade'?' trade-in value for your '+car+' at '+(l.quoteDealer||'the dealer'):' to buy your '+car+' from '+(l.quoteDealer||'the dealer'))+'. Valid thru '+thru+'.'+clApptText(l)+' Subject to in-person inspection + title check. Reply here to accept, reschedule, or ask questions.';
+}
+function clLocalInputValue(iso){
+ if(!iso)return '';
+ var d=new Date(iso);if(isNaN(d))return '';
+ function p(n){return String(n).padStart(2,'0')}
+ return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes());
+}
+function clQuoteHtml(l){
+ if(l.type!=='Sell')return '';
+ var has=l.quoteAmount&&l.quoteDealer;
+ var html='<div style="border-top:1px solid #e8eaed;margin-top:12px;padding-top:12px">'
+  +'<p style="margin:0 0 8px"><b>✍️ Written quote</b>'+(has?' — <b>'+escAdmin(clMoney(l.quoteAmount))+'</b> '+(l.quoteType==='Trade'?'trade-in at ':'purchase from ')+escAdmin(l.quoteDealer)
+    +(l.quoteValidUntil?' · valid thru '+escAdmin(new Date(l.quoteValidUntil).toLocaleDateString()):'')
+    +(l.appointmentAt&&l.appointmentAddress?'<br>📅 Appointment: <b>'+escAdmin(new Date(l.appointmentAt).toLocaleString())+'</b> · '+escAdmin(l.appointmentAddress):'')
+    +(l.quoteSent?' · issued '+escAdmin(new Date(l.quoteSent).toLocaleString()):''):'')
+  +'<br><span class="small">'+(l.email?'Emails to '+escAdmin(l.email)+' + text-ready below.':'No email on file — text quote only (phone '+escAdmin(l.phone)+').')+'</span></p>'
+  +'<div style="display:grid;grid-template-columns:1fr 1fr 90px;gap:8px">'
+  +'<input data-q="amount" type="number" min="0" inputmode="decimal" placeholder="Amount $" value="'+escAdmin(l.quoteAmount||'')+'" style="padding:10px;font-size:16px">'
+  +'<input data-q="dealer" placeholder="Dealer name" value="'+escAdmin(l.quoteDealer||'')+'" style="padding:10px;font-size:16px">'
+  +'<input data-q="days" type="number" min="1" max="90" inputmode="numeric" placeholder="Days" value="7" style="padding:10px;font-size:16px"></div>'
+  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">'
+  +'<select data-q="type" aria-label="Sell or trade" style="padding:10px;font-size:16px">'
+  +'<option value="Sell"'+(l.quoteType!=='Trade'?' selected':'')+'>Sell — dealer buys it</option>'
+  +'<option value="Trade"'+(l.quoteType==='Trade'?' selected':'')+'>Trade — trade-in value</option></select>'
+  +'<input data-q="apptAt" type="datetime-local" aria-label="Appointment date and time" value="'+escAdmin(clLocalInputValue(l.appointmentAt))+'" style="padding:10px;font-size:16px"></div>'
+  +'<input data-q="apptAddress" placeholder="Appointment address (dealer name + street, city)" value="'+escAdmin(l.appointmentAddress||'')+'" style="padding:10px;font-size:16px;margin-top:8px">'
+  +'<p class="small" style="margin:6px 0 0">Appointment address + date/time go in the email + text. Both or neither; must be future and before the quote expires.</p>'
+  +'<button type="button" data-quote-send="'+escAdmin(l.id)+'" style="width:auto;padding:10px 16px;font-size:15px">'+(has?'Resend / update quote':'Send written quote')+'</button>'
+  +'<div data-quote-result style="margin-top:10px">';
+ if(has){
+  var txt=clQuoteText(l);
+  html+='<div data-sms-text style="background:#f1f8f1;border:1px solid #c8e6c9;border-radius:10px;padding:12px;line-height:1.5">'+escAdmin(txt)+'</div>'
+   +'<p style="margin:10px 0 0"><a href="'+escAdmin(clSmsHref(l.phone,txt))+'" style="display:inline-block;background:#2f9e44;color:#fff;font-weight:700;text-decoration:none;border-radius:10px;padding:12px 16px">📱 Open text app</a> '
+   +'<button type="button" data-quote-copy style="width:auto;padding:12px 16px;font-size:15px;background:#fff;color:#1a73e8;border:1px solid #dadce0">Copy quote text</button></p>'
+   +'<p class="small">Text is not auto-sent — tap Open text app and hit send in Messages.</p>';
+ }
+ return html+'</div></div>';
+}
+function clRender(){
+ var rows=clLeads.filter(function(l){return clFilter==='All'||l.type===clFilter||l.status===clFilter});
+ document.getElementById('clList').innerHTML=rows.length?rows.map(function(l){
+  var car=l.type==='Sell'?[l.year,l.make,l.model].filter(Boolean).join(' ')+(l.miles?' · '+Number(l.miles).toLocaleString()+' mi':'')+(l.condition?' · '+l.condition:'')+(l.askingPrice?' · wants $'+Number(l.askingPrice).toLocaleString():'')
+   :(l.want||'')+(l.budget?' · budget $'+Number(l.budget).toLocaleString():'')+(l.paymentGoal?' · $'+l.paymentGoal+'/mo':'')+(l.timeline?' · '+l.timeline:'');
+  var photoLinks=(l.photos&&l.photos.length)?l.photos.map(function(p,i){return {url:p.url,thumb:p.thumb||p.url,n:i+1}})
+   :(l.photoUrls||[]).map(function(u,i){var id=(l.photoFileIds||[])[i];return {url:u,thumb:id?'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w300':u,n:i+1}});
+  var photoHtml=photoLinks.length?'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'+photoLinks.map(function(p){
+   return '<a href="'+escAdmin(p.url)+'" target="_blank" rel="noopener"><img alt="Car photo '+p.n+'" src="'+escAdmin(p.thumb)+'" onerror="this.style.display=\'none\'" style="width:96px;height:96px;object-fit:cover;border-radius:10px;border:1px solid #dadce0"></a>'}).join('')
+   +'</div><p class="small" style="margin:6px 0 0">'+photoLinks.map(function(p){return '<a href="'+escAdmin(p.url)+'" target="_blank" rel="noopener">Photo '+p.n+'</a>'}).join(' · ')+'</p>':'';
+  return '<div data-lead-card="'+escAdmin(l.id)+'" style="border:1px solid #dadce0;border-radius:12px;padding:14px;margin-top:12px"><p style="margin:0;line-height:1.6"><b>'+escAdmin(l.type)+'</b> · <b>'+escAdmin(l.name)+'</b> · '+escAdmin(l.zip)+' · '+escAdmin(l.status)+(l.bundle?' · Bundle: '+escAdmin(l.bundle):'')+(l.soldTo?' · Sold to: '+escAdmin(l.soldTo):'')+'<br>'+escAdmin(l.phone)+(l.email?' · '+escAdmin(l.email):'')+'<br>'+escAdmin(car)+(l.vin?'<br>VIN: <b>'+escAdmin(l.vin)+'</b>':'')+(l.plate?'<br>Plate: <b>'+escAdmin(l.plate)+(l.plateState?' ('+escAdmin(l.plateState)+')':'')+'</b>':'')+(l.notes?'<br>'+escAdmin(l.notes):'')+'<br><span class="small">'+escAdmin(l.requestedAt?new Date(l.requestedAt).toLocaleString():'')+' · '+escAdmin(l.source)+'</span></p>'+photoHtml+clQuoteHtml(l)+'</div>'}).join('')
+  :'<p class="small">No customer leads in this view yet.</p>';
+}
+async function loadCustomerLeads(token){
+ try{
+  var r=await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'customerLeadsList',adminToken:token,token:token})});
+  var j=await r.json();
+  if(!j.ok){document.getElementById('clCounts').textContent=j.error||'Customer leads not loaded.';return;}
+  clLeads=j.leads||[];
+  document.getElementById('clCounts').innerHTML='<b>'+clLeads.length+' total · '+j.sellCount+' Sell · '+j.buyCount+' Buy · '+j.newCount+' New · '+(j.quotedCount||0)+' Quoted</b>';
+  clRender();
+ }catch(e){document.getElementById('clCounts').textContent='Customer leads backend not deployed yet — email alerts are the record until then.';}
+}
+document.querySelectorAll('[data-clf]').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('[data-clf]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');clFilter=b.getAttribute('data-clf');clRender();});});
+document.getElementById('clCsv').addEventListener('click',function(){
+ var rows=clLeads.filter(function(l){return clFilter==='All'||l.type===clFilter||l.status===clFilter});
+ var head=['Type','Name','Phone','Email','ZIP','Year','Make','Model','Miles','VIN','LicensePlate','PlateState','PhotoURLs','Condition','AskingPrice','Want','Budget','PaymentGoal','DownPayment','Timeline','Notes','Status','Bundle','SoldTo','QuoteAmount','QuoteDealer','QuoteType','AppointmentAddress','AppointmentAt','QuoteValidUntil','QuoteSent','RequestedAt'];
+ var csv=[head.join(',')].concat(rows.map(function(l){
+  var urls=(l.photos&&l.photos.length)?l.photos.map(function(p){return p.url}):(l.photoUrls||[]);
+  return [l.type,l.name,l.phone,l.email,l.zip,l.year,l.make,l.model,l.miles,l.vin||'',l.plate||'',l.plateState||'',urls.join(' '),l.condition,l.askingPrice,l.want,l.budget,l.paymentGoal,l.downPayment,l.timeline,l.notes,l.status,l.bundle||'',l.soldTo||'',l.quoteAmount||'',l.quoteDealer||'',l.quoteType||'',l.appointmentAddress||'',l.appointmentAt||'',l.quoteValidUntil||'',l.quoteSent||'',l.requestedAt].map(function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}).join(',')})).join('\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='jelliibean-customer-leads.csv';a.click();});
+document.getElementById('clList').addEventListener('click',async function(ev){
+ var copyBtn=ev.target.closest('[data-quote-copy]');
+ if(copyBtn){
+  var box=copyBtn.closest('[data-lead-card]').querySelector('[data-sms-text]');
+  var txt=box?box.textContent:'';
+  try{await navigator.clipboard.writeText(txt);copyBtn.textContent='Copied ✓';}
+  catch(e){window.prompt('Copy your quote text:',txt);}
+  return;
+ }
+ var btn=ev.target.closest('[data-quote-send]');
+ if(!btn)return;
+ var card=btn.closest('[data-lead-card]'),leadId=btn.getAttribute('data-quote-send');
+ var lead=clLeads.find(function(x){return x.id===leadId})||{};
+ var amount=card.querySelector('[data-q="amount"]').value;
+ var dealer=card.querySelector('[data-q="dealer"]').value.trim();
+ var days=card.querySelector('[data-q="days"]').value;
+ var quoteType=card.querySelector('[data-q="type"]').value;
+ var apptAddress=card.querySelector('[data-q="apptAddress"]').value.trim();
+ var apptAtLocal=card.querySelector('[data-q="apptAt"]').value;
+ var result=card.querySelector('[data-quote-result]');
+ if(!Number(amount)||Number(amount)<=0){result.innerHTML='<p style="color:#b3261e">Enter a quote amount over $0.</p>';return;}
+ if(!dealer){result.innerHTML='<p style="color:#b3261e">Enter the dealer making this quote.</p>';return;}
+ if(!Number(days)||Number(days)<1||Number(days)>90){result.innerHTML='<p style="color:#b3261e">Valid days must be 1 to 90.</p>';return;}
+ if((apptAddress&&!apptAtLocal)||(!apptAddress&&apptAtLocal)){result.innerHTML='<p style="color:#b3261e">Appointment needs BOTH address and date/time — or leave both blank.</p>';return;}
+ var apptAt=apptAtLocal?new Date(apptAtLocal):null;
+ if(apptAt&&(isNaN(apptAt)||apptAt<=new Date())){result.innerHTML='<p style="color:#b3261e">Appointment must be in the future.</p>';return;}
+ if(apptAt&&apptAt>new Date(Date.now()+Number(days)*24*60*60*1000)){result.innerHTML='<p style="color:#b3261e">Appointment is after the quote expires — add valid days or move it up.</p>';return;}
+ if(lead.quoteSent&&!window.confirm('This lead already has a quote ('+clMoney(lead.quoteAmount)+' from '+lead.quoteDealer+'). Send an updated quote?'))return;
+ var token='';
+ try{token=localStorage.getItem('jb-admin-token')||'';}catch(e){}
+ var inp=document.getElementById('adminTokenInput');if(inp&&inp.value.trim())token=inp.value.trim();
+ if(!token){result.innerHTML='<p style="color:#b3261e">Enter admin token above first.</p>';return;}
+ btn.disabled=true;btn.textContent='Sending…';
+ try{
+  var r=await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'customerLeadQuoteSend',adminToken:token,token:token,leadId:leadId,quoteAmount:amount,quoteDealer:dealer,validDays:days,quoteType:quoteType,appointmentAddress:apptAddress,appointmentAt:apptAt?apptAt.toISOString():''})});
+  var j=await r.json();
+  if(!j.ok){result.innerHTML='<p style="color:#b3261e">'+escAdmin(j.error||'Quote failed.')+'</p>';btn.disabled=false;btn.textContent='Send written quote';return;}
+  lead.status='Quoted';lead.quoteAmount=j.quoteAmount;lead.quoteDealer=j.quoteDealer;
+  lead.quoteType=j.quoteType||quoteType;lead.appointmentAddress=j.appointmentAddress||'';
+  lead.appointmentAt=j.appointmentAt||'';
+  lead.quoteValidUntil=j.quoteValidUntil;lead.quoteSent=j.quoteSent;
+  var sms=j.smsText||clQuoteText(lead);
+  result.innerHTML='<p style="color:#14532d"><b>Quote issued ✓</b> '+escAdmin(clMoney(j.quoteAmount))+' '+(lead.quoteType==='Trade'?'trade-in at ':'purchase from ')+escAdmin(j.quoteDealer)+' · valid thru '+escAdmin(new Date(j.quoteValidUntil).toLocaleDateString())
+   +(lead.appointmentAt?'<br>📅 Appointment: '+escAdmin(new Date(lead.appointmentAt).toLocaleString())+' · '+escAdmin(lead.appointmentAddress):'')
+   +'<br>'+(j.emailSent?'✉️ Emailed to '+escAdmin(j.email)+'.':'✉️ No email sent'+(j.warning?' — '+escAdmin(j.warning):'.'))+'</p>'
+   +'<div data-sms-text style="background:#f1f8f1;border:1px solid #c8e6c9;border-radius:10px;padding:12px;line-height:1.5">'+escAdmin(sms)+'</div>'
+   +'<p style="margin:10px 0 0"><a href="'+escAdmin(clSmsHref(j.phone||lead.phone,sms))+'" style="display:inline-block;background:#2f9e44;color:#fff;font-weight:700;text-decoration:none;border-radius:10px;padding:12px 16px">📱 Open text app</a> '
+   +'<button type="button" data-quote-copy style="width:auto;padding:12px 16px;font-size:15px;background:#fff;color:#1a73e8;border:1px solid #dadce0">Copy quote text</button></p>'
+   +'<p class="small">Text is not auto-sent — tap Open text app and hit send in Messages.</p>';
+  btn.disabled=false;btn.textContent='Resend / update quote';
+ }catch(e){
+  result.innerHTML='<p style="color:#b3261e">Quote backend not deployed yet, or network error. Deploy CustomerLeads.gs first.</p>';
+  btn.disabled=false;btn.textContent='Send written quote';
+ }
+});
 async function unlock(){
  var msg=document.getElementById('msg'),pw=document.getElementById('pw').value.trim();
  if(!pw){msg.textContent='Type your password first.';return;}

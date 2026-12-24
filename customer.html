@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sell or Buy a Car — JELLIIBEAN</title>
+<meta name="description" content="Selling your car or looking to buy? Tell JELLIIBEAN and local dealerships can reach out with offers and matches.">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f7f4;color:#202124;margin:0;padding:16px}
+.wrap{max-width:560px;margin:auto;background:#fff;border-radius:16px;padding:24px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.brand{font-size:30px;font-weight:800;color:#2f9e44;text-align:center}.brand span{color:#f08c00}
+h1{font-size:24px;text-align:center;margin:10px 0 6px}.sub{text-align:center;color:#4a5a52;line-height:1.45;margin:0 0 18px}
+.toggle{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.toggle button{padding:16px 8px;font-size:18px;font-weight:800;border-radius:12px;border:2px solid #dadce0;background:#fff;cursor:pointer}
+.toggle button.on{border-color:#2f9e44;background:#e6f4ea;color:#14532d}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 4px}.req{color:#d00}
+input,select,textarea{width:100%;padding:12px;font-size:16px;border:1px solid #ccc;border-radius:8px;margin-top:4px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.consent{background:#fff8f0;border:1px solid #f0c98a;border-radius:12px;padding:14px;margin-top:20px;font-size:14px;line-height:1.5}
+.consent label{font-weight:600;margin:0}.consent input{width:auto;margin-right:8px;transform:scale(1.25)}
+.submit{width:100%;background:#f08c00;color:#fff;border:0;border-radius:10px;padding:16px;font-size:18px;font-weight:800;margin-top:18px;cursor:pointer}
+.submit:disabled{background:#ccc}#status{margin-top:14px;text-align:center;font-size:15px}#status.err{color:#b3261e}
+.small{font-size:12px;color:#5f6368;line-height:1.5;text-align:center}.hp{display:none}
+.hint{font-size:12px;color:#5f6368;font-weight:400}
+#photoPreview{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#photoPreview img{width:76px;height:76px;object-fit:cover;border-radius:10px;border:1px solid #dadce0}
+</style></head><body><style>.jbnav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:2px solid #e8f5ec;display:flex;gap:4px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:10px 12px;margin:-16px -16px 16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;scrollbar-width:none}.jbnav::-webkit-scrollbar{display:none}.jbnav a{flex:0 0 auto;color:#14532d;text-decoration:none;font-weight:700;font-size:15px;padding:8px 13px;border-radius:999px;white-space:nowrap}.jbnav a:hover{background:#e8f5ec}.jbnav a.jb-on{background:#2f9e44;color:#fff}.jbnav a[href="dashboard.html"]{color:#e8590c;border:1.5px solid #f08c00}.jbnav a[href="dashboard.html"]:hover{background:#fff0e6}</style><nav class="jbnav" aria-label="JELLIIBEAN"><a href="index.html">Home</a><a href="signup.html">Product</a><a href="calculator.html">Calculator</a><a class="jb-on" href="customer.html">Customer</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="dashboard.html">Dashboard</a></nav><div class="wrap">
+<div class="brand">JELLII<span>BEAN</span></div>
+<h1>Sell my car / Buy a car</h1>
+<p class="sub">Scan, tell us what you have or what you want, and dealerships can reach out with offers and matches. Selling? Get a written quote by text — and by email too if you add it. Free for customers.</p>
+<form id="f">
+<div class="toggle" role="group" aria-label="Sell or buy">
+<button type="button" id="btnSell" class="on">🚗 Sell my car</button>
+<button type="button" id="btnBuy">🛒 Buy a car</button></div>
+<input type="hidden" id="leadType" value="Sell">
+<label>Your name <span class="req">*</span><input id="name" autocomplete="name" required></label>
+<div class="row"><div><label>Phone <span class="req">*</span><input id="phone" type="tel" autocomplete="tel" required></label></div>
+<div><label>ZIP code <span class="req">*</span><input id="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" required></label></div></div>
+<label>Email <span class="hint">(optional — add it to get your written quote by email too; we can text it either way)</span><input id="email" type="email" autocomplete="email"></label>
+
+<div id="sellFields">
+<div class="row"><div><label>Year <span class="req">*</span><input id="year" inputmode="numeric" maxlength="4" placeholder="2019"></label></div>
+<div><label>Miles<input id="miles" inputmode="numeric" placeholder="85,000"></label></div></div>
+<div class="row"><div><label>Make <span class="req">*</span><input id="make" placeholder="Toyota"></label></div>
+<div><label>Model <span class="req">*</span><input id="model" placeholder="Camry"></label></div></div>
+<label>VIN <span class="hint">(optional — or use your license plate below, like Carvana/CarMax. VIN is on the driver-side dash / door sticker, 17 characters)</span><input id="vin" maxlength="17" autocapitalize="characters" autocomplete="off" placeholder="e.g. 1HGCM82633A004352" style="text-transform:uppercase"></label>
+<div class="row"><div><label>License plate / tag <span class="hint">(optional — instead of VIN)</span><input id="plate" maxlength="10" autocapitalize="characters" autocomplete="off" placeholder="e.g. ABC1234" style="text-transform:uppercase"></label></div>
+<div><label>Plate state <span class="hint">(if plate entered)</span><input id="plateState" maxlength="2" autocapitalize="characters" autocomplete="off" placeholder="WA" style="text-transform:uppercase"></label></div></div>
+<label>Photos of your car <span class="hint">(optional, up to 4 — outside, inside, dash/miles. Tap to take or pick)</span><input id="photos" type="file" accept="image/*" multiple></label>
+<div id="photoPreview"></div>
+<p class="hint" id="photoMsg" style="margin:4px 0 0"></p>
+<label>Condition<select id="condition"><option value="">-- Select --</option><option>Excellent</option><option>Good</option><option>Fair</option><option>Needs work</option><option>Not running</option></select></label>
+<label>What do you want for it? ($)<input id="askingPrice" type="number" min="0" inputmode="decimal" placeholder="Optional"></label>
+<label>Anything else? (damage, payoff, title)<textarea id="sellNotes" rows="3"></textarea></label>
+</div>
+
+<div id="buyFields" style="display:none">
+<label>What are you looking for? <span class="req">*</span><input id="want" placeholder="e.g. SUV, 3rd row, under 60k miles"></label>
+<div class="row"><div><label>Budget ($)<input id="budget" type="number" min="0" inputmode="decimal"></label></div>
+<div><label>Monthly payment goal ($)<input id="payment" type="number" min="0" inputmode="decimal"></label></div></div>
+<label>Down payment ($)<input id="down" type="number" min="0" inputmode="decimal"></label>
+<label>When do you want to buy?<select id="timeline"><option value="">-- Select --</option><option>Now</option><option>This week</option><option>This month</option><option>Just looking</option></select></label>
+<label>Anything else?<textarea id="buyNotes" rows="3"></textarea></label>
+</div>
+
+<input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="consent"><label><input type="checkbox" id="consent" required>
+I agree JELLIIBEAN may share the information I entered — including my car's VIN, license plate, and photos — with its dealer network, dealerships, and dealer partners so they can contact me by phone, text, or email about selling or buying a car. I understand my lead may be grouped with other customer leads and offered to dealerships through the JELLIIBEAN network. Message/data rates may apply. I can ask to be removed at any time.</label></div>
+<button class="submit" id="btn" type="submit">Send my info</button>
+<div id="status"></div>
+<p class="small">No SSN or bank info — never enter those here. See <a href="terms.html">Terms</a>.</p>
+</form></div>
+<script>
+var API_URL="https://script.google.com/macros/s/AKfycbx8invhFqPX4GMoF7I1JQmm9MyqgpCHzRwmanBP_lkaD6I3t4D664B8Kj1jxQmAwgoM/exec";
+function setType(t){document.getElementById('leadType').value=t;
+ document.getElementById('btnSell').className=t==='Sell'?'on':'';
+ document.getElementById('btnBuy').className=t==='Buy'?'on':'';
+ document.getElementById('sellFields').style.display=t==='Sell'?'':'none';
+ document.getElementById('buyFields').style.display=t==='Buy'?'':'none';}
+document.getElementById('btnSell').onclick=function(){setType('Sell')};
+document.getElementById('btnBuy').onclick=function(){setType('Buy')};
+var q=new URLSearchParams(location.search);
+if((q.get('type')||'').toLowerCase()==='buy')setType('Buy');
+function v(id){return document.getElementById(id).value.trim()}
+function err(m){var s=document.getElementById('status');s.className='err';s.textContent=m;
+ var b=document.getElementById('btn');b.disabled=false;b.textContent='Send my info';}
+// Photos: max 4, compressed on the phone to max 1600px JPEG so uploads
+// stay small (backend caps: 750KB/photo, 2MB total decoded).
+var preparedPhotos=[],photosReady=true;
+function compressPhoto(file){return new Promise(function(resolve,reject){
+ var url=URL.createObjectURL(file),img=new Image();
+ img.onload=function(){URL.revokeObjectURL(url);
+  var scale=Math.min(1,1600/Math.max(img.width,img.height));
+  var c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  var q=0.82,data=c.toDataURL('image/jpeg',q);
+  while(data.length>700000&&q>0.45){q-=0.12;data=c.toDataURL('image/jpeg',q);}
+  resolve({name:(file.name||'car.jpg').replace(/\.[^.]*$/,'')+'.jpg',mime:'image/jpeg',
+   dataBase64:data.split(',')[1],preview:data});};
+ img.onerror=function(){URL.revokeObjectURL(url);reject(new Error('bad image'));};
+ img.src=url;});}
+document.getElementById('photos').addEventListener('change',function(e){
+ var files=Array.prototype.slice.call(e.target.files||[]);
+ var msg=document.getElementById('photoMsg'),prev=document.getElementById('photoPreview');
+ preparedPhotos=[];prev.innerHTML='';msg.textContent='';
+ if(!files.length)return;
+ if(files.length>4){msg.textContent='Please pick up to 4 photos.';e.target.value='';return;}
+ for(var i=0;i<files.length;i++){
+  if(!/^image\//.test(files[i].type)){msg.textContent='Photos only, please.';e.target.value='';return;}
+  if(files[i].size>15*1024*1024){msg.textContent='One photo is too big (15MB max).';e.target.value='';return;}}
+ photosReady=false;msg.textContent='Preparing photos...';
+ Promise.all(files.map(compressPhoto)).then(function(list){
+  preparedPhotos=list;photosReady=true;
+  msg.textContent=list.length+' photo'+(list.length>1?'s':'')+' ready ✓';
+  prev.innerHTML=list.map(function(p){return '<img alt="Your car photo" src="'+p.preview+'">'}).join('');
+ }).catch(function(){photosReady=true;preparedPhotos=[];
+  msg.textContent='Could not read that photo — try another, or send without photos.';});
+});
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+ var type=v('leadType');
+ if(!v('name')||!v('phone')||!/^\d{5}$/.test(v('zip')))return err('Please add your name, phone, and 5-digit ZIP.');
+ if(v('email')&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')))return err('That email looks off — check it, or leave it blank and we will text your quote.');
+ if(type==='Sell'&&(!v('year')||!v('make')||!v('model')))return err('Please add your car year, make, and model.');
+ var vin=v('vin').toUpperCase().replace(/[\s-]/g,'');
+ if(type==='Sell'&&vin&&!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin))return err('VIN should be 17 characters (no I, O, or Q) — check it, or leave it blank and use your plate.');
+ var plate=v('plate').toUpperCase().replace(/[\s-]/g,''),plateState=v('plateState').toUpperCase();
+ if(type==='Sell'&&plate&&!/^[A-Z0-9]{2,10}$/.test(plate))return err('License plate should be 2–10 letters/numbers — check it, or leave it blank.');
+ if(type==='Sell'&&plateState&&!/^[A-Z]{2}$/.test(plateState))return err('Plate state should be 2 letters, like WA.');
+ if(type==='Sell'&&plate&&!plateState)return err('Add your plate state (like WA), or clear the plate.');
+ if(type==='Sell'&&!photosReady)return err('Photos are still preparing — wait a second and tap again.');
+ if(type==='Buy'&&!v('want'))return err('Tell us what kind of car you want.');
+ if(!document.getElementById('consent').checked)return err('Please check the consent box so dealerships may contact you.');
+ var b=document.getElementById('btn');b.disabled=true;b.textContent='Sending...';
+ var payload={action:'submitCustomerLead',leadType:type,name:v('name'),phone:v('phone'),
+  email:v('email'),zip:v('zip'),year:v('year'),make:v('make'),model:v('model'),
+  miles:v('miles'),vin:type==='Sell'?vin:'',plate:type==='Sell'?plate:'',plateState:type==='Sell'?plateState:'',
+  photos:type==='Sell'?preparedPhotos.map(function(p){return {name:p.name,mime:p.mime,dataBase64:p.dataBase64}}):[],
+  condition:v('condition'),askingPrice:v('askingPrice'),
+  want:v('want'),budget:v('budget'),paymentGoal:v('payment'),downPayment:v('down'),
+  timeline:v('timeline'),notes:type==='Sell'?v('sellNotes'):v('buyNotes'),
+  consent:true,consentText:'Share info incl. VIN/plate/photos with JELLIIBEAN dealer network/dealerships/dealer partners; contact by phone/text/email; lead may be grouped and offered to dealerships.',
+  source:(q.get('src')||'customer-page').slice(0,60),website:v('website')};
+ fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)})
+ .then(function(r){return r.json()}).then(function(r){
+  if(r&&r.ok){document.getElementById('f').innerHTML='<h1>Thank you! 🎉</h1><p class="sub">Your info is in. A dealership may reach out with an offer or a match. Keep your phone handy.</p>';}
+  else err((r&&r.error)||'Something went wrong. Please try again.');
+ }).catch(function(){err('Something went wrong. Please try again in a minute.');});
+});
+fetch('https://abacus.jasoncameron.dev/hit/jelliibean-customer/views').catch(function(){});
+</script></body></html>
