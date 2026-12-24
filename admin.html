@@ -42,7 +42,7 @@ a{color:#1a73e8}
 </div>
 
 <div id="stats" style="display:none">
-<nav><a href="#overview">Overview</a><a href="#acquisition">Where visits come from</a><a href="#performance">Monthly + yearly</a><a href="#conversions">Signups &amp; sales</a><a href="#customer-leads">Customer leads</a><a href="#people">Dealer associates</a><a href="#team">Sales team</a></nav>
+<nav><a href="#overview">Overview</a><a href="#acquisition">Where visits come from</a><a href="#performance">Monthly + yearly</a><a href="#conversions">Signups &amp; sales</a><a href="#customer-leads">Customer leads</a><a href="#listings">Listings</a><a href="#people">Dealer associates</a><a href="#team">Sales team</a></nav>
 <div class="pills"><span class="pill on">All time</span><span class="pill on">This month</span><span class="pill on">This year</span></div>
 <p class="small">Monthly + yearly performance tracking started Dec 19, 2026. Real counters only — earlier traffic stays in all-time totals.</p>
 
@@ -89,6 +89,8 @@ a{color:#1a73e8}
 <button id="clCsv" style="width:auto;padding:9px 16px;font-size:14px">⬇ Download CSV (bundle for dealership)</button>
 <div id="clList"><p class="small">Enter admin token above, then tap Save token &amp; load data.</p></div></section>
 
+<section id="listings" class="card"><h2>🚘 Auto Trader listings (Legend only)</h2><p class="small">Approve / reject / feature / sold. Dealer inventory: import CSV or XML feed ONLY with dealer permission — no scraping other sites.</p><p id="liCounts">Enter token.</p><div id="liList"></div>
+<h3>Dealer feed import</h3><input id="impDealer" placeholder="Dealer name" style="width:100%;padding:10px;margin:4px 0"><input id="impPhone" placeholder="Dealer phone" style="width:100%;padding:10px;margin:4px 0"><input id="impFile" type="file" accept=".csv,.xml,text/csv,text/xml"><label class="small"><input type="checkbox" id="impPerm"> Dealer gave permission to advertise this inventory + photos</label><br><label class="small"><input type="checkbox" id="impAuto"> Auto-approve imported</label><br><button id="impBtn">Import feed</button><p id="impMsg" class="small">CSV/XML columns: year,make,model,price,miles,vin,city,zip,description,photoUrls,externalId,phone,email</p></section>
 <section id="people" class="card" data-detail="Every dealer associate who signs up: full name, phone, email, dealership name and address, tier/package purchased, signup date and time, and which sales rep sold them.">
 <h2>Dealer associates</h2><p>Name · Phone · Email · Dealership · Address · Tier/Package · Signup date &amp; time · Sales rep</p>
 <div id="memberList"></div>
@@ -171,7 +173,7 @@ async function loadAdminData(forcePrompt){
  var token='';
  try{token=localStorage.getItem('jb-admin-token')||'';}catch(e){}
  var inp=document.getElementById('adminTokenInput'); if(inp&&inp.value.trim())token=inp.value.trim(); if(!token){adminMsg('Admin token not entered — signups, MRR and member list stay hidden. Tap “Enter / change admin token” when ready.');return;}
- try{localStorage.setItem('jb-admin-token',token);}catch(e){} adminMsg('Loading real signups + MRR…'); loadCustomerLeads(token);
+ try{localStorage.setItem('jb-admin-token',token);}catch(e){} adminMsg('Loading real signups + MRR…'); loadCustomerLeads(token);loadListings(token);
  try{
   var r=await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'adminStats',adminToken:token,token:token})});
   var txt=await r.text(); var j; try{j=JSON.parse(txt);}catch(pe){adminMsg('Backend replied non-JSON: '+txt.slice(0,140));return;}
@@ -376,4 +378,14 @@ document.querySelectorAll('.card,.kpi').forEach(function(c){
   if(c.id==='lock'||ev.target.closest('a,button,input'))return;
   document.getElementById('detailBody').innerHTML=c.innerHTML+'<p class="small">'+(c.getAttribute('data-detail')||'')+'</p>';
   document.getElementById('detailView').style.display='block';});});
+
+var liToken='';
+async function loadListings(token){liToken=token;try{var r=await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'listingsAdminList',adminToken:token,token:token})});var j=await r.json();if(!j.ok){document.getElementById('liCounts').textContent=j.error||'Not loaded';return;}
+document.getElementById('liCounts').innerHTML='<b>'+j.listings.length+' listings · '+j.listings.filter(function(x){return x.status==='Pending'}).length+' pending · '+j.listings.filter(function(x){return x.status==='Approved'}).length+' live</b>';
+document.getElementById('liList').innerHTML=j.listings.map(function(x){return '<div style="border-top:1px solid #eee;padding:10px 0"><b>'+x.year+' '+x.make+' '+x.model+' $'+Number(x.price).toLocaleString()+'</b> '+x.status+(x.featured?' ⭐':'')+'<br>'+x.sellerType+' '+x.dealerName+' '+x.city+' '+x.phone+' VIN '+x.vin+'<br>'+['Approved','Rejected','Sold'].map(function(s){return '<button onclick="liUpd(\''+x.id+'\',\''+s+'\')">'+s+'</button>'}).join(' ')+' <button onclick="liFeat(\''+x.id+'\','+(!x.featured)+')">Feature</button></div>'}).join('');}catch(e){document.getElementById('liCounts').textContent='Listings backend not deployed yet.'}}
+async function liPost(p){p.adminToken=liToken;p.token=liToken;await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)});loadListings(liToken);}
+function liUpd(id,s){liPost({action:'listingUpdate',listingId:id,status:s})} function liFeat(id,f){liPost({action:'listingUpdate',listingId:id,featured:f})}
+function parseFeed(t,name){var rows=[];if(name.toLowerCase().endsWith('.xml')||t.trim().startsWith('<')){var doc=new DOMParser().parseFromString(t,'text/xml');[].forEach.call(doc.querySelectorAll('vehicle,listing,item,car'),function(n){var o={};['year','make','model','price','miles','vin','city','zip','description','externalId','phone','email'].forEach(function(k){var e=n.querySelector(k);o[k]=e?e.textContent.trim():''});o.photoUrls=[].map.call(n.querySelectorAll('photo,image,photoUrl'),function(e){return e.textContent.trim()});rows.push(o)});return rows;}
+var lines=t.trim().split(/\r?\n/),h=lines[0].split(',').map(function(x){return x.trim()});for(var i=1;i<lines.length;i++){var v=lines[i].split(','),o={};h.forEach(function(k,j){o[k]=(v[j]||'').trim()});o.photoUrls=o.photoUrls?o.photoUrls.split('|'):[];rows.push(o)}return rows;}
+document.addEventListener('click',async function(e){if(e.target.id!=='impBtn')return;var f=document.getElementById('impFile').files[0];if(!f||!document.getElementById('impPerm').checked){document.getElementById('impMsg').textContent='Pick file + confirm dealer permission.';return;}var rows=parseFeed(await f.text(),f.name);var r=await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'listingsImport',adminToken:liToken,token:liToken,dealerName:document.getElementById('impDealer').value,dealerPhone:document.getElementById('impPhone').value,permissionConfirmed:true,autoApprove:document.getElementById('impAuto').checked,source:'dealer-feed:'+f.name,rows:rows})});var j=await r.json();document.getElementById('impMsg').textContent=j.ok?('Imported '+j.imported+', skipped '+j.skipped.length):j.error;loadListings(liToken);});
 </script></body></html>
