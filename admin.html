@@ -26,8 +26,9 @@ button{background:#1a73e8;color:#fff;font-weight:700;border:0;margin-top:10px;cu
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 6px;border-bottom:1px solid #e8eaed;text-align:left}
 #detailView{display:none;position:fixed;inset:0;background:#f8f9fa;padding:18px;overflow:auto;z-index:99}
 a{color:#1a73e8}
-</style><!--JB-SEO--><meta name="robots" content="noindex,nofollow"><!--/JB-SEO--></head><body>
-<header><h1><span style="color:#2f9e44">JELLII</span><span style="color:#f08c00">BEAN</span> Analytics</h1>
+.an-tap{cursor:pointer}.an-tap:focus,.kpi:focus{outline:3px solid #90caf9;outline-offset:2px}.kpi .tap{font-size:12px;color:#1a73e8;font-weight:700;margin-top:6px}.an-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;color:#202124;border:0;border-bottom:1px solid #e8eaed;border-radius:0;padding:11px 4px;margin:0;font-size:15px}.an-row-label{flex:0 0 34%;font-weight:600}.an-row-bar{flex:1;height:10px;background:#e8eaed;border-radius:999px;overflow:hidden}.an-row-bar i{display:block;height:100%;background:#2f9e44}.an-hours{display:grid;grid-template-columns:repeat(24,minmax(34px,1fr));gap:4px;overflow-x:auto;padding:8px 0}.an-hour{background:#fff;color:#202124;border:1px solid #e8eaed;border-radius:10px;padding:6px 2px;margin:0;font-size:11px;min-width:38px}.an-hour-bar{display:flex;align-items:flex-end;height:110px;background:#f1f3f4;border-radius:8px;overflow:hidden}.an-hour-bar i{display:block;width:100%;background:#f08c00}.an-heatmap{display:grid;grid-template-columns:repeat(12,minmax(42px,1fr));gap:5px;overflow-x:auto;padding:8px 0}.an-tile{border:1px solid #cfd8dc;border-radius:10px;padding:8px 2px;margin:0;min-height:54px;font-size:13px}.an-tile b,.an-tile span{display:block}.an-tile span{font-size:12px;opacity:.85}.an-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.an-grid input,.an-grid select{font-size:16px;padding:11px}details{margin-top:14px}summary{cursor:pointer;font-weight:700;color:#1a73e8}
+</style><!--JB-SEO--><meta name="robots" content="noindex,nofollow"><!--/JB-SEO--><!--JB-LOGO--><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><!--/JB-LOGO--></head><body><script>/*JB-OWNER*/window.jbOwner=function(){try{var q=new URLSearchParams(location.search);if(q.get('owner')==='1')localStorage.setItem('jb-owner-device','1');if(q.get('owner')==='0')localStorage.removeItem('jb-owner-device');return localStorage.getItem('jb-owner-device')==='1'}catch(e){return false}};jbOwner();</script>
+<header><h1><img class="jb-mascot-logo" decoding="async" src="mascot.png" alt="JELLIIBEAN mascot logo" width="50" height="50" style="width:50px;height:50px;object-fit:contain;vertical-align:middle;margin-right:8px;"><span style="color:#2f9e44">JELLII</span><span style="color:#f08c00">BEAN</span> Analytics</h1>
 <div class="sub">Admin · easy overview · real counters only, no fake numbers</div></header>
 <main>
 <div id="lock" class="card" style="cursor:default;max-width:480px;margin:24px auto">
@@ -46,34 +47,89 @@ a{color:#1a73e8}
 <div class="pills"><span class="pill on">All time</span><span class="pill on">This month</span><span class="pill on">This year</span></div>
 <p class="small">Monthly + yearly performance tracking started Dec 19, 2026. Real counters only — earlier traffic stays in all-time totals.</p>
 
+<div class="card" id="ownerCard" style="cursor:default"><h2>🙋 Don't count my clicks</h2><p class="small" id="ownerStatus"></p><button type="button" id="ownerToggle" style="width:auto;padding:9px 16px;font-size:14px"></button><p class="small">Unlocking Admin flags THIS browser as your device — your homepage, calculator, Vehicles, list, customer and dashboard visits stop counting here. Safari and the home-screen app are separate: unlock Admin (or open any page with <b>?owner=1</b>) in each one you use. Counts already recorded include your past clicks and can't be subtracted — from now on the numbers are real visitors only.</p></div>
 <section id="overview">
 <div class="kpis">
-<div class="kpi" data-detail="Calculator page visits. Refreshes count too."><div class="label">Calculator visits</div><b id="calc">—</b><div class="note">refreshes count</div></div>
-<div class="kpi" data-detail="First-time calculator browsers, once per browser. This is the count toward the first 200 free, then $0.99 → $3.99 → $4.99."><div class="label">First-time users</div><b id="uniq">—</b><div class="note" id="prog">toward first 200 free</div><div class="bar"><i id="progBar"></i></div></div>
-<div class="kpi" data-detail="Homepage visits, counted every load."><div class="label">Homepage visits</div><b id="home">—</b><div class="note">every load</div></div>
-<div class="kpi" data-detail="Member dashboard visits, counted every load."><div class="label">Dashboard visits</div><b id="dash">—</b><div class="note">every load</div></div>
-<div class="kpi" data-detail="Cars marketplace visits, counted every load. Tracking starts when this update goes live."><div class="label">Cars visits</div><b id="carsVisits">—</b><div class="note">every load</div></div>
-<div class="kpi" data-detail="List your car page visits, counted every load. Tracking starts when this update goes live."><div class="label">List your car visits</div><b id="listVisits">—</b><div class="note">every load</div></div>
+<div class="kpi" tabindex="0" role="button" data-page-detail="calculator"><div class="label">Calculator visits</div><b id="calc">—</b><div class="note">refreshes count</div><div class="tap">Tap for source details ›</div></div>
+<div class="kpi" tabindex="0" role="button" data-page-detail="calculator"><div class="label">First-time users</div><b id="uniq">—</b><div class="note" id="prog">toward first 200 free</div><div class="bar"><i id="progBar"></i></div><div class="tap">Tap for source details ›</div></div>
+<div class="kpi" tabindex="0" role="button" data-page-detail="home"><div class="label">Homepage visits</div><b id="home">—</b><div class="note">every load</div><div class="tap">Tap for source details ›</div></div>
+<div class="kpi" tabindex="0" role="button" data-page-detail="signup"><div class="label">Signup visits</div><b id="signupVisits">—</b><div class="note">every load</div><div class="tap">Tap for source details ›</div></div>
+<div class="kpi" tabindex="0" role="button" data-page-detail="customer"><div class="label">Customer visits</div><b id="customerVisits">—</b><div class="note">Sell / Buy / Trade-In</div><div class="tap">Tap for source details ›</div></div>
+<div class="kpi" tabindex="0" role="button" data-page-detail="dashboard"><div class="label">Dashboard visits</div><b id="dash">—</b><div class="note">every load</div><div class="tap">Tap for source details ›</div></div>
+<div class="kpi" tabindex="0" role="button" data-page-detail="cars"><div class="label">Vehicle Inventory visits</div><b id="carsVisits">—</b><div class="note">every load</div><div class="tap">Tap for source details ›</div></div>
+<div class="kpi" tabindex="0" role="button" data-page-detail="list"><div class="label">List your car visits</div><b id="listVisits">—</b><div class="note">every load</div><div class="tap">Tap for source details ›</div></div>
+<div class="kpi" tabindex="0" role="button" data-page-detail="dealer"><div class="label">Dealer CRM visits</div><b id="dealerVisits">—</b><div class="note">login + register</div><div class="tap">Tap for source details ›</div></div>
 </div>
-<div class="card" data-detail="Bars are built from the real counters above. No placeholder graph.">
-<h2>Visits by page</h2><canvas id="visitsChart" width="900" height="300" style="width:100%"></canvas>
-<p id="pieLegend" class="small">Loading counts…</p><p id="nowTime" class="small"></p></div>
+<div class="card">
+<h2>Visits by page — tap a page</h2><canvas id="visitsChart" width="900" height="300" style="width:100%"></canvas>
+<p id="pieLegend" class="small">Loading counts…</p><div id="pageDetailList"></div><p id="nowTime" class="small"></p></div>
 </section>
 
-<section id="acquisition" class="card" data-detail="Real source counts from tagged links and referrers, tracked monthly and yearly from Dec 19, 2026.">
-<h2>Where visits come from</h2>
-<table><thead><tr><th>Source</th><th id="srcMonthHead">This month</th><th id="srcYearHead">This year</th><th>Share</th></tr></thead><tbody id="sourceRows"><tr><td colspan="4">Loading…</td></tr></tbody></table>
-<p class="small">Use tagged links: ?src=fb-group · ?src=fb-page · ?src=dealer-monday · ?src=share. Google/Facebook detected automatically when the browser sends it.</p></section>
+<section id="acquisition" class="card" style="cursor:default">
+<h2>Where visits come from — tap a source</h2>
+<p class="small" id="analyticsStatus">Loading traffic sources…</p>
+<div class="pills"><button type="button" class="pill on" data-analytics-period="month">This month</button><button type="button" class="pill" data-analytics-period="year">This year</button><button type="button" class="pill" data-analytics-period="all">All tracked</button><button type="button" class="pill" id="refreshAnalytics">↻ Refresh</button></div>
+<table><thead><tr><th>Source</th><th>Visits</th><th>Landings</th><th>Avg time</th><th>Share</th></tr></thead><tbody id="sourceRowsV2"><tr><td colspan="5">Loading…</td></tr></tbody></table>
+<button type="button" id="showAllSources" style="width:auto;padding:9px 16px;font-size:14px">Show every source (Google, Facebook, Instagram, TikTok, Snapchat, X, YouTube, search, auto sites…)</button>
+<p class="small"><b>Exact source needs tagged links.</b> Social apps often hide the referring site, so untagged app traffic can land in Direct / unknown app. Use the link builder for every post, ad, email, text and QR code. Click IDs from Google/Meta/TikTok/Snapchat/X/Microsoft/LinkedIn/Pinterest ads are detected automatically.</p>
+<h3>Tagged-link builder for advertising</h3>
+<div class="an-grid">
+<label class="small">Send people to<select id="linkDest"><option value="home">Homepage</option><option value="signup">Signup / plans</option><option value="calculator">Calculator</option><option value="customer">Customer Sell/Buy/Trade</option><option value="cars">Vehicle Inventory</option><option value="list">List your car</option><option value="dealer">Dealer CRM</option></select></label>
+<label class="small">Source<select id="linkSource"><option>facebook</option><option>instagram</option><option>tiktok</option><option>snapchat</option><option>x</option><option>youtube</option><option>google</option><option>bing</option><option>linkedin</option><option>pinterest</option><option>reddit</option><option>nextdoor</option><option>email</option><option>sms</option><option>qr</option><option>dealer-in-person</option></select></label>
+<label class="small">Medium<select id="linkMedium"><option>social</option><option>paid-social</option><option>organic</option><option>cpc</option><option>group</option><option>page</option><option>email</option><option>sms</option><option>qr</option><option>referral</option><option>video</option><option>display</option></select></label>
+<label class="small">Campaign<input id="linkCampaign" value="launch" autocomplete="off"></label>
+<label class="small">Post / creative (optional)<input id="linkContent" placeholder="bean-video-1" autocomplete="off"></label>
+</div>
+<input id="builtLink" readonly style="margin-top:10px"><button type="button" id="copyBuiltLink" style="width:auto;padding:9px 16px;font-size:14px">Copy tagged link</button>
+<details><summary>Legacy source counts (home + calculator only, before detailed analytics)</summary>
+<table><thead><tr><th>Source</th><th id="srcMonthHead">This month</th><th id="srcYearHead">This year</th><th>Share</th></tr></thead><tbody id="sourceRows"><tr><td colspan="4">Not loaded yet.</td></tr></tbody></table>
+<button type="button" id="loadLegacySources" style="width:auto;padding:9px 16px;font-size:14px">Load legacy counts</button>
+<p class="small">Legacy tracking could not split Instagram/TikTok/Snapchat/X or city/state retroactively.</p></details>
+</section>
 
-<section id="performance" class="card" data-detail="Monthly and yearly performance: homepage, calculator, dashboard visits by month and year. Signups and MRR below are live from Airtable + Stripe once the admin token is entered — no fake numbers.">
+<section id="date-hour" class="card" style="cursor:default">
+<h2>📅 Dates &amp; busy hours — tap any block</h2>
+<button type="button" id="loadDateHourFallback" style="width:auto;padding:9px 16px;font-size:14px">Load date + busy-hour counters</button>
+<h3>Visits by date (Pacific)</h3><div id="dateRows"><p class="small">Detailed dates load with admin token, or tap the counter button above.</p></div>
+<h3>Busy hours</h3>
+<div class="pills"><button type="button" class="pill on" data-hour-mode="local">Visitor local time</button><button type="button" class="pill" data-hour-mode="pacific">Pacific time</button></div>
+<div id="hourRows"><p class="small">No hour data loaded yet.</p></div>
+<h3>Day of week</h3><div id="weekdayRows"></div>
+</section>
+
+<section id="duration" class="card" style="cursor:default">
+<h2>⏱️ Visit duration — tap for details</h2>
+<button type="button" id="loadDurationFallback" style="width:auto;padding:9px 16px;font-size:14px">Load duration counters</button>
+<div id="durationSummary"><p class="small">Visible time on page, recorded in aggregate when a visitor leaves. Background-tab time does not count.</p></div>
+</section>
+
+<section id="geo" class="card" style="cursor:default">
+<h2>🗺️ Region heat map — city &amp; state aggregate</h2>
+<p class="small">Darker green = more visits. Tap any state tile, region, state or city for details. Approximate IP-based location only — no GPS, no IP address stored, cities under 3 visits grouped.</p>
+<button type="button" id="loadGeoFallback" style="width:auto;padding:9px 16px;font-size:14px">Load state + city counters</button>
+<div id="stateHeatMap" class="an-heatmap" aria-label="United States state visit heat map"></div>
+<h3>Regions</h3><div id="regionRows"></div>
+<h3>Top states</h3><div id="stateRows"></div>
+<h3>Top cities</h3><div id="cityRows"></div>
+</section>
+
+<section id="campaigns" class="card" style="cursor:default">
+<h2>🎯 Campaigns, mediums &amp; referring sites — tap any row</h2>
+<h3>Campaigns (utm_campaign)</h3><div id="campaignRows"></div>
+<h3>Mediums (utm_medium)</h3><div id="mediumRows"></div>
+<h3>Referring websites</h3><div id="referrerRows"></div>
+</section>
+
+<section id="performance" class="card" style="cursor:default">
 <h2>Monthly + yearly performance</h2>
 <div class="kpis">
-<div class="kpi"><div class="label" id="monthLabel">This month visits</div><b id="monthVisits">—</b><div class="note" id="monthSplit">home + calculator</div></div>
-<div class="kpi"><div class="label" id="yearLabel">This year visits</div><b id="yearVisits">—</b><div class="note" id="yearSplit">home + calculator</div></div>
-<div class="kpi"><div class="label">Signups this month</div><b id="signupsMonth">—</b><div class="note" id="signupsNote">loading real members…</div></div>
-<div class="kpi"><div class="label">MRR</div><b id="mrr">—</b><div class="note" id="mrrNote">monthly recurring, not collected yet</div></div>
+<div class="kpi" data-scroll-target="acquisition"><div class="label" id="monthLabel">This month visits</div><b id="monthVisits">—</b><div class="note" id="monthSplit">home + calculator</div><div class="tap">Tap for sources ›</div></div>
+<div class="kpi" data-scroll-target="acquisition"><div class="label" id="yearLabel">This year visits</div><b id="yearVisits">—</b><div class="note" id="yearSplit">home + calculator</div><div class="tap">Tap for sources ›</div></div>
+<div class="kpi" data-detail-static="Signups are live from Airtable after the admin token is saved."><div class="label">Signups this month</div><b id="signupsMonth">—</b><div class="note" id="signupsNote">loading real members…</div><div class="tap">Tap for details ›</div></div>
+<div class="kpi" data-detail-static="MRR is monthly recurring value including trials, not money collected yet."><div class="label">MRR</div><b id="mrr">—</b><div class="note" id="mrrNote">monthly recurring, not collected yet</div><div class="tap">Tap for details ›</div></div>
 </div>
-<table style="margin-top:14px"><thead><tr><th>Month</th><th>Homepage</th><th>Calculator</th><th>Cars</th><th>List car</th><th>Total</th></tr></thead><tbody id="monthRows"><tr><td colspan="6">Loading…</td></tr></tbody></table>
+<button type="button" id="loadMonthTable" style="width:auto;padding:9px 16px;font-size:14px">Load 12-month table</button>
+<table style="margin-top:14px"><thead><tr><th>Month</th><th>Homepage</th><th>Calculator</th><th>Cars</th><th>List car</th><th>Total</th></tr></thead><tbody id="monthRows"><tr><td colspan="6">Tap “Load 12-month table”.</td></tr></tbody></table>
 </section>
 
 <section id="conversions" class="card" data-detail="One flow: signup in Stripe → member created automatically → welcome email + QR → shows here live from Airtable + Stripe after the admin token is entered once on this device.">
@@ -92,19 +148,19 @@ a{color:#1a73e8}
 <div id="clList"><p class="small">Enter admin token above, then tap Save token &amp; load data.</p></div></section>
 
 <section id="listings" class="card"><h2>🚘 Auto Trader listings (Legend only)</h2><p class="small">Approve / reject / feature / sold. Dealer inventory: import CSV or XML feed ONLY with dealer permission — no scraping other sites.</p><p id="liCounts">Enter token.</p><div id="liList"></div>
-<h3>Dealer feed import</h3><input id="impDealer" list="dealerNames" autocomplete="off" placeholder="Dealer name — start typing" style="width:100%;padding:10px;margin:4px 0"><datalist id="dealerNames"></datalist><input id="impPhone" placeholder="Dealer phone" style="width:100%;padding:10px;margin:4px 0"><input id="impDealerEmail" placeholder="Dealer email (public directory)" style="width:100%;padding:10px;margin:4px 0"><input id="impDealerAddress" placeholder="Dealer address (public directory)" style="width:100%;padding:10px;margin:4px 0"><input id="impDealerCity" placeholder="Dealer city (public directory)" style="width:100%;padding:10px;margin:4px 0"><input id="impState" placeholder="Dealer state if feed has none (e.g. WA)" maxlength="2" style="width:100%;padding:10px;margin:4px 0"><input id="impDealerZip" placeholder="Dealer ZIP (public directory)" maxlength="5" inputmode="numeric" style="width:100%;padding:10px;margin:4px 0"><input id="impFile" type="file" accept=".csv,.xml,text/csv,text/xml"><label class="small"><input type="checkbox" id="impPerm"> Dealer gave permission to advertise this inventory + photos</label><br><label class="small"><input type="checkbox" id="impAuto"> Auto-approve imported</label><br><label class="small"><input type="checkbox" id="impDealerPublic"> Dealer consented to publish name/address/email/phone/city/state/ZIP in public dealer directory + autocomplete</label><br><button id="impBtn">Import feed</button><p id="impMsg" class="small">CSV/XML columns: year,make,model,trim,bodyStyle,drivetrain,transmission,engine,fuelType,mpgCity,mpgHighway,exteriorColor,interiorColor,doors,seats,condition,titleStatus,owners,accidents,serviceHistory,features (| separated),price,miles,vin,city,state,zip,description,photoUrls (| separated),externalId,phone,email</p></section>
+<h3>Dealer feed import</h3><input id="impDealer" list="dealerNames" autocomplete="off" placeholder="Dealer name — start typing" style="width:100%;padding:10px;margin:4px 0"><datalist id="dealerNames"></datalist><input type="tel" autocomplete="tel" inputmode="tel" id="impPhone" placeholder="Dealer phone" style="width:100%;padding:10px;margin:4px 0"><input type="email" autocomplete="email" inputmode="email" id="impDealerEmail" placeholder="Dealer email (public directory)" style="width:100%;padding:10px;margin:4px 0"><input id="impDealerAddress" placeholder="Dealer address (public directory)" style="width:100%;padding:10px;margin:4px 0"><input id="impDealerCity" placeholder="Dealer city (public directory)" style="width:100%;padding:10px;margin:4px 0"><input type="text" inputmode="decimal" id="impState" placeholder="Dealer state if feed has none (e.g. WA)" maxlength="2" style="width:100%;padding:10px;margin:4px 0"><input type="text" autocomplete="postal-code" inputmode="numeric" maxlength="10" id="impDealerZip" placeholder="Dealer ZIP (public directory)" maxlength="5" inputmode="numeric" style="width:100%;padding:10px;margin:4px 0"><input id="impFile" type="file" accept=".csv,.xml,text/csv,text/xml"><label class="small"><input type="checkbox" id="impPerm"> Dealer gave permission to advertise this inventory + photos</label><br><label class="small"><input type="checkbox" id="impAuto"> Auto-approve imported</label><br><label class="small"><input type="checkbox" id="impDealerPublic"> Dealer consented to publish name/address/email/phone/city/state/ZIP in public dealer directory + autocomplete</label><br><button id="impBtn">Import feed</button><p id="impMsg" class="small">CSV/XML columns: year,make,model,trim,bodyStyle,drivetrain,transmission,engine,fuelType,mpgCity,mpgHighway,exteriorColor,interiorColor,doors,seats,condition,titleStatus,owners,accidents,serviceHistory,features (| separated),price,miles,vin,city,state,zip,description,photoUrls (| separated),externalId,phone,email</p></section>
 <section id="referrals" class="card"><h2>🤝 Car referrals — buyer picked a car (Legend only)</h2><p class="small">Buyer taps <b>I'm interested</b> on cars.html → lead lands here + email to you first. You introduce/forward to the seller/dealer, then track: New → Sent to dealer → Appointment → Sold → Fee paid. Referral code + listing source/VIN prove the buyer came from JELLIIBEAN. <b>Default fee: $39.99 per qualified lead buy-or-not, +$159.01 if they buy = $199 total.</b> New referrals start at $39.99 and count as owed once you send a qualified lead to the dealer; marking <b>Sold</b> bumps the default to $199 owed (if the $39.99 was already paid, only the $159.01 bonus is owed). Change the amount on a card only if a signed dealer agreement says different — a custom amount is preserved and not auto-bumped.</p><p id="refCounts">Enter token.</p><button id="refCsv" style="width:auto;padding:9px 16px;font-size:14px">⬇ Download CSV</button><div id="refList"></div></section>
 <section id="financeLeads" class="card"><h2>💳 Finance pre-qual leads (Legend only)</h2><p class="small">Buyer taps <b>Check Financing</b> on a car detail → pre-qual lead lands here + email to you first. <b>No SSN / DOB / bank info is collected and no credit is pulled</b> — this is not a loan application or approval. Forward to the seller/dealer (buyer consented to dealer + finance-partner sharing), then track: New → Sent to dealer → Dealer contacted → Appointment → Bought / Dead.</p><p id="finCounts">Enter token.</p><button id="finCsv" style="width:auto;padding:9px 16px;font-size:14px">⬇ Download CSV</button><div id="finList"></div></section>
-<section id="dealer-portal" class="card" style="cursor:default"><h2>🏢 Dealer portal accounts (Legend only)</h2><p class="small">Corporate/Watermelon dealers get <b>no barcode</b> — they log in at <b>dealer.html</b> with email + password and see only the queue you assign them (customer + referral + finance leads, 🔥 Hot → 🌤 Warm → ❄️ Cold). Dealers can <b>self-register</b> on dealer.html (Register button) — they land here as <b>Pending</b> and cannot log in until you tap <b>Approve + enable login</b> (approval email sends automatically; they use the password they created). Or create the account here yourself; a temporary password is emailed to the dealer and shown once below. Then use the <b>Assign to dealer</b> dropdown on any lead card to send it to their queue.</p><p id="dpCounts">Enter token.</p>
+<section id="dealer-portal" class="card" style="cursor:default"><h2>🏢 Dealer portal accounts (Legend only)</h2><p class="small">Corporate/Watermelon dealers get <b>no barcode</b> — they log in at <b>dealer.html</b> with email + password and see only the queue you assign them (customer + referral + finance leads, 🔥 Hot → 🌤 Warm → ❄️ Cold). Dealers can <b>self-register</b> on dealer.html (Register button) — they land here as <b>Pending</b> and cannot log in until you tap <b>Approve + enable login</b> (approval email sends automatically; they use the password they created). Or create the account here yourself; a temporary password is emailed to the dealer and shown once below. <b>INTERNAL ONLY — do not publish:</b> first <b>200</b> approved dealerships get Dealer CRM free for 12 months from approval (pending time does not count), then <b>$9.99/month including inventory tools</b> if they choose to continue. Dealer 201+ starts at $9.99/month. Public copy says only “free first year” — no cap and no future price. No card at registration and no surprise auto-charge. Public listings/leads/Watermelon integration stay separate unless a signed agreement includes them. Then use the <b>Assign to dealer</b> dropdown on any lead card to send it to their queue.</p><p id="dpCounts">Enter token.</p>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
 <input id="dpName" list="dealerNames" autocomplete="off" placeholder="Dealer name — start typing" style="padding:10px;font-size:16px">
 <input id="dpEmail" type="email" placeholder="Dealer login email" style="padding:10px;font-size:16px">
 <input id="dpContact" placeholder="Contact name" style="padding:10px;font-size:16px">
-<input id="dpPhone" placeholder="Dealer phone" style="padding:10px;font-size:16px">
+<input type="tel" autocomplete="tel" inputmode="tel" id="dpPhone" placeholder="Dealer phone" style="padding:10px;font-size:16px">
 <input id="dpAddress" placeholder="Dealer address" style="padding:10px;font-size:16px">
 <input id="dpCity" placeholder="City" style="padding:10px;font-size:16px">
 <input id="dpState" placeholder="State (WA)" maxlength="2" style="padding:10px;font-size:16px">
-<input id="dpZip" placeholder="ZIP" maxlength="5" inputmode="numeric" style="padding:10px;font-size:16px">
+<input type="text" autocomplete="postal-code" inputmode="numeric" maxlength="10" id="dpZip" placeholder="ZIP" maxlength="5" inputmode="numeric" style="padding:10px;font-size:16px">
 </div>
 <button type="button" id="dpCreate" style="width:auto;padding:10px 16px;font-size:15px">Create dealer login + email temp password</button>
 <p class="small" id="dpMsg"></p><div id="dpList"></div></section>
@@ -117,7 +173,7 @@ a{color:#1a73e8}
 <input id="crmLeadEmail" type="email" placeholder="CRM lead-import email (from VinSolutions/Elead)" style="padding:10px;font-size:16px">
 <input id="crmWebhook" placeholder="Webhook URL (https://…)" style="padding:10px;font-size:16px">
 <input id="crmSecret" type="password" autocomplete="off" placeholder="Webhook secret (blank = keep current)" style="padding:10px;font-size:16px">
-<input id="crmTerrZips" placeholder="Territory ZIPs/prefixes (984, 98501, 98400-98499)" style="padding:10px;font-size:16px">
+<input type="text" autocomplete="postal-code" inputmode="numeric" maxlength="10" id="crmTerrZips" placeholder="Territory ZIPs/prefixes (984, 98501, 98400-98499)" style="padding:10px;font-size:16px">
 <input id="crmTerrStates" placeholder="Territory states (WA, OR)" style="padding:10px;font-size:16px">
 <input id="crmTerrCities" placeholder="Territory cities (Tacoma, Seattle)" style="padding:10px;font-size:16px">
 <input id="crmMakes" placeholder="Makes wanted (Toyota, Ford)" style="padding:10px;font-size:16px">
@@ -164,7 +220,7 @@ a{color:#1a73e8}
 </main>
 <script>
 var HASH='11a9fea8aa2e14921842f8aa9d113800812083f9d0d0ce85f804f6abd28c67c0';
-var counts={calc:0,uniq:0,home:0,dash:0,cars:0,list:0};
+var counts={calc:0,uniq:0,home:0,dash:0,cars:0,list:0,signup:0,customer:0,dealer:0};
 function draw(){
  var v=document.getElementById('visitsChart'),x=v.getContext('2d');
  var parts=[['Calculator',counts.calc,'#2f9e44'],['Homepage',counts.home,'#f08c00'],['Dashboard',counts.dash,'#1a73e8'],['First-time',counts.uniq,'#e64980'],['Cars',counts.cars,'#7b2d8b'],['List car',counts.list,'#00838f']];
@@ -224,7 +280,7 @@ async function loadAdminData(forcePrompt){
  var token='';
  try{token=localStorage.getItem('jb-admin-token')||'';}catch(e){}
  var inp=document.getElementById('adminTokenInput'); if(inp&&inp.value.trim())token=inp.value.trim(); if(!token){adminMsg('Admin token not entered — signups, MRR and member list stay hidden. Tap “Enter / change admin token” when ready.');return;}
- try{localStorage.setItem('jb-admin-token',token);}catch(e){} adminMsg('Loading real signups + MRR…'); loadCustomerLeads(token);loadListings(token);loadReferrals(token);loadFinanceLeads(token);loadDealerAccounts(token);loadCrmConfigs(token);
+ try{localStorage.setItem('jb-admin-token',token);}catch(e){} adminMsg('Loading real signups + MRR…'); if(window.loadDetailedAnalytics)loadDetailedAnalytics(token);loadCustomerLeads(token);loadListings(token);loadReferrals(token);loadFinanceLeads(token);loadDealerAccounts(token);loadCrmConfigs(token);
  try{
   var r=await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'adminStats',adminToken:token,token:token})});
   var txt=await r.text(); var j; try{j=JSON.parse(txt);}catch(pe){adminMsg('Backend replied non-JSON: '+txt.slice(0,140));return;}
@@ -287,13 +343,13 @@ function clQuoteHtml(l){
   +'<br><span class="small">'+(l.email?'Emails to '+escAdmin(l.email)+' + text-ready below.':'No email on file — text quote only (phone '+escAdmin(l.phone)+').')+'</span></p>'
   +'<div style="display:grid;grid-template-columns:1fr 1fr 90px;gap:8px">'
   +'<input data-q="amount" type="number" min="0" inputmode="decimal" placeholder="Amount $" value="'+escAdmin(l.quoteAmount||'')+'" style="padding:10px;font-size:16px">'
-  +'<input data-q="dealer" list="dealerNames" autocomplete="off" placeholder="Dealer name — start typing" value="'+escAdmin(l.quoteDealer||'')+'" style="padding:10px;font-size:16px">'
+  +'<input type="text" inputmode="decimal" data-q="dealer" list="dealerNames" autocomplete="off" placeholder="Dealer name — start typing" value="'+escAdmin(l.quoteDealer||'')+'" style="padding:10px;font-size:16px">'
   +'<input data-q="days" type="number" min="1" max="90" inputmode="numeric" placeholder="Days" value="7" style="padding:10px;font-size:16px"></div>'
   +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">'
   +'<select data-q="type" aria-label="Sell or trade" style="padding:10px;font-size:16px">'
   +(l.type==='Trade'?'<option value="Trade" selected>Trade — trade-in value</option>':'<option value="Sell" selected>Sell — dealer buys it</option>')+'</select>'
   +'<input data-q="apptAt" type="datetime-local" aria-label="Appointment date and time" value="'+escAdmin(clLocalInputValue(l.appointmentAt))+'" style="padding:10px;font-size:16px"></div>'
-  +'<input data-q="apptAddress" placeholder="Appointment address (dealer name + street, city)" value="'+escAdmin(l.appointmentAddress||'')+'" style="padding:10px;font-size:16px;margin-top:8px">'
+  +'<input type="text" inputmode="decimal" data-q="apptAddress" placeholder="Appointment address (dealer name + street, city)" value="'+escAdmin(l.appointmentAddress||'')+'" style="padding:10px;font-size:16px;margin-top:8px">'
   +'<p class="small" style="margin:6px 0 0">Appointment address + date/time go in the email + text. Both or neither; must be future and before the quote expires.</p>'
   +'<button type="button" data-quote-send="'+escAdmin(l.id)+'" style="width:auto;padding:10px 16px;font-size:15px">'+(has?'Resend / update quote':'Send written quote')+'</button>'
   +'<div data-quote-result style="margin-top:10px">';
@@ -394,6 +450,8 @@ document.getElementById('clList').addEventListener('click',async function(ev){
   btn.disabled=false;btn.textContent='Send written quote';
  }
 });
+function ownerUi(){var on=false;try{on=localStorage.getItem('jb-owner-device')==='1'}catch(e){}var st=document.getElementById('ownerStatus'),bt=document.getElementById('ownerToggle');if(st)st.innerHTML=on?'✅ <b>ON for this browser</b> — your clicks are NOT counted.':'⚠️ <b>OFF for this browser</b> — your clicks ARE counted.';if(bt)bt.textContent=on?'Turn OFF (count my clicks here)':'Turn ON (don\'t count my clicks here)';}
+document.getElementById('ownerToggle').addEventListener('click',function(){try{if(localStorage.getItem('jb-owner-device')==='1')localStorage.removeItem('jb-owner-device');else localStorage.setItem('jb-owner-device','1')}catch(e){}ownerUi();});ownerUi();
 async function unlock(){
  var msg=document.getElementById('msg'),pw=document.getElementById('pw').value.trim();
  if(!pw){msg.textContent='Type your password first.';return;}
@@ -402,7 +460,7 @@ async function unlock(){
   var hex=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0')}).join('');
   if(hex!==HASH){msg.textContent='Wrong password — tap 👁 Show to check what you typed.';return;}
  }catch(e){msg.textContent='Open this link in Safari/Chrome, not inside another app.';return;}
- msg.textContent='';document.getElementById('lock').style.display='none';
+ msg.textContent='';try{localStorage.setItem('jb-owner-device','1')}catch(e){}ownerUi();document.getElementById('lock').style.display='none';
  document.getElementById('stats').style.display='block';
  document.getElementById('nowTime').textContent='Updated '+new Date().toLocaleString();
  count('jelliibean-calculator','calc','calc');
@@ -411,6 +469,10 @@ async function unlock(){
  count('jelliibean-dashboard','dash','dash');
  count('jelliibean-cars','carsVisits','cars');
  count('jelliibean-list','listVisits','list');
+ count('jelliibean-signup','signupVisits','signup');
+ count('jelliibean-customer','customerVisits','customer');
+ count('jelliibean-dealer','dealerVisits','dealer');
+ if(window.loadDetailedAnalytics)loadDetailedAnalytics(false);
  loadPerf();
  loadAdminData(false);
 }
@@ -426,11 +488,15 @@ document.getElementById('eyeBtn').addEventListener('click',function(){var e=docu
 document.getElementById('signOutBtn').addEventListener('click',signOut);
 document.getElementById('adminTokenBtn').addEventListener('click',function(){loadAdminData(true);});
 document.getElementById('minBtn').addEventListener('click',function(){document.getElementById('detailView').style.display='none';});
-document.querySelectorAll('.card,.kpi').forEach(function(c){
+document.querySelectorAll('[data-detail-static]').forEach(function(c){
  c.addEventListener('click',function(ev){
-  if(c.id==='lock'||ev.target.closest('a,button,input'))return;
-  document.getElementById('detailBody').innerHTML=c.innerHTML+'<p class="small">'+(c.getAttribute('data-detail')||'')+'</p>';
+  if(ev.target.closest('a,button,input,select,textarea'))return;
+  var label=(c.querySelector('.label,h2')||{}).textContent||'Details';
+  var value=(c.querySelector('b')||{}).textContent||'';
+  document.getElementById('detailBody').innerHTML='<h2>'+label+'</h2>'+(value?'<p><b>'+value+'</b></p>':'')+'<p class="small">'+(c.getAttribute('data-detail-static')||'')+'</p>';
   document.getElementById('detailView').style.display='block';});});
+document.querySelectorAll('[data-scroll-target]').forEach(function(c){
+ c.addEventListener('click',function(){var el=document.getElementById(c.getAttribute('data-scroll-target'));if(el)el.scrollIntoView({behavior:'smooth'});});});
 
 var liToken='';
 
@@ -492,11 +558,12 @@ async function loadDealerAccounts(token){dpToken=token;
   var j=await r.json();
   if(!j.ok){document.getElementById('dpCounts').textContent=j.error||'Dealer accounts not loaded.';return;}
   dpDealers=j.dealers||[];
-  document.getElementById('dpCounts').innerHTML='<b>'+dpDealers.length+' dealer accounts · '+dpDealers.filter(function(d){return d.status==='Active'}).length+' active · '+dpDealers.filter(function(d){return d.status==='Pending'}).length+' pending approval</b> · portal: <a href="dealer.html">dealer.html</a>';
+  document.getElementById('dpCounts').innerHTML='<b>'+dpDealers.length+' dealer accounts · '+dpDealers.filter(function(d){return d.status==='Active'}).length+' active · '+dpDealers.filter(function(d){return d.status==='Pending'}).length+' pending approval · '+dpDealers.filter(function(d){return d.founderDealerNumber}).length+'/200 internal free-year spots claimed · '+Math.max(0,200-dpDealers.filter(function(d){return d.founderDealerNumber}).length)+' spots left · '+dpDealers.filter(function(d){return d.freeDaysRemaining!=null&&d.freeDaysRemaining>=0&&d.freeDaysRemaining<=60}).length+' free years ending within 60 days</b> · portal: <a href="dealer.html">dealer.html</a>';
   document.getElementById('dpList').innerHTML=dpDealers.length?dpDealers.map(function(d){
    return '<div style="border-top:1px solid #eee;padding:10px 0"><b>'+escAdmin(d.dealerName)+'</b> · '+escAdmin(d.status)+' · '+escAdmin(d.plan||'')
    +'<br>'+escAdmin(d.contactName)+(d.contactName&&d.email?' · ':'')+escAdmin(d.email)+(d.phone?' · '+escAdmin(d.phone):'')
    +'<br><span class="small">'+escAdmin([d.address,d.city,d.state,d.zip].filter(Boolean).join(', '))+(d.lastLoginAt?' · Last login '+escAdmin(new Date(d.lastLoginAt).toLocaleString()):' · Never logged in')+'</span>'
+   +(d.founderDealerNumber?'<br><span class="small"><b>Internal founder dealer #'+escAdmin(d.founderDealerNumber)+' of 200</b></span>':'')+(d.freeYearEndsAt?'<br><span class="small"><b>Free year:</b> '+escAdmin(new Date(d.freeYearStartsAt||d.approvedAt).toLocaleDateString())+' → '+escAdmin(new Date(d.freeYearEndsAt).toLocaleDateString())+(d.freeDaysRemaining!=null?' ('+d.freeDaysRemaining+' days left)':'')+' · <b>Billing starts:</b> '+escAdmin(new Date(d.billingStartsAt||d.freeYearEndsAt).toLocaleDateString())+' · $'+escAdmin(d.paidPlanPrice||9.99)+'/mo if they continue · '+escAdmin(d.billingStatus||'')+'</span>':d.status==='Pending'?'<br><span class="small"><b>Internal: first-200 free year starts on approval if a spot remains</b> · then $9.99/mo incl. inventory tools</span>':'')
    +(d.notes?'<br><span class="small">'+escAdmin(d.notes)+'</span>':'')+'<br>'
    +(d.status==='Pending'?'<button onclick="dpUpd(\''+d.id+'\',\'Active\')">✅ Approve + enable login</button> <button onclick="dpUpd(\''+d.id+'\',\'Disabled\')">Decline</button>':d.status==='Active'?'<button onclick="dpUpd(\''+d.id+'\',\'Disabled\')">Disable login</button>':'<button onclick="dpUpd(\''+d.id+'\',\'Active\')">Enable login</button>')
    +' <button onclick="dpReset(\''+d.id+'\')">Reset password</button></div>'}).join('')
@@ -509,7 +576,7 @@ async function loadDealerAccounts(token){dpToken=token;
 async function dpPost(p){p.adminToken=dpToken;p.token=dpToken;
  var r=await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)});return r.json();}
 async function dpUpd(id,st){var j=await dpPost({action:'dealerAccountUpdate',dealerId:id,status:st});
- document.getElementById('dpMsg').textContent=j.ok?(st==='Active'?'Approved / enabled ✓'+(j.approvedEmailed?' Approval email sent to the dealer.':''):'Updated ✓'):(j.error||'Update failed.');loadDealerAccounts(dpToken);}
+ document.getElementById('dpMsg').textContent=j.ok?(st==='Active'?'Approved / enabled ✓ '+(j.founderDealerNumber?'Internal founder #'+j.founderDealerNumber+' of 200 · free until '+new Date(j.freeYearEndsAt).toLocaleDateString()+' · then $9.99/mo incl. inventory tools.':'Internal: free-year spots full · $9.99/mo incl. inventory tools.')+(j.approvedEmailed?' Approval email sent (no cap/price shown).':'')+(j.billingSaved===false?' ⚠️ Billing fields missing in Airtable — spot/dates not saved.':''):'Updated ✓'):(j.error||'Update failed.');loadDealerAccounts(dpToken);}
 async function dpReset(id){if(!window.confirm('Reset this dealer password? A new temporary password will show here once.'))return;
  var j=await dpPost({action:'dealerAccountUpdate',dealerId:id,resetPassword:true});
  document.getElementById('dpMsg').innerHTML=j.ok?('<b>New temporary password (shown once): '+escAdmin(j.tempPassword)+'</b> — give it to the dealer; they change it after login.'):(j.error||'Reset failed.');}
@@ -527,6 +594,7 @@ document.getElementById('dpCreate').addEventListener('click',async function(){
    zip:document.getElementById('dpZip').value.trim()});
   if(!j.ok){msg.textContent=j.error||'Create failed.';return;}
   msg.innerHTML='<b>Dealer login created ✓</b> '+(j.emailed?'Temp password emailed to '+escAdmin(email)+'.':'Email failed — hand it over yourself.')
+   +'<br><b>Internal:</b> '+(j.founderDealerNumber?'Founder dealer #'+j.founderDealerNumber+' of 200 · free until '+new Date(j.freeYearEndsAt).toLocaleDateString()+' · then $9.99/mo incl. inventory tools':'Free-year spots full · $9.99/mo incl. inventory tools from '+new Date(j.billingStartsAt).toLocaleDateString())+(j.billingSaved===false?' ⚠️ Billing fields missing in Airtable — dates/spot not saved.':'')
    +'<br><b>Temporary password (shown once): '+escAdmin(j.tempPassword)+'</b><br>Portal: dealer.html — they log in (no barcode) and change the password.';
   loadDealerAccounts(dpToken);
  }catch(e){msg.textContent='Dealer portal backend not deployed yet.';}});
@@ -580,4 +648,456 @@ crmBtnMsg(btn,j.ranked.map(function(r){return r.dealerName+': '+(r.rejected?('�
 async function crmSendBtn(type,id,btn){crmBtnMsg(btn,'Sending to CRM…');try{var j=await dpPost({action:'crmSendLead',leadType:type,leadId:id});
 crmBtnMsg(btn,j.ok?('CRM: '+j.result+' ✓'):(j.error||j.result||'Send failed.'));loadCrmDeliveries();}catch(e){crmBtnMsg(btn,'CRM backend not deployed yet.');}}
 
-</script></body></html>
+</script><script>/*JB-ANALYTICS-ADMIN-V2 Dec24: tappable blocks, source/date/hour/duration/geo heat map.*/
+(function(){
+'use strict';
+var SOURCE_LABELS={google:'🔎 Google',bing:'🔎 Bing',yahoo:'Yahoo',duckduckgo:'DuckDuckGo',brave:'Brave',ecosia:'Ecosia',baidu:'Baidu',yandex:'Yandex','other-search':'Other search',facebook:'📘 Facebook',instagram:'📸 Instagram',messenger:'Messenger',threads:'Threads',tiktok:'🎵 TikTok',snapchat:'👻 Snapchat',x:'𝕏 X / Twitter',youtube:'▶️ YouTube',linkedin:'LinkedIn',pinterest:'Pinterest',reddit:'Reddit',whatsapp:'WhatsApp',telegram:'Telegram',discord:'Discord',twitch:'Twitch',nextdoor:'Nextdoor','other-social':'Other social',craigslist:'Craigslist',offerup:'OfferUp','cars-com':'Cars.com',autotrader:'AutoTrader',cargurus:'CarGurus',edmunds:'Edmunds',kbb:'Kelley Blue Book',truecar:'TrueCar',carfax:'CARFAX','other-auto':'Other auto site',email:'✉️ Email',sms:'💬 Text / SMS',qr:'▦ QR code','dealer-in-person':'🏢 Dealer / in person',share:'↗ Share',affiliate:'Affiliate',partner:'Partner',direct:'Direct / unknown app','other-referral':'Other website',unknown:'Unknown',internal:'Internal'};
+var CORE_SOURCES=['google','facebook','instagram','tiktok','snapchat','x','youtube','bing','direct','qr','email','sms'];
+var ALL_SOURCES=Object.keys(SOURCE_LABELS).filter(function(s){return s!=='internal'});
+var PAGE_LABELS={home:'Homepage',signup:'Signup / plans',calculator:'Calculator',customer:'Customer Sell/Buy/Trade',cars:'Vehicle Inventory',list:'List your car',about:'About',contact:'Contact',investors:'Investors',terms:'Terms',dashboard:'Dashboard',dealer:'Dealer CRM',form:'Lead form',other:'Other'};
+var PAGES=Object.keys(PAGE_LABELS);
+var STATE_NAMES={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'Washington DC',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
+var TILE={AK:[0,0],ME:[11,0],WA:[1,1],ID:[2,1],MT:[3,1],ND:[4,1],MN:[5,1],WI:[6,1],MI:[7,1],NY:[9,1],VT:[10,1],NH:[11,1],OR:[1,2],NV:[2,2],WY:[3,2],SD:[4,2],IA:[5,2],IL:[6,2],IN:[7,2],OH:[8,2],PA:[9,2],NJ:[10,2],MA:[11,2],CA:[1,3],UT:[2,3],CO:[3,3],NE:[4,3],MO:[5,3],KY:[6,3],WV:[7,3],VA:[8,3],MD:[9,3],DE:[10,3],CT:[11,3],AZ:[2,4],NM:[3,4],KS:[4,4],AR:[5,4],TN:[6,4],NC:[7,4],SC:[8,4],DC:[9,4],RI:[11,4],OK:[4,5],LA:[5,5],MS:[6,5],AL:[7,5],GA:[8,5],HI:[1,6],TX:[4,6],FL:[8,6]};
+var REGIONS={WA:'West',OR:'West',CA:'West',NV:'West',ID:'West',MT:'West',WY:'West',UT:'West',CO:'West',AZ:'West',NM:'West',AK:'West',HI:'West',ND:'Midwest',SD:'Midwest',NE:'Midwest',KS:'Midwest',MN:'Midwest',IA:'Midwest',MO:'Midwest',WI:'Midwest',IL:'Midwest',MI:'Midwest',IN:'Midwest',OH:'Midwest',TX:'South',OK:'South',AR:'South',LA:'South',MS:'South',AL:'South',GA:'South',FL:'South',SC:'South',NC:'South',TN:'South',KY:'South',VA:'South',WV:'South',MD:'South',DE:'South',DC:'South',ME:'Northeast',NH:'Northeast',VT:'Northeast',MA:'Northeast',RI:'Northeast',CT:'Northeast',NY:'Northeast',NJ:'Northeast',PA:'Northeast'};
+var METROS=['tacoma','seattle','portland','spokane','vancouver','bellevue','kent','everett','olympia','lakewood','puyallup','federal-way','renton','auburn','beaverton','salem','eugene','boise','phoenix','los-angeles','san-diego','san-francisco','sacramento','las-vegas','dallas','houston','chicago','new-york','miami','atlanta','denver'];
+var period='month',data=null,dataMode='fallback',hourMode='local';
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function n(v){return Math.max(0,Number(v)||0)}
+function fmt(v){return n(v).toLocaleString()}
+function pct(v,total){return total?Math.round(n(v)/total*100):0}
+function monthKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+function dateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function emptyData(){return{core:{},source:{},landing:{},page:{},date:{},hour:{local:{},pacific:{}},weekday:{},geo:{state:{},cityState:{},country:{},region:{}},campaign:{campaign:{},content:{},term:{},sourceCampaign:{},sourceMedium:{}},medium:{},referrer:{},device:{},crossSourcePage:{},crossSourceDate:{},crossSourceHour:{},crossSourceGeo:{},duration:{buckets:{},byPageBucket:{},bySourceBucket:{},secondsByPage:{},countByPage:{},secondsBySource:{},countBySource:{}}}}
+data=emptyData();
+/* Cached, queued counter reads: Abacus allows about 30 requests/10s/IP. */
+var cache={},inflight={},queue=[],active=0;
+function cached(key,fn){
+ var now=Date.now();
+ if(cache[key]&&now-cache[key].t<120000)return Promise.resolve(cache[key].v);
+ if(inflight[key])return inflight[key];
+ inflight[key]=new Promise(function(resolve){
+  queue.push({fn:fn,resolve:resolve,key:key});pump();
+ });
+ return inflight[key];
+}
+function pump(){
+ while(active<3&&queue.length){
+  var job=queue.shift();active++;
+  setTimeout(function(job){
+   Promise.resolve().then(job.fn).then(function(v){
+    cache[job.key]={t:Date.now(),v:v};delete inflight[job.key];active--;job.resolve(v);pump();
+   }).catch(function(){delete inflight[job.key];active--;job.resolve(0);pump()});
+  },120,job);
+ }
+}
+function fetchCount(url){
+ return cached(url,async function(){
+  for(var a=0;a<3;a++){
+   try{
+    var r=await fetch(url);
+    if(r.status===404)return 0;
+    if(r.status===429){await new Promise(function(res){setTimeout(res,2500*(a+1))});continue}
+    if(!r.ok)throw new Error(r.status);
+    var j=await r.json();return n(j.count||j.value);
+   }catch(e){if(a===2)return 0;await new Promise(function(res){setTimeout(res,500*(a+1))})}
+  }
+  return 0;
+ });
+}
+window.perf=function(key){return fetchCount('https://abacus.jasoncameron.dev/info/jelliibean-perf/'+key)};
+window.count=async function(ns,id,key){
+ var v=await fetchCount('https://abacus.jasoncameron.dev/info/'+ns+'/views');
+ counts[key]=v;var el=document.getElementById(id);if(el)el.textContent=v;
+ if(key==='uniq'){var p=document.getElementById('prog');if(p)p.textContent=v+' / 200 free, then $0.99'}
+ draw();renderPageButtons();
+};
+function totalMap(map){return Object.keys(map||{}).reduce(function(a,k){return a+n(map[k])},0)}
+function sorted(map){return Object.keys(map||{}).map(function(k){return[k,n(map[k])]}).sort(function(a,b){return b[1]-a[1]})}
+function barRows(rows,total,labelFn,attr){
+ if(!rows.length)return '<p class="small">No data yet for this period.</p>';
+ return rows.map(function(r){
+  var p=pct(r[1],total);
+  return '<button type="button" class="an-row" '+(attr?attr+'="'+esc(r[0])+'"':'')+'><span class="an-row-label">'+esc(labelFn?labelFn(r[0]):r[0])+'</span><span class="an-row-bar"><i style="width:'+Math.max(p,r[1]?2:0)+'%"></i></span><b>'+fmt(r[1])+'</b><span class="small">'+p+'%</span><span aria-hidden="true">›</span></button>';
+ }).join('');
+}
+function sourceLabel(s){return SOURCE_LABELS[s]||s}
+function pageLabel(p){return PAGE_LABELS[p]||p}
+function avgDuration(kind,key){
+ var d=data.duration||{},sec=0,cnt=0;
+ if(kind==='source'){sec=n((d.secondsBySource||{})[key]);cnt=n((d.countBySource||{})[key])}
+ else if(kind==='page'){sec=n((d.secondsByPage||{})[key]);cnt=n((d.countByPage||{})[key])}
+ else{sec=n(data.core.durationSeconds);cnt=n(data.core.durationCount)}
+ if(!cnt)return '—';
+ var avg=Math.round(sec/cnt);
+ return avg<60?avg+'s':Math.floor(avg/60)+'m '+String(avg%60).padStart(2,'0')+'s';
+}
+function renderSources(){
+ var tbody=document.getElementById('sourceRowsV2');if(!tbody)return;
+ var total=totalMap(data.source);
+ var keys={};CORE_SOURCES.forEach(function(s){keys[s]=1});
+ Object.keys(data.source||{}).forEach(function(s){keys[s]=1});
+ var rows=Object.keys(keys).map(function(s){return[s,n(data.source[s])]}).sort(function(a,b){return b[1]-a[1]});
+ tbody.innerHTML=rows.map(function(r){
+  var s=r[0],p=pct(r[1],total);
+  return '<tr class="an-tap" tabindex="0" role="button" data-source-detail="'+esc(s)+'" aria-label="Details for '+esc(sourceLabel(s))+'"><td><b>'+esc(sourceLabel(s))+'</b><div class="bar"><i style="width:'+Math.max(p,r[1]?2:0)+'%"></i></div></td><td>'+fmt(r[1])+'</td><td>'+(data.landing&&data.landing[s]!=null?fmt(data.landing[s]):'—')+'</td><td>'+avgDuration('source',s)+'</td><td>'+p+'% ›</td></tr>';
+ }).join('');
+ var st=document.getElementById('analyticsStatus');
+ if(st)st.textContent=(dataMode==='backend'?'Detailed aggregate analytics loaded':'Counter fallback loaded — detailed city/campaign/date cross-tabs start when Analytics.gs is deployed and admin token is saved')+' · '+fmt(total)+' attributed page views · '+periodLabel()+'. Tap any source for pages, dates, busy hours, states, campaigns and duration.';
+}
+function periodLabel(){return period==='month'?'this month':period==='year'?'this year':'last 13 months / all tracked'}
+function renderPageButtons(){
+ var el=document.getElementById('pageDetailList');if(!el)return;
+ var vals=[['calculator',counts.calc],['home',counts.home],['dashboard',counts.dash],['cars',counts.cars],['list',counts.list],['signup',counts.signup||0],['customer',counts.customer||0],['dealer',counts.dealer||0]];
+ var total=vals.reduce(function(a,r){return a+n(r[1])},0);
+ el.innerHTML=barRows(vals,total,pageLabel,'data-page-detail');
+}
+function renderDateHour(){
+ var dateEl=document.getElementById('dateRows'),hourEl=document.getElementById('hourRows'),weekEl=document.getElementById('weekdayRows');
+ if(dateEl){
+  var rows=sorted(data.date).slice(0,14);
+  dateEl.innerHTML=barRows(rows,totalMap(data.date),function(d){var x=new Date(d+'T12:00:00');return isNaN(x)?d:x.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'})},'data-date-detail');
+ }
+ if(hourEl){
+  var map=(data.hour&&data.hour[hourMode])||{},rows2=[],total=totalMap(map);
+  for(var h=0;h<24;h++)rows2.push([String(h),n(map[String(h)])]);
+  hourEl.innerHTML='<div class="an-hours">'+rows2.map(function(r){
+   var p=total?Math.round(r[1]/Math.max.apply(null,rows2.map(function(x){return x[1]}).concat([1]))*100):0;
+   var label=(Number(r[0])%12||12)+(Number(r[0])<12?' AM':' PM');
+   return '<button type="button" class="an-hour" data-hour-detail="'+r[0]+'" title="'+label+': '+fmt(r[1])+' visits"><span class="an-hour-bar"><i style="height:'+Math.max(p,r[1]?4:0)+'%"></i></span><b>'+fmt(r[1])+'</b><span>'+label.replace(' ','<br>')+'</span></button>';
+  }).join('')+'</div><p class="small">Busy hours use '+(hourMode==='local'?'each visitor’s local time':'Pacific time')+'. Tap an hour for source details.</p>';
+ }
+ if(weekEl){
+  var names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],rows3=[];
+  for(var i=0;i<7;i++)rows3.push([String(i),n((data.weekday||{})[String(i)])]);
+  weekEl.innerHTML=barRows(rows3,totalMap(data.weekday),function(k){return names[Number(k)]},'data-weekday-detail');
+ }
+}
+function renderDuration(){
+ var el=document.getElementById('durationSummary');if(!el)return;
+ var buckets=['under-10s','10-30s','30-60s','1-3m','3-10m','10m-plus'];
+ var labels={'under-10s':'Under 10 sec','10-30s':'10–30 sec','30-60s':'30–60 sec','1-3m':'1–3 min','3-10m':'3–10 min','10m-plus':'10+ min'};
+ var map=(data.duration&&data.duration.buckets)||{};
+ var rows=buckets.map(function(b){return[b,n(map[b])]});
+ el.innerHTML='<div class="kpis"><div class="kpi" data-duration-detail="all"><div class="label">Average visible time</div><b>'+avgDuration()+'</b><div class="note">per measured page view ›</div></div>'+
+ '<div class="kpi" data-duration-detail="engaged"><div class="label">Engaged 30+ sec</div><b>'+fmt(data.core.engaged30)+'</b><div class="note">'+pct(data.core.engaged30,data.core.durationCount)+'% of measured views ›</div></div>'+
+ '<div class="kpi" data-duration-detail="measured"><div class="label">Measured views</div><b>'+fmt(data.core.durationCount)+'</b><div class="note">duration recorded on exit ›</div></div></div>'+
+ barRows(rows,totalMap(map),function(b){return labels[b]},'data-duration-bucket');
+}
+function heatColor(v,max){
+ if(!v)return '#eef1f3';
+ var t=Math.sqrt(v/Math.max(max,1));
+ var light=88-Math.round(t*48);
+ return 'hsl(138,55%,'+light+'%)';
+}
+function renderGeo(){
+ var mapEl=document.getElementById('stateHeatMap');if(!mapEl)return;
+ var states=(data.geo&&data.geo.state)||{};
+ var max=Math.max.apply(null,Object.keys(STATE_NAMES).map(function(s){return n(states[s])}).concat([1]));
+ mapEl.innerHTML=Object.keys(TILE).map(function(s){
+  var v=n(states[s]),pos=TILE[s];
+  return '<button type="button" class="an-tile" data-state-detail="'+s+'" style="grid-column:'+(pos[0]+1)+';grid-row:'+(pos[1]+1)+';background:'+heatColor(v,max)+';color:'+(v/max>.55?'#fff':'#17351f')+'" aria-label="'+esc(STATE_NAMES[s])+': '+fmt(v)+' visits"><b>'+s+'</b><span>'+fmt(v)+'</span></button>';
+ }).join('');
+ var regionEl=document.getElementById('regionRows');
+ if(regionEl)regionEl.innerHTML=barRows(sorted((data.geo&&data.geo.region)||{}),totalMap((data.geo&&data.geo.region)||{}),null,'data-region-detail');
+ var stateEl=document.getElementById('stateRows');
+ if(stateEl){
+  var rows=sorted(states).filter(function(r){return STATE_NAMES[r[0]]}).slice(0,20);
+  stateEl.innerHTML=barRows(rows,totalMap(states),function(s){return STATE_NAMES[s]+' ('+s+')'},'data-state-detail')+
+   '<p class="small">Unknown: '+fmt(states.__unknown__)+' · Outside US: '+fmt(states.__outside_us__)+' · City/state is approximate IP-based, not GPS.</p>';
+ }
+ var cityEl=document.getElementById('cityRows');
+ if(cityEl){
+  var cities=(data.geo&&data.geo.cityState)||{};
+  cityEl.innerHTML=barRows(sorted(cities).slice(0,25),totalMap(cities),function(c){return c==='__small__'?'Other cities (counts under 3 grouped)':c},'data-city-detail')+
+   '<p class="small">Privacy aggregate: cities under 3 visits are grouped. No IP address or precise location is stored.</p>';
+ }
+}
+function renderCampaigns(){
+ var campEl=document.getElementById('campaignRows'),medEl=document.getElementById('mediumRows'),refEl=document.getElementById('referrerRows');
+ if(campEl){
+  var map=(data.campaign&&data.campaign.campaign)||{};
+  campEl.innerHTML=barRows(sorted(map).slice(0,25),totalMap(map),null,'data-campaign-detail');
+ }
+ if(medEl)medEl.innerHTML=barRows(sorted(data.medium),totalMap(data.medium),null,'data-medium-detail');
+ if(refEl)refEl.innerHTML=barRows(sorted(data.referrer).slice(0,25),totalMap(data.referrer),function(h){return h==='__small__'?'Other sites (counts under 3 grouped)':h},'data-referrer-detail');
+}
+function renderAll(){renderSources();renderPageButtons();renderDateHour();renderDuration();renderGeo();renderCampaigns()}
+async function loadFallbackSources(sources){
+ var m=monthKey(),keySuffix=period==='month'?m:'all';
+ var vals=await Promise.all(sources.map(function(s){return perf('a2-s-'+s+'-'+keySuffix)}));
+ sources.forEach(function(s,i){data.source[s]=vals[i]});
+ if(period==='month'){
+  var land=await Promise.all(sources.map(function(s){return perf('a2-l-'+s+'-'+m)}));
+  sources.forEach(function(s,i){data.landing[s]=land[i]});
+ }
+ renderSources();
+}
+window.loadPerf=async function(){
+ var d=new Date(),y=d.getFullYear(),m=monthKey(d);
+ document.getElementById('monthLabel').textContent=d.toLocaleString(undefined,{month:'long',year:'numeric'})+' visits';
+ document.getElementById('yearLabel').textContent=y+' visits';
+ var vals=await Promise.all([perf('home-'+m),perf('calc-'+m),perf('home-'+y),perf('calc-'+y),perf('cars-'+m),perf('list-'+m),perf('cars-'+y),perf('list-'+y)]);
+ document.getElementById('monthVisits').textContent=vals[0]+vals[1]+vals[4]+vals[5];
+ document.getElementById('monthSplit').textContent='Homepage '+vals[0]+' · Calculator '+vals[1]+' · Cars '+vals[4]+' · List car '+vals[5]+' · tap for sources';
+ document.getElementById('yearVisits').textContent=vals[2]+vals[3]+vals[6]+vals[7];
+ document.getElementById('yearSplit').textContent='Homepage '+vals[2]+' · Calculator '+vals[3]+' · Cars '+vals[6]+' · List car '+vals[7]+' · tap for sources';
+ if(dataMode!=='backend')await loadFallbackSources(CORE_SOURCES);
+ renderAll();
+};
+window.loadDetailedAnalytics=async function(token){
+ token=token||(document.getElementById('adminTokenInput')||{}).value||'';
+ try{if(!token)token=localStorage.getItem('jb-admin-token')||''}catch(e){}
+ if(!token)return false;
+ try{
+  var r=await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'analyticsStats',adminToken:token,token:token,range:period,month:monthKey()})});
+  var j=await r.json();
+  if(!j.ok||!j.data)throw new Error(j.error||'analytics unavailable');
+  var fresh=emptyData();
+  Object.keys(fresh).forEach(function(k){if(j.data[k])fresh[k]=j.data[k]});
+  fresh.landing={};
+  // Landing total is in core; per-source landing is counter fallback.
+  data=fresh;dataMode='backend';
+  if(period==='month'){try{var landVals=await Promise.all(CORE_SOURCES.map(function(s){return perf('a2-l-'+s+'-'+monthKey())}));CORE_SOURCES.forEach(function(s,i){data.landing[s]=landVals[i]})}catch(e){}}
+  renderAll();return true;
+ }catch(e){
+  var st=document.getElementById('analyticsStatus');
+  if(st)st.textContent='Detailed analytics backend not loaded yet — showing counter fallback. Deploy Analytics.gs + dispatch, then Save token & load data.';
+  return false;
+ }
+};
+function crossRows(map,prefix,labelFn,attr){
+ var rows=[];
+ Object.keys(map||{}).forEach(function(k){
+  var parts=k.split('|');
+  if(parts[0]===prefix)rows.push([parts.slice(1).join('|'),n(map[k])]);
+ });
+ rows.sort(function(a,b){return b[1]-a[1]});
+ return barRows(rows,rows.reduce(function(a,r){return a+r[1]},0),labelFn,attr);
+}
+function crossRowsBySuffix(map,suffix,labelFn,attr){
+ var rows=[];
+ Object.keys(map||{}).forEach(function(k){
+  var parts=k.split('|');
+  if(parts.slice(1).join('|')===suffix)rows.push([parts[0],n(map[k])]);
+ });
+ rows.sort(function(a,b){return b[1]-a[1]});
+ return barRows(rows,rows.reduce(function(a,r){return a+r[1]},0),labelFn,attr);
+}
+function showDetail(title,html){
+ document.getElementById('detailBody').innerHTML='<h2>'+esc(title)+'</h2>'+html;
+ document.getElementById('detailView').style.display='block';
+ document.getElementById('detailView').scrollTop=0;
+}
+function taggedLink(source,page){
+ var dest=page==='home'?'https://jelliibeanapp.github.io/':'https://jelliibeanapp.github.io/'+page+'.html';
+ var medium=['facebook','instagram','tiktok','snapchat','x','youtube','linkedin','pinterest','reddit','nextdoor'].indexOf(source)>=0?'social':source==='google'||source==='bing'?'organic':source;
+ return dest+'?utm_source='+encodeURIComponent(source)+'&utm_medium='+encodeURIComponent(medium)+'&utm_campaign=launch';
+}
+async function sourceDetail(source){
+ var total=n(data.source[source]);
+ var html='<p><b>'+fmt(total)+' page views</b> · '+pct(total,totalMap(data.source))+'% of attributed traffic · '+periodLabel()+'<br>Landings/sessions: '+(data.landing[source]!=null?fmt(data.landing[source]):'—')+' · Avg visible time: '+avgDuration('source',source)+'</p>';
+ html+='<h3>Pages they visited</h3><div id="detailPages">'+crossRows(data.crossSourcePage,source,pageLabel,'data-page-detail')+'</div>';
+ html+='<h3>Dates</h3>'+crossRows(data.crossSourceDate,source,null,'data-date-detail');
+ html+='<h3>Busy hours (visitor local)</h3>'+crossRows(data.crossSourceHour,source,function(h){return (Number(h)%12||12)+(Number(h)<12?' AM':' PM')},'data-hour-detail');
+ html+='<h3>States</h3>'+crossRows(data.crossSourceGeo,source,function(s){return STATE_NAMES[s]?STATE_NAMES[s]+' ('+s+')':s},'data-state-detail');
+ html+='<h3>Campaigns</h3>'+crossRows(data.campaign&&data.campaign.sourceCampaign,source,null,'data-campaign-detail');
+ html+='<h3>Medium</h3>'+crossRows(data.campaign&&data.campaign.sourceMedium,source,null,'data-medium-detail');
+ html+='<h3>Duration</h3>'+crossRows(data.duration&&data.duration.bySourceBucket,source,null,'data-duration-bucket');
+ html+='<h3>Advertise with a tagged link</h3><p class="small">Use a different campaign name for each post/ad so Admin can separate them exactly.</p><input id="detailTaggedLink" readonly value="'+esc(taggedLink(source,'home'))+'"><button type="button" id="copyTaggedLink">Copy tagged link</button>';
+ if(dataMode!=='backend')html+='<p class="small">Fallback mode: page breakdown loads from counters; date/hour/state/campaign cross-tabs need Analytics.gs deployed.</p>';
+ showDetail(sourceLabel(source)+' traffic',html);
+ var copy=document.getElementById('copyTaggedLink');
+ if(copy)copy.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('detailTaggedLink').value);copy.textContent='Copied ✓'};
+ if(dataMode!=='backend'){
+  var m=monthKey(),vals=await Promise.all(PAGES.map(function(p){return perf('a2-p-'+p+'-s-'+source+'-'+m)}));
+  var rows=PAGES.map(function(p,i){return[p,vals[i]]}).filter(function(r){return r[1]>0}).sort(function(a,b){return b[1]-a[1]});
+  var el=document.getElementById('detailPages');
+  if(el)el.innerHTML=barRows(rows,rows.reduce(function(a,r){return a+r[1]},0),pageLabel,'data-page-detail');
+ }
+}
+async function pageDetail(page){
+ var total=n(data.page[page])||n(counts[page==='home'?'home':page==='calculator'?'calc':page==='dashboard'?'dash':page==='cars'?'cars':page==='list'?'list':page]);
+ var html='<p><b>'+fmt(total)+' visits</b> · Avg visible time: '+avgDuration('page',page)+' · '+periodLabel()+'</p>';
+ html+='<h3>Where visitors came from</h3><div id="detailSources">'+crossRowsBySuffix(data.crossSourcePage,page,sourceLabel,'data-source-detail')+'</div>';
+ html+='<h3>Duration on this page</h3>'+crossRows(data.duration&&data.duration.byPageBucket,page,null,'data-duration-bucket');
+ if(page==='calculator')html+='<p class="small">First-time calculator users: '+fmt(counts.uniq)+' total. Source detail for first-time users loads below in fallback mode.</p><div id="detailUniq"></div>';
+ showDetail(pageLabel(page)+' details',html);
+ if(dataMode!=='backend'){
+  var m=monthKey(),vals=await Promise.all(CORE_SOURCES.map(function(s){return perf('a2-p-'+page+'-s-'+s+'-'+m)}));
+  var rows=CORE_SOURCES.map(function(s,i){return[s,vals[i]]}).filter(function(r){return r[1]>0}).sort(function(a,b){return b[1]-a[1]});
+  var el=document.getElementById('detailSources');
+  if(el)el.innerHTML=barRows(rows,rows.reduce(function(a,r){return a+r[1]},0),sourceLabel,'data-source-detail');
+  if(page==='calculator'){
+   var uv=await Promise.all(CORE_SOURCES.map(function(s){return perf('a2-uniq-s-'+s+'-'+m)}));
+   var urows=CORE_SOURCES.map(function(s,i){return[s,uv[i]]}).filter(function(r){return r[1]>0}).sort(function(a,b){return b[1]-a[1]});
+   var uel=document.getElementById('detailUniq');
+   if(uel)uel.innerHTML='<h3>First-time users by source</h3>'+barRows(urows,urows.reduce(function(a,r){return a+r[1]},0),sourceLabel,'data-source-detail');
+  }
+ }
+}
+function stateDetail(state){
+ var total=n((data.geo.state||{})[state]);
+ var cities=sorted((data.geo.cityState||{})).filter(function(r){return r[0].endsWith(', '+state)});
+ var html='<p><b>'+fmt(total)+' visits</b> · '+pct(total,totalMap(data.geo.state))+'% of located traffic · Region: '+esc(REGIONS[state]||'Unknown')+'</p>';
+ html+='<h3>Cities in '+esc(STATE_NAMES[state]||state)+'</h3>'+barRows(cities,cities.reduce(function(a,r){return a+r[1]},0),null,'data-city-detail');
+ html+='<h3>Traffic sources</h3>'+crossRowsBySuffix(data.crossSourceGeo,state,sourceLabel,'data-source-detail');
+ html+='<p class="small">Approximate IP-based city/state aggregate. Cities under 3 visits are grouped for privacy.</p>';
+ showDetail((STATE_NAMES[state]||state)+' ('+state+')',html);
+}
+function simpleDetail(title,total,extra){
+ showDetail(title,'<p><b>'+fmt(total)+' visits</b> · '+periodLabel()+'</p>'+(extra||''));
+}
+document.addEventListener('click',function(ev){
+ var t;
+ if(t=ev.target.closest('[data-source-detail]')){sourceDetail(t.getAttribute('data-source-detail'));return}
+ if(t=ev.target.closest('[data-page-detail]')){pageDetail(t.getAttribute('data-page-detail'));return}
+ if(t=ev.target.closest('[data-state-detail]')){stateDetail(t.getAttribute('data-state-detail'));return}
+ if(t=ev.target.closest('[data-city-detail]')){
+  var city=t.getAttribute('data-city-detail'),st=city.split(', ').pop();
+  simpleDetail(city,n((data.geo.cityState||{})[city]),STATE_NAMES[st]?'<button type="button" data-state-detail="'+esc(st)+'">See all '+esc(STATE_NAMES[st])+' details ›</button>':'<p class="small">Small city counts are grouped for privacy.</p>');return;
+ }
+ if(t=ev.target.closest('[data-date-detail]')){
+  var d=t.getAttribute('data-date-detail');
+  simpleDetail(d,n(data.date[d]),'<h3>Sources that day</h3>'+crossRowsBySuffix(data.crossSourceDate,d,sourceLabel,'data-source-detail'));return;
+ }
+ if(t=ev.target.closest('[data-hour-detail]')){
+  var h=t.getAttribute('data-hour-detail'),label=(Number(h)%12||12)+(Number(h)<12?' AM':' PM');
+  simpleDetail(label+' busy hour',n(((data.hour||{})[hourMode]||{})[h]),'<h3>Sources at this hour</h3>'+crossRowsBySuffix(data.crossSourceHour,h,sourceLabel,'data-source-detail'));return;
+ }
+ if(t=ev.target.closest('[data-weekday-detail]')){
+  var names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],w=t.getAttribute('data-weekday-detail');
+  simpleDetail(names[Number(w)],n((data.weekday||{})[w]));return;
+ }
+ if(t=ev.target.closest('[data-region-detail]')){
+  var region=t.getAttribute('data-region-detail');
+  var rows=Object.keys(STATE_NAMES).filter(function(s){return REGIONS[s]===region}).map(function(s){return[s,n((data.geo.state||{})[s])]}).sort(function(a,b){return b[1]-a[1]});
+  simpleDetail(region+' region',n((data.geo.region||{})[region]),barRows(rows,rows.reduce(function(a,r){return a+r[1]},0),function(s){return STATE_NAMES[s]+' ('+s+')'},'data-state-detail'));return;
+ }
+ if(t=ev.target.closest('[data-campaign-detail]')){
+  var c=t.getAttribute('data-campaign-detail');
+  simpleDetail('Campaign: '+c,n(((data.campaign||{}).campaign||{})[c]),'<h3>Sources</h3>'+crossRowsBySuffix((data.campaign||{}).sourceCampaign,c,sourceLabel,'data-source-detail'));return;
+ }
+ if(t=ev.target.closest('[data-medium-detail]')){
+  var med=t.getAttribute('data-medium-detail');
+  simpleDetail('Medium: '+med,n((data.medium||{})[med]),'<h3>Sources</h3>'+crossRowsBySuffix((data.campaign||{}).sourceMedium,med,sourceLabel,'data-source-detail'));return;
+ }
+ if(t=ev.target.closest('[data-referrer-detail]')){
+  var host=t.getAttribute('data-referrer-detail');
+  simpleDetail(host,n((data.referrer||{})[host]),'<p class="small">Referring website host only — no page path or query stored.</p>');return;
+ }
+ if(t=ev.target.closest('[data-duration-detail],[data-duration-bucket]')){
+  showDetail('Visit duration','<p>Average visible time: <b>'+avgDuration()+'</b><br>Measured views: '+fmt(data.core.durationCount)+'<br>Engaged 30+ seconds: '+fmt(data.core.engaged30)+' ('+pct(data.core.engaged30,data.core.durationCount)+'%)</p><h3>By page</h3>'+barRows(sorted((data.duration||{}).countByPage),totalMap((data.duration||{}).countByPage),pageLabel,'data-page-detail')+'<h3>By source</h3>'+barRows(sorted((data.duration||{}).countBySource),totalMap((data.duration||{}).countBySource),sourceLabel,'data-source-detail'));return;
+ }
+});
+document.addEventListener('keydown',function(ev){
+ if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches&&ev.target.matches('[data-source-detail],[data-page-detail],[data-state-detail]')){
+  ev.preventDefault();ev.target.click();
+ }
+});
+function bind(id,fn){var el=document.getElementById(id);if(el)el.addEventListener('click',fn)}
+document.querySelectorAll('[data-analytics-period]').forEach(function(btn){
+ btn.addEventListener('click',async function(){
+  period=btn.getAttribute('data-analytics-period');
+  document.querySelectorAll('[data-analytics-period]').forEach(function(b){b.classList.toggle('on',b===btn)});
+  if(!(await loadDetailedAnalytics())){data=emptyData();dataMode='fallback';await loadFallbackSources(CORE_SOURCES);renderAll()}
+ });
+});
+bind('showAllSources',async function(){
+ this.disabled=true;this.textContent='Loading all sources…';
+ if(dataMode!=='backend')await loadFallbackSources(ALL_SOURCES);
+ this.textContent='All sources shown ✓';renderSources();
+});
+bind('refreshAnalytics',async function(){
+ cache={};
+ if(!(await loadDetailedAnalytics())){data=emptyData();dataMode='fallback';await loadPerf()}
+});
+bind('loadDateHourFallback',async function(){
+ this.disabled=true;this.textContent='Loading dates + hours…';
+ var m=monthKey(),dates=[];
+ for(var i=13;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);dates.push(dateKey(d))}
+ var dv=await Promise.all(dates.map(function(d){return perf('a2-d-'+d)}));
+ dates.forEach(function(d,i){data.date[d]=dv[i]});
+ var hv=await Promise.all(Array.from({length:24},function(_,h){return perf('a2-h-'+String(h).padStart(2,'0')+'-'+m)}));
+ hv.forEach(function(v,h){data.hour.local[String(h)]=v});
+ var wv=await Promise.all(Array.from({length:7},function(_,w){return perf('a2-w-'+w+'-'+m)}));
+ wv.forEach(function(v,w){data.weekday[String(w)]=v});
+ this.textContent='Dates + hours loaded ✓';renderDateHour();
+});
+bind('loadGeoFallback',async function(){
+ this.disabled=true;this.textContent='Loading states + cities…';
+ var m=monthKey(),states=Object.keys(STATE_NAMES);
+ var sv=await Promise.all(states.map(function(s){return perf('a2-st-'+s+'-'+m)}));
+ states.forEach(function(s,i){data.geo.state[s]=sv[i]});
+ data.geo.state.__unknown__=await perf('a2-st-unknown-'+m);
+ data.geo.state.__outside_us__=await perf('a2-st-outside-us-'+m);
+ var regions=['west','midwest','south','northeast','unknown','outside-us'];
+ var rv=await Promise.all(regions.map(function(r){return perf('a2-rg-'+r+'-'+m)}));
+ regions.forEach(function(r,i){data.geo.region[r.replace('-',' ').replace(/\b\w/g,function(c){return c.toUpperCase()})]=rv[i]});
+ var cv=await Promise.all(METROS.map(function(c){return perf('a2-city-'+c+'-'+m)}));
+ METROS.forEach(function(c,i){if(cv[i])data.geo.cityState[c.replace(/-/g,' ').replace(/\b\w/g,function(x){return x.toUpperCase()})]=cv[i]});
+ this.textContent='States + cities loaded ✓';renderGeo();
+});
+bind('loadDurationFallback',async function(){
+ this.disabled=true;this.textContent='Loading duration…';
+ var m=monthKey(),buckets=['under-10s','10-30s','30-60s','1-3m','3-10m','10m-plus'];
+ var vals=await Promise.all(buckets.map(function(b){return perf('a2-dur-'+b+'-'+m)}));
+ var midpoints={'under-10s':5,'10-30s':20,'30-60s':45,'1-3m':120,'3-10m':390,'10m-plus':720};
+ data.core.durationCount=0;data.core.durationSeconds=0;data.core.engaged30=0;
+ buckets.forEach(function(b,i){data.duration.buckets[b]=vals[i];data.core.durationCount+=vals[i];data.core.durationSeconds+=vals[i]*midpoints[b];if(i>=2)data.core.engaged30+=vals[i]});
+ this.textContent='Duration loaded ✓ (average estimated from buckets in fallback mode)';renderDuration();
+});
+bind('loadLegacySources',async function(){
+ this.disabled=true;this.textContent='Loading legacy…';
+ var d=new Date(),m=monthKey(d),y=d.getFullYear();
+ var sources=[['fb-group','Facebook group'],['fb-page','Facebook Page'],['facebook','Facebook (auto)'],['google','Google'],['dealer-monday','Dealer Monday'],['share','Share / text'],['calculator-share','Calculator share'],['direct','Direct / QR / other']];
+ var rows=await Promise.all(sources.map(async function(s){return[s[1],await perf('src-'+s[0]+'-'+m),await perf('src-'+s[0]+'-'+y)]}));
+ var total=rows.reduce(function(a,r){return a+r[1]},0);
+ document.getElementById('sourceRows').innerHTML=rows.map(function(r){var p=pct(r[1],total);return '<tr><td>'+esc(r[0])+'</td><td>'+fmt(r[1])+'</td><td>'+fmt(r[2])+'</td><td>'+p+'%</td></tr>'}).join('');
+ this.textContent='Legacy loaded ✓';
+});
+bind('loadMonthTable',async function(){
+ this.disabled=true;this.textContent='Loading 12 months…';
+ var d=new Date(),rows=[];
+ for(var i=0;i<12;i++){
+  var dd=new Date(d.getFullYear(),d.getMonth()-i,1),k=monthKey(dd);
+  var vals=await Promise.all([perf('home-'+k),perf('calc-'+k),perf('cars-'+k),perf('list-'+k)]);
+  rows.push('<tr><td>'+dd.toLocaleString(undefined,{month:'long',year:'numeric'})+'</td><td>'+vals[0]+'</td><td>'+vals[1]+'</td><td>'+vals[2]+'</td><td>'+vals[3]+'</td><td><b>'+(vals[0]+vals[1]+vals[2]+vals[3])+'</b></td></tr>');
+ }
+ document.getElementById('monthRows').innerHTML=rows.join('');
+ this.textContent='12-month table loaded ✓';
+});
+document.querySelectorAll('[data-hour-mode]').forEach(function(btn){
+ btn.addEventListener('click',function(){
+  hourMode=btn.getAttribute('data-hour-mode');
+  document.querySelectorAll('[data-hour-mode]').forEach(function(b){b.classList.toggle('on',b===btn)});
+  renderDateHour();
+ });
+});
+function slug(v){return String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').substring(0,64)}
+function buildLink(){
+ var dest=document.getElementById('linkDest').value;
+ var source=slug(document.getElementById('linkSource').value)||'facebook';
+ var medium=slug(document.getElementById('linkMedium').value)||'social';
+ var campaign=slug(document.getElementById('linkCampaign').value)||'launch';
+ var content=slug(document.getElementById('linkContent').value);
+ var url='https://jelliibeanapp.github.io/'+(dest==='home'?'':dest+'.html')+'?utm_source='+encodeURIComponent(source)+'&utm_medium='+encodeURIComponent(medium)+'&utm_campaign='+encodeURIComponent(campaign)+(content?'&utm_content='+encodeURIComponent(content):'');
+ document.getElementById('builtLink').value=url;
+ try{
+  var reg=JSON.parse(localStorage.getItem('jb-campaign-registry')||'[]');
+  if(reg.indexOf(campaign)<0){reg.push(campaign);localStorage.setItem('jb-campaign-registry',JSON.stringify(reg.slice(-50)))}
+ }catch(e){}
+ return url;
+}
+['linkDest','linkSource','linkMedium','linkCampaign','linkContent'].forEach(function(id){
+ var el=document.getElementById(id);if(el){el.addEventListener('input',buildLink);el.addEventListener('change',buildLink)}
+});
+bind('copyBuiltLink',function(){
+ var url=buildLink();
+ if(navigator.clipboard)navigator.clipboard.writeText(url);
+ this.textContent='Copied ✓';
+});
+if(document.getElementById('builtLink'))buildLink();
+renderAll();
+})();
+</script>
+<script src="dealer-autocomplete.js"></script><script>if(window.JBDealerAutocomplete){JBDealerAutocomplete.attach(document.getElementById("impDealer"),{api:ADMIN_API,fields:{name:"impDealer",address:"impDealerAddress",city:"impDealerCity",state:"impState",zip:"impDealerZip",phone:"impPhone",email:"impDealerEmail"}});JBDealerAutocomplete.attach(document.getElementById("dpName"),{api:ADMIN_API,fields:{name:"dpName",address:"dpAddress",city:"dpCity",state:"dpState",zip:"dpZip",phone:"dpPhone",email:"dpEmail"}});/* Quote dealer boxes are rendered per lead card: attach as they appear. */new MutationObserver(function(){document.querySelectorAll('[data-q="dealer"]').forEach(function(el){JBDealerAutocomplete.attach(el,{api:ADMIN_API,fields:{name:el},onSelect:function(e){var card=el.closest("[data-lead-card]");if(!card)return;var appt=card.querySelector('[data-q="apptAddress"]');var addr=[e.name,e.address,([e.city,e.state].filter(Boolean).join(", ")+(e.zip?" "+e.zip:""))].filter(Boolean).join(", ");if(appt&&addr)appt.value=addr;}});});}).observe(document.body,{childList:true,subtree:true});}</script></body></html>

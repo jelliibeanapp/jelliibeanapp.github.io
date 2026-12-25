@@ -4,6 +4,14 @@
 // self-registers at dealer.html (Register button) -> account is
 // created STATUS=Pending and CANNOT log in until Legend approves it
 // in Admin (Pending -> Active, approval email sent automatically).
+// INTERNAL OFFER (Dec 24, 2026 — DO NOT PUBLISH cap/price): first
+// 200 approved dealerships get Dealer CRM free for 12 months from
+// APPROVAL (pending time never burns it), then $9.99/month including
+// inventory tools if they choose to continue. Dealer 201+ starts at
+// $9.99/month. Public copy says only "free first year" and that paid
+// details are emailed before billing. No card, no auto-charge.
+// Public listings/leads/Watermelon integration stay separate unless
+// a signed agreement expressly includes them.
 // Legend can also create an account in Admin directly. Either way
 // the dealer logs in at dealer.html with
 // email + password and sees ONLY the lead queue Legend assigned to
@@ -49,8 +57,21 @@
 // NEW table "DEALER ACCOUNTS": DEALER NAME (primary text), EMAIL,
 // CONTACT NAME, PHONE, ADDRESS, CITY, STATE, ZIP, PASSWORD HASH
 // (long text), PASSWORD SALT, STATUS [Active,Pending,Disabled],
-// PLAN, LAST LOGIN AT [datetime], CREATED AT [datetime],
-// UPDATED AT [datetime], NOTES (long text).
+// PLAN, FOUNDER DEALER NUMBER [number], APPROVED AT [datetime],
+// FREE YEAR STARTS AT [datetime], FREE YEAR ENDS AT [datetime],
+// BILLING STARTS AT [datetime],
+// BILLING STATUS [Pending approval,Free year,Payment due,Paid,Past due,Cancelled,Waived],
+// PUBLIC DIRECTORY CONSENT (checkbox), PUBLIC PHONE, PUBLIC EMAIL,
+// PUBLIC WEBSITE (text) — phone/email/website publish in dealer
+// autocomplete ONLY when consent is checked; name/address/city/state/ZIP
+// publish for every Active dealer. Login EMAIL is never published
+// unless consent is checked and PUBLIC EMAIL is blank.
+// PAID PLAN PRICE [number], LAST LOGIN AT [datetime],
+// CREATED AT [datetime], UPDATED AT [datetime], NOTES (long text).
+// Billing writes fall back to core fields if Airtable fields are not
+// created yet, so registration/approval never break; Admin warns
+// billingSaved=false and founder slots must not be trusted until the
+// fields exist.
 // Add to EACH of CUSTOMER LEADS / CAR REFERRALS / FINANCE LEADS:
 // ASSIGNED DEALER ID, ASSIGNED DEALER NAME (single line text),
 // ASSIGNED AT [datetime], DEALER STATUS
@@ -69,6 +90,95 @@ function dealerAccountsTable_() {
 
 var DEALER_SESSION_HOURS = 12;
 var DEALER_HASH_ROUNDS = 2000;
+// INTERNAL ONLY: never render these two numbers on public pages.
+var DEALER_FREE_YEAR_LIMIT = 200;
+var DEALER_FREE_YEAR_MONTHS = 12;
+var DEALER_PAID_MONTHLY_PRICE = 9.99;
+var DEALER_BILLING_FIELDS = ['FOUNDER DEALER NUMBER', 'APPROVED AT',
+  'FREE YEAR STARTS AT', 'FREE YEAR ENDS AT', 'BILLING STARTS AT',
+  'BILLING STATUS', 'PAID PLAN PRICE',
+  'PUBLIC DIRECTORY CONSENT', 'PUBLIC PHONE', 'PUBLIC EMAIL',
+  'PUBLIC WEBSITE'];
+
+function dealerAddMonthsIso_(iso, months) {
+  var d = new Date(iso || Date.now());
+  if (isNaN(d.getTime())) d = new Date();
+  var day = d.getUTCDate();
+  d.setUTCDate(1);
+  d.setUTCMonth(d.getUTCMonth() + Number(months || 0));
+  var lastDay = new Date(Date.UTC(d.getUTCFullYear(),
+    d.getUTCMonth() + 1, 0)).getUTCDate();
+  d.setUTCDate(Math.min(day, lastDay));
+  return d.toISOString();
+}
+function dealerDateLabel_(iso) {
+  var d = new Date(iso || '');
+  return isNaN(d.getTime()) ? '' :
+    Utilities.formatDate(d, 'America/Los_Angeles', 'MMM d, yyyy');
+}
+function dealerFounderCount_(excludeId) {
+  var count = 0, offset = '', pages = 0;
+  do {
+    var url = '/' + BASE_ID + '/' +
+      encodeURIComponent(dealerAccountsTable_()) + '?pageSize=100' +
+      (offset ? '&offset=' + encodeURIComponent(offset) : '');
+    var data = airtableGet(url);
+    (data.records || []).forEach(function (r) {
+      var f = r.fields || {};
+      if (r.id !== excludeId &&
+          (Number(f['FOUNDER DEALER NUMBER'] || 0) > 0 ||
+           f['FREE YEAR STARTS AT'])) count++;
+    });
+    offset = data.offset || '';
+    pages++;
+  } while (offset && pages < 20);
+  return count;
+}
+// Allocate the internal offer at first activation. Caller should hold
+// LockService lock across allocation + save when possible.
+function dealerBillingFieldsForActivation_(excludeId, startIso) {
+  var start = startIso || new Date().toISOString();
+  var claimed = dealerFounderCount_(excludeId);
+  if (claimed < DEALER_FREE_YEAR_LIMIT) {
+    var end = dealerAddMonthsIso_(start, DEALER_FREE_YEAR_MONTHS);
+    return { 'PLAN': 'Dealer CRM — Free first year',
+      'FOUNDER DEALER NUMBER': claimed + 1,
+      'APPROVED AT': start, 'FREE YEAR STARTS AT': start,
+      'FREE YEAR ENDS AT': end, 'BILLING STARTS AT': end,
+      'BILLING STATUS': 'Free year',
+      'PAID PLAN PRICE': DEALER_PAID_MONTHLY_PRICE };
+  }
+  return { 'PLAN': 'Dealer CRM',
+    'APPROVED AT': start, 'BILLING STARTS AT': start,
+    'BILLING STATUS': 'Payment due',
+    'PAID PLAN PRICE': DEALER_PAID_MONTHLY_PRICE };
+}
+function dealerStripBillingFields_(fields) {
+  var out = {};
+  Object.keys(fields || {}).forEach(function (k) {
+    if (DEALER_BILLING_FIELDS.indexOf(k) < 0) out[k] = fields[k];
+  });
+  return out;
+}
+function dealerSaveAccount_(id, fields) {
+  var table = encodeURIComponent(dealerAccountsTable_());
+  try {
+    var rec = id
+      ? airtablePatch('/' + BASE_ID + '/' + table + '/' + id,
+          { fields: fields, typecast: true })
+      : airtablePost('/' + BASE_ID + '/' + table,
+          { fields: fields, typecast: true });
+    return { record: rec, billingSaved: true };
+  } catch (e) {
+    var core = dealerStripBillingFields_(fields);
+    var rec2 = id
+      ? airtablePatch('/' + BASE_ID + '/' + table + '/' + id,
+          { fields: core, typecast: true })
+      : airtablePost('/' + BASE_ID + '/' + table,
+          { fields: core, typecast: true });
+    return { record: rec2, billingSaved: false };
+  }
+}
 
 // Salted iterated SHA-256. Plain passwords are never stored/returned.
 function dealerHash_(password, salt) {
@@ -89,15 +199,33 @@ function dealerByEmail_(email) {
       'LOWER({EMAIL})="' + email.replace(/"/g, '') + '"') + '&pageSize=1');
   return (data.records && data.records.length) ? data.records[0] : null;
 }
-function dealerPublic_(rec) {
+// includeInternal=true ONLY for Admin responses. Dealer-facing
+// login/queue responses omit founder number, future price, and notes.
+function dealerPublic_(rec, includeInternal) {
   var f = (rec && rec.fields) || {};
-  return { id: rec.id, dealerName: f['DEALER NAME'] || '',
+  var out = { id: rec.id, dealerName: f['DEALER NAME'] || '',
     email: f['EMAIL'] || '', contactName: f['CONTACT NAME'] || '',
     phone: f['PHONE'] || '', address: f['ADDRESS'] || '',
     city: f['CITY'] || '', state: f['STATE'] || '', zip: f['ZIP'] || '',
     status: f['STATUS'] || 'Pending', plan: f['PLAN'] || '',
-    notes: f['NOTES'] || '', lastLoginAt: f['LAST LOGIN AT'] || '',
+    approvedAt: f['APPROVED AT'] || '',
+    freeYearStartsAt: f['FREE YEAR STARTS AT'] || '',
+    freeYearEndsAt: f['FREE YEAR ENDS AT'] || '',
+    billingStartsAt: f['BILLING STARTS AT'] || '',
+    billingStatus: f['BILLING STATUS'] || '',
+    freeDaysRemaining: f['FREE YEAR ENDS AT']
+      ? Math.ceil((new Date(f['FREE YEAR ENDS AT']).getTime() -
+          Date.now()) / 86400000) : null,
+    lastLoginAt: f['LAST LOGIN AT'] || '',
     createdAt: f['CREATED AT'] || rec.createdTime || '' };
+  if (includeInternal) {
+    out.founderDealerNumber =
+      Number(f['FOUNDER DEALER NUMBER'] || 0) || null;
+    out.paidPlanPrice = f['PAID PLAN PRICE'] == null
+      ? DEALER_PAID_MONTHLY_PRICE : Number(f['PAID PLAN PRICE']);
+    out.notes = f['NOTES'] || '';
+  }
+  return out;
 }
 function dealerSession_(api) {
   var auth = dealerAuth_(api);
@@ -188,7 +316,8 @@ function dealerLogin(api) {
 // only). Pending accounts cannot log in, see no leads, and get no
 // CRM access. Legend approves in Admin (Pending -> Active), which
 // emails the dealer that they can log in. Registering charges
-// nothing; the corporate plan is confirmed at onboarding.
+// nothing and takes no card. Internal first-200 free-year allocation
+// happens at approval; public/email copy never shows cap or price.
 function dealerRegister(api) {
   api = api || {};
   if (api.website) { // honeypot: silently drop bots
@@ -203,16 +332,22 @@ function dealerRegister(api) {
   var state = clClean_(api.state, 2).toUpperCase();
   var zip = clClean_(api.zip, 5);
   var password = String(api.password || '');
+  // Easy register: only dealership, name, email, phone, password.
+  // Address/city/state/ZIP are optional now, added later at onboarding.
   if (!dealerName || !contactName || !email ||
-      phone.replace(/\D/g, '').length < 10 || !city ||
-      !/^[A-Z]{2}$/.test(state) || !/^\d{5}$/.test(zip)) {
-    return { ok: false, error: 'Fill dealership, your name, valid email, phone, city, 2-letter state and 5-digit ZIP.' };
+      phone.replace(/\D/g, '').length < 10) {
+    return { ok: false, error: 'Just fill dealership, your name, valid email and phone — address can wait.' };
+  }
+  if ((state && !/^[A-Z]{2}$/.test(state)) ||
+      (zip && !/^\d{5}$/.test(zip))) {
+    return { ok: false, error: 'State is 2 letters and ZIP is 5 digits — or leave them blank for now.' };
   }
   if (password.length < 8 || password.length > 128) {
     return { ok: false, error: 'Password needs at least 8 characters.' };
   }
-  if (String(api.confirmPassword || '') !== password) {
-    return { ok: false, error: 'Passwords do not match — type the same password twice.' };
+  // Confirm field removed from the easy form; only check if sent.
+  if (api.confirmPassword && String(api.confirmPassword) !== password) {
+    return { ok: false, error: 'Passwords do not match.' };
   }
   if (api.consent !== true) {
     return { ok: false, error: 'Agree to the Terms so we can review your registration.' };
@@ -243,9 +378,15 @@ function dealerRegister(api) {
   var salt = Utilities.getUuid();
   var now = new Date().toISOString();
   var notes = 'Self-registered ' + now + ' via dealer.html Register. ' +
-    'Terms consent: yes. Authorized-to-register confirmed by registrant.';
+    'Terms consent: yes. Authorized-to-register confirmed by registrant. ' +
+    'INTERNAL offer: first 200 approved free 12 months from approval, ' +
+    'then $9.99/month incl. inventory tools if they continue; dealer ' +
+    '201+ starts $9.99/month. Do not publish cap/price.';
   var msg = clClean_(api.notes, 1000);
   if (msg) notes += '\nRegistrant message: ' + msg;
+  if (!city && !state && !zip && !clClean_(api.address, 200)) {
+    notes += '\nAddress details: not provided at register — collect at onboarding.';
+  }
   var fields = {
     'DEALER NAME': dealerName, 'EMAIL': email,
     'CONTACT NAME': contactName, 'PHONE': phone,
@@ -254,17 +395,27 @@ function dealerRegister(api) {
     'PASSWORD SALT': salt,
     'PASSWORD HASH': dealerHash_(password, salt),
     'STATUS': 'Pending',
-    'PLAN': 'Watermelon Corporate — pending approval',
+    'PLAN': 'Dealer CRM — Free first year (pending approval)',
+    'BILLING STATUS': 'Pending approval',
+    'PAID PLAN PRICE': DEALER_PAID_MONTHLY_PRICE,
     'NOTES': notes, 'CREATED AT': now, 'UPDATED AT': now
   };
+  if (api.publicDirectoryConsent === true) {
+    fields['PUBLIC DIRECTORY CONSENT'] = true;
+    fields['PUBLIC PHONE'] = phone;
+    fields['PUBLIC EMAIL'] = email;
+    var pubSite = clClean_(api.website, 200);
+    if (pubSite) fields['PUBLIC WEBSITE'] = pubSite;
+    fields['NOTES'] += '\nPublic directory consent: yes (name/address/' +
+      'phone/email may publish in dealer autocomplete once Active).';
+  }
   Object.keys(fields).forEach(function (k) {
     if (fields[k] === '') delete fields[k];
   });
-  var created;
+  var created, billingSaved = true;
   try {
-    created = airtablePost('/' + BASE_ID + '/' +
-      encodeURIComponent(dealerAccountsTable_()),
-      { fields: fields, typecast: true });
+    var saved = dealerSaveAccount_(null, fields);
+    created = saved.record; billingSaved = saved.billingSaved;
   } catch (e3) {
     return { ok: false, error: 'Registration could not be saved yet — try again in a minute.' };
   }
@@ -279,7 +430,9 @@ function dealerRegister(api) {
       '\nLocation: ' + [fields['ADDRESS'], city, state, zip].filter(Boolean).join(', ') +
       (msg ? '\nMessage: ' + msg : '') +
       '\n\nStatus: Pending (cannot log in until you approve). ' +
-      'Approving in Admin emails them their login link automatically.\n' +
+      'INTERNAL: approval allocates a first-200 free-year spot if one ' +
+      'remains, then $9.99/month incl. inventory tools. Approving in ' +
+      'Admin starts the dates and emails their login link.\n' +
       'Record: ' + created.id,
       { name: 'JELLIIBEAN', replyTo: email });
   } catch (e4) { Logger.log('dealer register alert failed: ' + e4); }
@@ -290,12 +443,17 @@ function dealerRegister(api) {
       'We will email you at this address as soon as it is approved — then ' +
       'log in at https://jelliibeanapp.github.io/dealer.html with this ' +
       'email and the password you just created (no barcode needed).\n\n' +
-      'Registering does not charge you; your corporate plan is confirmed ' +
-      'with you at onboarding.\n\nJELLIIBEAN',
+      'Your Dealer CRM is free for your first year, starting on the day ' +
+      'your account is approved, including inventory tools to add and ' +
+      'manage your vehicles. No card was taken and there is no surprise ' +
+      'auto-charge. Before the free year ends, we will email you the ' +
+      'paid-plan details if you want to continue. Public listings, ' +
+      'leads, and integration are separate unless a signed agreement ' +
+      'includes them.\n\nJELLIIBEAN',
       { name: 'JELLIIBEAN' });
   } catch (e5) { Logger.log('dealer register confirm failed: ' + e5); }
-  return { ok: true, status: 'Pending',
-    message: 'Registration received ✓ Your account is Pending approval. We will email you when it is approved — then log in here with the password you just created.' };
+  return { ok: true, status: 'Pending', billingSaved: billingSaved,
+    message: 'Registration received ✓ Your account is Pending approval. Your free year starts when approved — we will email you, then log in here with the password you just created. No card, no charge today.' };
 }
 
 function dealerLogout(api) {
@@ -638,7 +796,9 @@ function dealerAccountsList(api) {
   try {
     var x = airtableGet('/' + BASE_ID + '/' +
       encodeURIComponent(dealerAccountsTable_()) + '?pageSize=100');
-    var dealers = (x.records || []).map(dealerPublic_);
+    var dealers = (x.records || []).map(function (r) {
+      return dealerPublic_(r, true);
+    });
     dealers.sort(function (a, b) {
       var pa = a.status === 'Pending' ? 0 : 1, pb = b.status === 'Pending' ? 0 : 1;
       if (pa !== pb) return pa - pb;
@@ -680,19 +840,26 @@ function dealerAccountCreate(api) {
     'PASSWORD SALT': salt,
     'PASSWORD HASH': dealerHash_(tempPassword, salt),
     'STATUS': 'Active',
-    'PLAN': clClean_(api.plan, 60) || 'Watermelon Corporate',
+    'PLAN': clClean_(api.plan, 60) || 'Dealer CRM — Free first year',
     'CREATED AT': now, 'UPDATED AT': now
   };
   Object.keys(fields).forEach(function (k) {
     if (fields[k] === '') delete fields[k];
   });
-  var created;
+  var created, billingSaved = true, billingFields = null;
+  var createLock = LockService.getScriptLock();
   try {
-    created = airtablePost('/' + BASE_ID + '/' +
-      encodeURIComponent(dealerAccountsTable_()),
-      { fields: fields, typecast: true });
+    createLock.waitLock(10000);
+    billingFields = dealerBillingFieldsForActivation_(null, now);
+    Object.keys(billingFields).forEach(function (k) {
+      if (k !== 'PLAN' || !api.plan) fields[k] = billingFields[k];
+    });
+    var savedCreate = dealerSaveAccount_(null, fields);
+    created = savedCreate.record; billingSaved = savedCreate.billingSaved;
   } catch (e2) {
     return { ok: false, error: 'Could not create — check the DEALER ACCOUNTS table fields.' };
+  } finally {
+    try { createLock.releaseLock(); } catch (eLock) {}
   }
   var emailed = false;
   try {
@@ -703,12 +870,26 @@ function dealerAccountCreate(api) {
       'Login email: ' + email + '\n' +
       'Temporary password: ' + tempPassword + '\n\n' +
       'Log in, then change your password in the portal. Your assigned ' +
-      'leads will appear in your queue, hottest first.\n\nJELLIIBEAN',
+      'leads will appear in your queue, hottest first.\n\n' +
+      (fields['FREE YEAR ENDS AT']
+        ? 'Your Dealer CRM is free until ' +
+          dealerDateLabel_(fields['FREE YEAR ENDS AT']) +
+          ', including inventory tools. No card is on file and there ' +
+          'is no surprise auto-charge; we will email paid-plan details ' +
+          'before the free year ends.\n\n'
+        : 'We will email you the paid-plan details for continued ' +
+          'Dealer CRM access. No card is on file and there is no ' +
+          'surprise auto-charge.\n\n') +
+      'JELLIIBEAN',
       { name: 'JELLIIBEAN' });
     emailed = true;
   } catch (e3) { Logger.log('dealer welcome email failed: ' + e3); }
-  return { ok: true, dealer: dealerPublic_(created),
-    tempPassword: tempPassword, emailed: emailed };
+  return { ok: true, dealer: dealerPublic_(created, true),
+    tempPassword: tempPassword, emailed: emailed,
+    billingSaved: billingSaved,
+    founderDealerNumber: fields['FOUNDER DEALER NUMBER'] || null,
+    freeYearEndsAt: fields['FREE YEAR ENDS AT'] || '',
+    billingStartsAt: fields['BILLING STARTS AT'] || '' };
 }
 
 function dealerAccountUpdate(api) {
@@ -737,12 +918,26 @@ function dealerAccountUpdate(api) {
         encodeURIComponent(dealerAccountsTable_()) + '/' + id);
     } catch (e0) { before = null; }
   }
+  var bf0 = (before && before.fields) || {};
+  var approvalFields = null, billingSaved = true;
+  var updateLock = LockService.getScriptLock();
   try {
-    airtablePatch('/' + BASE_ID + '/' +
-      encodeURIComponent(dealerAccountsTable_()) + '/' + id,
-      { fields: fields, typecast: true });
+    updateLock.waitLock(10000);
+    if (fields['STATUS'] === 'Active' && !bf0['APPROVED AT'] &&
+        !bf0['FREE YEAR STARTS AT']) {
+      // First activation allocates internal offer + dates. Re-enabling
+      // later preserves them; toggling status never resets the clock.
+      approvalFields =
+        dealerBillingFieldsForActivation_(id, new Date().toISOString());
+      Object.keys(approvalFields).forEach(function (k) {
+        if (k !== 'PLAN' || api.plan == null) fields[k] = approvalFields[k];
+      });
+    }
+    billingSaved = dealerSaveAccount_(id, fields).billingSaved;
   } catch (e) {
     return { ok: false, error: 'Update failed — check the DEALER ACCOUNTS table.' };
+  } finally {
+    try { updateLock.releaseLock(); } catch (eLock2) {}
   }
   // Approving a self-registration (Pending -> Active): tell the
   // dealer they can log in with the password they chose.
@@ -761,13 +956,41 @@ function dealerAccountUpdate(api) {
         'Password: the one you created when you registered ' +
         '(use Forgot password on the login page if you need a new one).\n\n' +
         'Your assigned leads, pipeline, tasks, appointments, inventory ' +
-        'and team logins are inside.\n\nJELLIIBEAN',
+        'and team logins are inside.\n\n' +
+        (((approvalFields && approvalFields['FREE YEAR ENDS AT']) ||
+          bf0['FREE YEAR ENDS AT'])
+          ? 'Your Dealer CRM free year starts today and runs until ' +
+            dealerDateLabel_((approvalFields &&
+              approvalFields['FREE YEAR ENDS AT']) ||
+              bf0['FREE YEAR ENDS AT']) +
+            ', including inventory tools to add and manage your ' +
+            'vehicles. No card is on file and there is no surprise ' +
+            'auto-charge; we will email paid-plan details before the ' +
+            'free year ends.\n\n'
+          : 'We will email you the paid-plan details for continued ' +
+            'Dealer CRM access. No card is on file and there is no ' +
+            'surprise auto-charge.\n\n') +
+        'JELLIIBEAN',
         { name: 'JELLIIBEAN' });
       approvedEmailed = true;
     } catch (e6) { Logger.log('dealer approval email failed: ' + e6); }
   }
   return { ok: true, tempPassword: tempPassword,
-    approvedEmailed: approvedEmailed };
+    approvedEmailed: approvedEmailed, billingSaved: billingSaved,
+    founderDealerNumber: (approvalFields &&
+      approvalFields['FOUNDER DEALER NUMBER']) ||
+      bf0['FOUNDER DEALER NUMBER'] || null,
+    approvedAt: (approvalFields && approvalFields['APPROVED AT']) ||
+      bf0['APPROVED AT'] || '',
+    freeYearStartsAt: (approvalFields &&
+      approvalFields['FREE YEAR STARTS AT']) ||
+      bf0['FREE YEAR STARTS AT'] || '',
+    freeYearEndsAt: (approvalFields &&
+      approvalFields['FREE YEAR ENDS AT']) ||
+      bf0['FREE YEAR ENDS AT'] || '',
+    billingStartsAt: (approvalFields &&
+      approvalFields['BILLING STARTS AT']) ||
+      bf0['BILLING STARTS AT'] || '' };
 }
 
 // Legend assigns (or unassigns, dealerId='') one lead to a dealer.

@@ -741,6 +741,8 @@ function dealerInventoryCreate(api) {
     fuelType: api.fuelType, exteriorColor: api.exteriorColor,
     interiorColor: api.interiorColor, condition: api.condition,
     titleStatus: api.titleStatus, features: api.features,
+    vinSpecs: api.vinSpecs, mpgCity: api.mpgCity, mpgHighway: api.mpgHighway,
+    doors: api.doors, seats: api.seats, plate: api.plate, plateState: api.plateState,
     description: api.description, source: 'dealer-crm',
     externalId: clClean_(api.stockNumber, 80),
     photoUrls: String(api.photoUrls || '').split(/[\n|]/)

@@ -105,8 +105,8 @@ button.ghost{background:#fff;box-shadow:none}
 @media(max-width:760px){main{padding:14px 10px 36px}.retailHero{padding:24px 19px;border-radius:24px}.retailHeroGrid,.mockGrid,.dealGrid{grid-template-columns:1fr}.retailBanner{align-items:flex-start;flex-direction:column}.tabs{top:86px;border-radius:20px}.docGrid{grid-template-columns:1fr}.dealTop button{flex:1}}
 @media print{header,.tabs,.retailHero,.retailBanner,.dealTop button,#meLine{display:none!important}body{background:#fff}main{max-width:none}.dealGrid{grid-template-columns:1fr 1fr}.card{box-shadow:none}}
 </style>
-</head><body>
-<header><div class="brand"><span class="g">JELLII</span><span class="o">BEAN</span></div>
+<!--JB-LOGO--><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><!--/JB-LOGO--></head><body><script>/*JB-OWNER*/window.jbOwner=function(){try{var q=new URLSearchParams(location.search);if(q.get('owner')==='1')localStorage.setItem('jb-owner-device','1');if(q.get('owner')==='0')localStorage.removeItem('jb-owner-device');return localStorage.getItem('jb-owner-device')==='1'}catch(e){return false}};jbOwner();</script>
+<header><div class="brand"><img class="jb-mascot-logo" decoding="async" src="mascot.png" alt="JELLIIBEAN mascot logo" width="58" height="58" style="width:58px;height:58px;object-fit:contain;vertical-align:middle;margin-right:8px;background:#fff;border-radius:14px;"><span class="g">JELLII</span><span class="o">BEAN</span></div>
 <div class="sub">Vehicle retail CRM · leads · deal builder · checkout progress · delivery · documents — no barcode, just log in</div></header>
 <main>
 
@@ -138,7 +138,7 @@ button.ghost{background:#fff;box-shadow:none}
 <section id="loginCard" class="card" style="max-width:480px;margin:24px auto">
 <a class="backLink" href="index.html">← Back to Home</a>
 <h2 style="margin-top:0">🏢 Dealer log in</h2>
-<p class="small">Your dealership CRM: JELLIIBEAN leads + your own leads, pipeline, follow-ups, appointments, inventory, reports and team logins. No outside CRM needed.</p>
+<p class="small">Your dealership CRM: JELLIIBEAN leads + your own leads, pipeline, follow-ups, appointments, inventory, reports and team logins. No outside CRM needed. <b>Free for your first year after approval</b> — no card to register.</p>
 <form id="loginForm">
 <label for="email">Login email</label>
 <input id="email" type="email" autocomplete="username" autocapitalize="off" placeholder="you@dealership.com">
@@ -147,38 +147,45 @@ button.ghost{background:#fff;box-shadow:none}
 <button type="submit" id="loginBtn">Log in to my CRM</button>
 </form>
 <p class="msg" id="loginMsg"></p>
-<p class="small" style="text-align:center;margin:16px 0 0">New dealership? No barcode — register once, log in.</p>
-<button type="button" class="orange" id="registerBtn">Register your dealership</button>
+<p class="small" style="text-align:center;margin:16px 0 0">New dealership? No barcode — register once, log in. <b>Dealer CRM is free for your first year.</b></p>
+<button type="button" class="orange" id="registerBtn">Register free — first year on us</button>
 <div id="registerBox" style="display:none;border-top:1px solid #e3e8e0;margin-top:18px;padding-top:6px">
 <button type="button" class="ghost small" id="registerBackBtn" style="margin-top:10px">← Back to log in</button>
-<h3 style="margin:14px 0 4px">📝 Register your dealership</h3>
-<p class="small">Create your Dealer CRM login. Your account stays <b>Pending</b> until JELLIIBEAN approves it — no leads and no CRM access until approval. Corporate plan is confirmed with you at onboarding; registering here does not charge you.</p>
-<form id="registerForm">
-<label for="regDealerName">Dealership name *</label>
-<input id="regDealerName" autocomplete="organization" placeholder="ABC Motors">
-<label for="regContactName">Your name *</label>
-<input id="regContactName" autocomplete="name" placeholder="First and last name">
-<label for="regEmail">Login email *</label>
-<input id="regEmail" type="email" autocomplete="username" autocapitalize="off" placeholder="you@dealership.com">
-<label for="regPhone">Phone *</label>
-<input id="regPhone" type="tel" autocomplete="tel" placeholder="253-555-0100">
+<h3 style="margin:14px 0 4px">📝 Register in under a minute</h3>
+<p class="small"><b>Just 5 things.</b> Address and everything else can wait — add them later.</p>
+<p class="small" style="background:#e8f5ec;border:1px solid #b7e4c7;border-radius:10px;padding:10px"><b>🎉 Free first year.</b> Your free year starts the day JELLIIBEAN approves your dealership — not while you wait. No card and no charge to register. Inventory tools to add and manage your vehicles are included. Before the free year ends, we email you the paid-plan details if you want to continue; there is <b>no surprise auto-charge</b>. Public vehicle listings, leads, and Watermelon integration are separate unless your signed agreement says they are included.</p>
+<p class="small" style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0"><span>① Register</span><span>→</span><span>② We email your approval</span><span>→</span><span>③ Log in</span></p>
+<form id="registerForm" autocomplete="on">
+<label for="regDealerName">Dealership name</label>
+<input id="regDealerName" name="organization" autocomplete="organization" autocapitalize="words" enterkeyhint="next" list="regDealerList" placeholder="Start typing — e.g. Tacoma Dodge">
+<datalist id="regDealerList"></datalist>
+<p class="small" id="regDealerHint" style="display:none;margin:4px 0 0"></p>
+<label for="regContactName">Your name</label>
+<input id="regContactName" name="name" autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="First and last name">
+<label for="regEmail">Email (this is your login)</label>
+<input id="regEmail" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" inputmode="email" enterkeyhint="next" placeholder="you@dealership.com">
+<label for="regPhone">Phone</label>
+<input id="regPhone" name="tel" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" placeholder="253-555-0100">
+<label for="regPw">Create a password (8+ characters)</label>
+<span class="pwWrap" style="display:block"><input id="regPw" name="new-password" type="password" autocomplete="new-password" enterkeyhint="done" placeholder="Create a password"><button type="button" class="eyeBtn" data-eye="regPw" aria-label="Show password" aria-pressed="false" title="Show / hide password">👁️</button></span>
+<details style="margin-top:14px">
+<summary class="small" style="cursor:pointer;font-weight:700">➕ Add address now (optional — or later)</summary>
 <label for="regAddress">Dealership address</label>
-<input id="regAddress" autocomplete="street-address" placeholder="Street address">
+<input id="regAddress" name="street-address" autocomplete="street-address" autocapitalize="words" placeholder="Street address">
 <div class="grid2">
-<div><label for="regCity">City *</label><input id="regCity" autocomplete="address-level2" placeholder="Tacoma"></div>
-<div><label for="regState">State *</label><input id="regState" autocomplete="address-level1" maxlength="2" autocapitalize="characters" placeholder="WA"></div>
+<div><label for="regCity">City</label><input id="regCity" name="address-level2" autocomplete="address-level2" autocapitalize="words" placeholder="Tacoma"></div>
+<div><label for="regState">State</label><input id="regState" name="address-level1" autocomplete="address-level1" maxlength="2" autocapitalize="characters" placeholder="WA"></div>
 </div>
-<label for="regZip">ZIP *</label>
-<input id="regZip" autocomplete="postal-code" maxlength="5" inputmode="numeric" placeholder="98467">
-<label for="regPw">Create password (8+ characters) *</label>
-<span class="pwWrap" style="display:block"><input id="regPw" type="password" autocomplete="new-password" placeholder="Create a password"><button type="button" class="eyeBtn" data-eye="regPw" aria-label="Show password" aria-pressed="false" title="Show / hide password">👁️</button></span>
-<label for="regPw2">Confirm password *</label>
-<span class="pwWrap" style="display:block"><input id="regPw2" type="password" autocomplete="new-password" placeholder="Type it again"><button type="button" class="eyeBtn" data-eye="regPw2" aria-label="Show password" aria-pressed="false" title="Show / hide password">👁️</button></span>
+<label for="regZip">ZIP</label>
+<input id="regZip" name="postal-code" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="5" placeholder="98467">
 <label for="regNotes">Anything we should know? (optional)</label>
-<textarea id="regNotes" rows="3" placeholder="Inventory size, CRM you use today, best time to call…"></textarea>
+<textarea id="regNotes" rows="2" placeholder="Inventory size, CRM you use today, best time to call…"></textarea>
+</details>
 <input id="regWebsite" name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
-<label class="small" style="display:flex;gap:8px;align-items:flex-start;margin-top:14px"><input id="regConsent" type="checkbox" style="width:auto;margin-top:2px"><span>I agree to the <a href="terms.html" target="_blank" rel="noopener">JELLIIBEAN Terms</a> and confirm I am authorized to register this dealership. JELLIIBEAN may contact me about approval and onboarding. *</span></label>
-<button type="submit" class="orange" id="registerSubmitBtn">Register — request approval</button>
+<label class="small" style="display:flex;gap:8px;align-items:flex-start;margin-top:14px"><input id="regPublicConsent" type="checkbox" checked style="width:auto;margin-top:2px"><span>List my dealership in the public JELLIIBEAN dealer directory — name, address, phone and email show in dealer search/autocomplete once approved. Uncheck to keep phone/email private.</span></label>
+<label class="small" style="display:flex;gap:8px;align-items:flex-start;margin-top:14px"><input id="regConsent" type="checkbox" style="width:auto;margin-top:2px"><span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a>, including the free first year; paid-plan details will be emailed before billing and I will only continue if I choose to, and I can register this dealership.</span></label>
+<button type="submit" class="orange" id="registerSubmitBtn">Start my free year →</button>
+<p class="small" style="text-align:center">Account stays <b>Pending</b> until JELLIIBEAN approves — we email you, then you log in.</p>
 </form>
 <p class="msg" id="registerMsg"></p>
 </div>
@@ -260,7 +267,7 @@ button.ghost{background:#fff;box-shadow:none}
     <div><label for="dbLead">Pick a lead</label><select id="dbLead"><option value="">Manual customer…</option></select></div>
     <div><label for="dbVehiclePick">Pick from my inventory</label><select id="dbVehiclePick"><option value="">Manual vehicle…</option></select></div>
     <div><label for="dbCustomer">Customer name *</label><input id="dbCustomer" placeholder="Customer name"></div>
-    <div><label for="dbPhone">Phone</label><input id="dbPhone" placeholder="253-555-0100"></div>
+    <div><label for="dbPhone">Phone</label><input type="tel" autocomplete="tel" inputmode="tel" id="dbPhone" placeholder="253-555-0100"></div>
     <div><label for="dbEmail">Email</label><input id="dbEmail" type="email" placeholder="customer@email.com"></div>
     <div><label for="dbVehicle">Vehicle *</label><input id="dbVehicle" placeholder="2022 Toyota Tacoma SR5"></div>
     <div><label for="dbStock">Stock #</label><input id="dbStock" placeholder="Stock #"></div>
@@ -271,17 +278,17 @@ button.ghost{background:#fff;box-shadow:none}
   <div class="card">
    <h3 style="margin-top:0">2 · Numbers</h3>
    <div class="grid2">
-    <div><label for="dbPrice">Vehicle price $ *</label><input id="dbPrice" inputmode="decimal" placeholder="32900"></div>
+    <div><label for="dbPrice">Vehicle price $ *</label><input type="text" inputmode="decimal" id="dbPrice" inputmode="decimal" placeholder="32900"></div>
     <div><label for="dbAccessories">Accessories $</label><input id="dbAccessories" inputmode="decimal" placeholder="0"></div>
     <div><label for="dbProtection">Protection products $</label><input id="dbProtection" inputmode="decimal" placeholder="0"></div>
-    <div><label for="dbDealerFees">Dealer fees $</label><input id="dbDealerFees" inputmode="decimal" placeholder="0"></div>
-    <div><label for="dbTaxes">Taxes + title/registration fees $</label><input id="dbTaxes" inputmode="decimal" placeholder="0"></div>
-    <div><label for="dbTradeValue">Trade-in value $</label><input id="dbTradeValue" inputmode="decimal" placeholder="0"></div>
-    <div><label for="dbTradePayoff">Trade payoff owed $</label><input id="dbTradePayoff" inputmode="decimal" placeholder="0"></div>
-    <div><label for="dbDown">Down payment $</label><input id="dbDown" inputmode="decimal" placeholder="0"></div>
+    <div><label for="dbDealerFees">Dealer fees $</label><input type="text" inputmode="decimal" id="dbDealerFees" inputmode="decimal" placeholder="0"></div>
+    <div><label for="dbTaxes">Taxes + title/registration fees $</label><input type="text" inputmode="decimal" id="dbTaxes" inputmode="decimal" placeholder="0"></div>
+    <div><label for="dbTradeValue">Trade-in value $</label><input type="text" inputmode="decimal" id="dbTradeValue" inputmode="decimal" placeholder="0"></div>
+    <div><label for="dbTradePayoff">Trade payoff owed $</label><input type="text" inputmode="decimal" id="dbTradePayoff" inputmode="decimal" placeholder="0"></div>
+    <div><label for="dbDown">Down payment $</label><input type="text" inputmode="decimal" id="dbDown" inputmode="decimal" placeholder="0"></div>
     <div><label for="dbPaymentMethod">Payment method</label><select id="dbPaymentMethod"><option>Finance</option><option>Cash</option><option>Outside lender</option></select></div>
-    <div><label for="dbTerm">Loan term (months)</label><input id="dbTerm" inputmode="numeric" value="60"></div>
-    <div><label for="dbApr">APR % (estimate)</label><input id="dbApr" inputmode="decimal" placeholder="7.9"></div>
+    <div><label for="dbTerm">Loan term (months)</label><input type="text" inputmode="decimal" id="dbTerm" inputmode="numeric" value="60"></div>
+    <div><label for="dbApr">APR % (estimate)</label><input type="text" inputmode="decimal" id="dbApr" inputmode="decimal" placeholder="7.9"></div>
     <div><label for="dbStage">Order progress</label><select id="dbStage">
       <option>Deal started</option><option>Docs ready</option><option>Titled &amp; registered</option>
       <option>Ready / in transit</option><option>Out for delivery</option><option>Delivered</option><option>Cancelled</option>
@@ -346,7 +353,7 @@ button.ghost{background:#fff;box-shadow:none}
 <div class="card"><h3 style="margin-top:0">📅 Appointments</h3>
 <div class="grid2">
 <input id="apptName" placeholder="Customer name">
-<input id="apptPhone" placeholder="Customer phone">
+<input type="tel" autocomplete="tel" inputmode="tel" id="apptPhone" placeholder="Customer phone">
 <input id="apptWhen" type="datetime-local">
 <select id="apptType"><option>Test drive</option><option selected>Sales</option><option>Finance</option><option>Trade appraisal</option><option>Delivery</option><option>Other</option></select>
 <input id="apptLoc" placeholder="Location (dealership / address)">
@@ -362,21 +369,21 @@ button.ghost{background:#fff;box-shadow:none}
 <div class="kpis" id="invKpis"></div>
 <details><summary>➕ Add a vehicle</summary>
 <div class="grid2" style="margin-top:10px">
-<input id="invYear" placeholder="Year (2021)" inputmode="numeric">
+<input type="text" inputmode="decimal" id="invYear" placeholder="Year (2021)" inputmode="numeric">
 <input id="invMake" placeholder="Make (Toyota)">
 <input id="invModel" placeholder="Model (Camry)">
 <input id="invTrim" placeholder="Trim (SE)">
-<input id="invPrice" placeholder="Price $" inputmode="decimal">
-<input id="invMiles" placeholder="Miles" inputmode="numeric">
-<input id="invVin" placeholder="VIN (optional)">
+<input type="text" inputmode="decimal" id="invPrice" placeholder="Price $" inputmode="decimal">
+<input type="text" inputmode="decimal" id="invMiles" placeholder="Miles" inputmode="numeric">
+<input type="text" inputmode="decimal" id="invVin" maxlength="17" placeholder="VIN — type it, year/make/model/trim fill themselves (grey, locked)" style="text-transform:uppercase">
 <input id="invStock" placeholder="Stock #">
-<input id="invCost" placeholder="Your cost $ (private)" inputmode="decimal">
+<input type="text" inputmode="decimal" id="invCost" placeholder="Your cost $ (private)" inputmode="decimal">
 <input id="invColor" placeholder="Exterior color">
 <input id="invPhotos" placeholder="Photo URLs (one per line — optional)">
 <input id="invNotes" placeholder="Internal notes (private)">
 </div>
 <textarea id="invDesc" rows="2" placeholder="Public description (optional)" style="margin-top:8px"></textarea>
-<button type="button" class="orange" id="invAdd">Add vehicle</button>
+<p class="msg" id="invVinStatus"></p><div id="invVinPanel"></div><button type="button" class="orange" id="invAdd">Add vehicle</button>
 <p class="msg" id="invMsg"></p></details>
 <div id="invList"></div></div>
 </section>
@@ -396,7 +403,7 @@ button.ghost{background:#fff;box-shadow:none}
 <input id="teamName" placeholder="Full name">
 <input id="teamEmail" type="email" placeholder="Login email">
 <select id="teamRole"><option>Manager</option><option selected>Sales</option><option>Finance</option><option>Viewer</option><option>Owner</option></select>
-<input id="teamPhone" placeholder="Phone (optional)">
+<input type="tel" autocomplete="tel" inputmode="tel" id="teamPhone" placeholder="Phone (optional)">
 </div>
 <button type="button" class="orange" id="teamAdd">Add team member</button>
 <p class="msg" id="teamMsg"></p><div id="teamList"></div></div>
@@ -406,13 +413,13 @@ button.ghost{background:#fff;box-shadow:none}
 <details><summary>➕ Add my own lead (walk-in / phone / referral)</summary>
 <div class="grid2" style="margin-top:10px">
 <input id="alName" placeholder="Customer name *">
-<input id="alPhone" placeholder="Phone *">
+<input type="tel" autocomplete="tel" inputmode="tel" id="alPhone" placeholder="Phone *">
 <input id="alEmail" type="email" placeholder="Email">
-<input id="alZip" placeholder="ZIP">
+<input type="text" autocomplete="postal-code" inputmode="numeric" maxlength="10" id="alZip" placeholder="ZIP">
 <select id="alType"><option>Buy</option><option>Sell</option><option>Trade</option></select>
 <input id="alWant" placeholder="Vehicle they want / have">
-<input id="alBudget" placeholder="Budget $" inputmode="decimal">
-<input id="alSource" placeholder="Source (walk-in, phone, referral…)">
+<input type="text" inputmode="decimal" id="alBudget" placeholder="Budget $" inputmode="decimal">
+<input type="tel" autocomplete="tel" inputmode="tel" id="alSource" placeholder="Source (walk-in, phone, referral…)">
 </div>
 <textarea id="alNotes" rows="2" placeholder="Notes" style="margin-top:8px"></textarea>
 <button type="button" class="orange" id="alAdd">Add lead to pipeline</button>
@@ -461,7 +468,7 @@ button.ghost{background:#fff;box-shadow:none}
 <input id="dcrmLeadEmail" type="email" placeholder="CRM lead-import email (from VinSolutions/Elead)" style="padding:10px;font-size:16px">
 <input id="dcrmWebhook" placeholder="Webhook URL (https://…)" style="padding:10px;font-size:16px">
 <span class="pwWrap" style="display:block"><input id="dcrmSecret" type="password" autocomplete="off" placeholder="Webhook secret (blank = keep current)" style="padding:10px;font-size:16px"><button type="button" class="eyeBtn" data-eye="dcrmSecret" aria-label="Show password" aria-pressed="false" title="Show / hide password">👁️</button></span>
-<input id="dcrmTerrZips" placeholder="Territory ZIPs/prefixes (984, 98501, 98400-98499)" style="padding:10px;font-size:16px">
+<input type="text" autocomplete="postal-code" inputmode="numeric" maxlength="10" id="dcrmTerrZips" placeholder="Territory ZIPs/prefixes (984, 98501, 98400-98499)" style="padding:10px;font-size:16px">
 <input id="dcrmTerrStates" placeholder="Territory states (WA, OR)" style="padding:10px;font-size:16px">
 <input id="dcrmTerrCities" placeholder="Territory cities (Tacoma, Seattle)" style="padding:10px;font-size:16px">
 <input id="dcrmMakes" placeholder="Makes wanted (Toyota, Ford)" style="padding:10px;font-size:16px">
@@ -493,13 +500,14 @@ button.ghost{background:#fff;box-shadow:none}
 </div>
 </section>
 </main>
+<script src="dealer-autocomplete.js" defer></script>
 <script>
 var API='https://script.google.com/macros/s/AKfycbx8invhFqPX4GMoF7I1JQmm9MyqgpCHzRwmanBP_lkaD6I3t4D664B8Kj1jxQmAwgoM/exec';
 var token='';try{token=sessionStorage.getItem('jb-dealer-token')||'';}catch(e){}
 var leads=[],heatFilter='All',typeFilter='All';
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function money(n){n=Number(n||0);return '$'+n.toLocaleString(undefined,{maximumFractionDigits:0})}
-async function post(p){var r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)});return r.json();}
+async function post(p){var c=new AbortController();var t=setTimeout(function(){c.abort()},45000);try{var r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p),signal:c.signal});var j=await r.json();if(j&&/unknown action/i.test(j.error||''))j.error='This feature is finishing setup — please try again shortly, or contact JELLIIBEAN support at jelliibeanapp@gmail.com.';return j;}finally{clearTimeout(t)}}
 function setMsg(id,t,ok){var e=document.getElementById(id);e.textContent=t||'';e.className='msg '+(ok?'ok':'err');}
 var resetToken=new URLSearchParams(location.search).get('reset')||'';
 if(resetToken){document.getElementById('newPwBox').style.display='block';}
@@ -530,29 +538,44 @@ document.getElementById('registerBackBtn').addEventListener('click',function(){
  showRegister(false);document.getElementById('loginCard').scrollIntoView({behavior:'smooth',block:'start'});
  document.getElementById('email').focus();});
 if(new URLSearchParams(location.search).get('register')==='1')showRegister(true);
+/* Easy register: prefill email from login box + dealer-name autofill.
+   Known dealer (approved directory) fills phone/address if empty. */
+function regPrefill(){var le=document.getElementById('email').value.trim();
+ if(le&&!document.getElementById('regEmail').value)document.getElementById('regEmail').value=le;}
+document.getElementById('registerBtn').addEventListener('click',regPrefill);
+if(new URLSearchParams(location.search).get('register')==='1')regPrefill();
+/* Maps-style dealer autocomplete: Active JELLIIBEAN dealers first, then
+   public OpenStreetMap car dealers. Selecting fills address/phone/email;
+   login email is never overwritten. */
+(function attachReg(n){if(!window.JBDealerAutocomplete){if((n||0)<40)setTimeout(function(){attachReg((n||0)+1)},150);return;}JBDealerAutocomplete.attach(
+ document.getElementById('regDealerName'),{api:API,hint:'regDealerHint',
+  preserve:['email'],
+  fields:{name:'regDealerName',address:'regAddress',city:'regCity',
+   state:'regState',zip:'regZip',phone:'regPhone',email:'regEmail'}});})();
 document.getElementById('registerForm').addEventListener('submit',async function(e){
  e.preventDefault();var btn=document.getElementById('registerSubmitBtn');
  var v=function(id){return document.getElementById(id).value.trim();};
- var pw=document.getElementById('regPw').value,pw2=document.getElementById('regPw2').value;
- if(!v('regDealerName')||!v('regContactName')||!v('regEmail')||!v('regPhone')||!v('regCity')||v('regState').length!==2||!/^\d{5}$/.test(v('regZip'))){
-  setMsg('registerMsg','Fill dealership, your name, email, phone, city, 2-letter state and 5-digit ZIP.');return;}
+ var pw=document.getElementById('regPw').value;
+ if(!v('regDealerName')||!v('regContactName')||!v('regEmail')||v('regPhone').replace(/\D/g,'').length<10){
+  setMsg('registerMsg','Just fill dealership, your name, email and phone — address can wait.');return;}
+ if(v('regState')&&v('regState').length!==2){setMsg('registerMsg','State is 2 letters, like WA — or leave it blank for now.');return;}
+ if(v('regZip')&&!/^\d{5}$/.test(v('regZip'))){setMsg('registerMsg','ZIP is 5 digits — or leave it blank for now.');return;}
  if(pw.length<8){setMsg('registerMsg','Password needs at least 8 characters.');return;}
- if(pw!==pw2){setMsg('registerMsg','Passwords do not match — type the same password twice.');return;}
  if(!document.getElementById('regConsent').checked){
   setMsg('registerMsg','Check the Terms box so we can review your registration.');return;}
  btn.disabled=true;btn.textContent='Registering…';setMsg('registerMsg','');
  try{var j=await post({action:'dealerRegister',dealerName:v('regDealerName'),
    contactName:v('regContactName'),email:v('regEmail'),phone:v('regPhone'),
    address:v('regAddress'),city:v('regCity'),state:v('regState').toUpperCase(),
-   zip:v('regZip'),password:pw,confirmPassword:pw2,notes:v('regNotes'),
+   zip:v('regZip'),password:pw,confirmPassword:pw,notes:v('regNotes'),publicDirectoryConsent:document.getElementById('regPublicConsent').checked,
    consent:true,website:document.getElementById('regWebsite').value});
   if(!j.ok){setMsg('registerMsg',j.error||'Registration failed — try again.');return;}
-  document.getElementById('regPw').value='';document.getElementById('regPw2').value='';
+  document.getElementById('regPw').value='';
   document.getElementById('email').value=v('regEmail');
-  setMsg('registerMsg',j.message||'Registration received ✓ Your account is Pending approval. We will email you when it is approved — then log in here with the password you just created.',true);
-  btn.textContent='Registered — pending approval ✓';
+  setMsg('registerMsg',j.message||'Registration received ✓ Your account is Pending approval. Your free year starts on approval — we will email you, then log in here with the password you just created.',true);
+  btn.textContent='Registered ✓ Watch your email';
  }catch(err){setMsg('registerMsg','Registration backend not live yet, or network error. Try again in a minute.');}
- finally{btn.disabled=false;if(btn.textContent==='Registering…')btn.textContent='Register — request approval';}});
+ finally{btn.disabled=false;if(btn.textContent==='Registering…')btn.textContent='Start my free year →';}});
 document.getElementById('loginForm').addEventListener('submit',async function(e){
  e.preventDefault();var btn=document.getElementById('loginBtn');
  btn.disabled=true;btn.textContent='Logging in…';setMsg('loginMsg','');
@@ -566,7 +589,7 @@ function showPortal(d){
  document.getElementById('loginCard').style.display='none';
  document.getElementById('portal').style.display='block';
  if(d){document.getElementById('dealerName').textContent=d.dealerName||'Dealer';
-  document.getElementById('dealerMeta').textContent=[d.contactName,d.email,d.plan].filter(Boolean).join(' · ');}}
+  document.getElementById('dealerMeta').textContent=[d.contactName,d.email,d.plan,d.freeYearEndsAt?('Free until '+new Date(d.freeYearEndsAt).toLocaleDateString()):'',d.billingStartsAt?('Paid plan starts '+new Date(d.billingStartsAt).toLocaleDateString()+' if you continue'):'' ].filter(Boolean).join(' · ');}}
 function logout(){post({action:'dealerLogout',dealerToken:token}).catch(function(){});
  token='';try{sessionStorage.removeItem('jb-dealer-token');}catch(e){}
  document.getElementById('portal').style.display='none';
@@ -889,7 +912,7 @@ async function loadInventory(){
     (x.cost?' · cost '+money(x.cost)+' · gross '+money(Number(x.price||0)-Number(x.cost||0)):'')+
     (x.internalNotes?'<br>🔒 '+esc(x.internalNotes):'')+'</span>'+
     (photo?'<br><img src="'+esc(photo)+'" alt="" style="max-width:220px;border-radius:10px;margin-top:8px">':'')+
-    '<div class="row" style="margin-top:8px"><input data-inv-price="'+esc(x.id)+'" value="'+esc(x.price||'')+'" placeholder="Price $" inputmode="decimal">'+
+    '<div class="row" style="margin-top:8px"><input type="text" inputmode="decimal" data-inv-price="'+esc(x.id)+'" value="'+esc(x.price||'')+'" placeholder="Price $" inputmode="decimal">'+
     '<button type="button" class="small narrow" data-inv-save="'+esc(x.id)+'">Save price</button>'+
     '<button type="button" class="small narrow ghost" data-inv-st="'+esc(x.id)+'" data-v="Sold">Mark sold</button>'+
     '<button type="button" class="small narrow ghost" data-inv-st="'+esc(x.id)+'" data-v="Pending">Re-list (Pending)</button>'+
@@ -911,7 +934,7 @@ el('invAdd').addEventListener('click',async function(){
    year:el('invYear').value.trim(),make:el('invMake').value.trim(),
    model:el('invModel').value.trim(),trim:el('invTrim').value.trim(),
    price:el('invPrice').value.trim(),miles:el('invMiles').value.trim(),
-   vin:el('invVin').value.trim(),stockNumber:el('invStock').value.trim(),
+   vin:el('invVin').value.trim(),vinSpecs:(window.JB_VIN_SPECS||{}),stockNumber:el('invStock').value.trim(),
    cost:el('invCost').value.trim(),exteriorColor:el('invColor').value.trim(),
    photoUrls:el('invPhotos').value.trim(),internalNotes:el('invNotes').value.trim(),
    description:el('invDesc').value.trim()});
@@ -1307,4 +1330,326 @@ render=function(){_renderRetail();
   card.appendChild(b);});};
 dbRenderDeal();
 
+</script>
+<script>/*JB-VIN-AUTOFILL v2 Dec24: VIN -> everything public. NHTSA vPIC extended + recalls/complaints/safety + EPA FuelEconomy MPG. Plate/tag: NO public DMV lookup exists (DPPA-protected, paid providers only) - plate is saved for dealer verification, never auto-filled from DMV, no owner/title/registration data pulled. Autofilled fields grey+locked; unlock to edit.*/
+window.JB_VIN_SPECS={};
+function jbEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function jbCleanV(v){v=String(v==null?'':v).trim();return(!v||/^not applicable$/i.test(v)||v==='0'&&false)?'':v}
+function jbTitle(s){return String(s||'').toLowerCase().replace(/\b\w/g,function(c){return c.toUpperCase()})}
+function jbLock(el){el.dataset.jbAuto='1';el.classList.add('jb-locked');el.title='Auto-filled from VIN — tap Unlock to edit';
+ if(el.tagName==='SELECT'){el.disabled=true}else{el.readOnly=true}
+ el.style.background='#eef1ee';el.style.color='#5f6f63';}
+function jbUnlockAll(scope){(scope||document).querySelectorAll('.jb-locked').forEach(function(el){el.classList.remove('jb-locked');el.disabled=false;el.readOnly=false;el.style.background='';el.style.color='';el.title='';delete el.dataset.jbAuto;});
+ document.querySelectorAll('.jb-unlock-btn').forEach(function(b){b.textContent='🔓 Unlocked — edit by hand';b.disabled=true;});}
+function jbSet(id,v){var el=document.getElementById(id);if(!el||v==null||v==='')return false;
+ if(el.value&&!el.dataset.jbAuto)return false;el.value=v;jbLock(el);
+ el.dispatchEvent(new Event('change',{bubbles:true}));return true}
+function jbUnlockBtnHtml(){return '<button type=button class="jb-unlock-btn" onclick="jbUnlockAll()" style="margin:8px 0;padding:10px 14px;border:2px solid #f08c00;background:#fff8f0;color:#9a4b00;border-radius:10px;font-weight:800;cursor:pointer">🔒 Auto-filled fields locked — tap to unlock &amp; edit</button>'}
+function jbSpecsFrom(x){
+ var eng=[x.DisplacementL?Number(x.DisplacementL).toFixed(1)+'L':'',x.EngineConfiguration||'',x.EngineCylinders?x.EngineCylinders+'-cylinder':'',x.EngineHP?Math.round(x.EngineHP)+' hp':'',x.FuelInjectionType||''].filter(Boolean).join(' ');
+ var m={year:x.ModelYear,make:jbTitle(x.Make),model:x.Model,trim:x.Trim,trim2:x.Trim2,series:x.Series,
+  bodyClass:x.BodyClass,vehicleType:x.VehicleType,driveType:x.DriveType,transmission:x.TransmissionStyle,
+  transmissionSpeeds:x.TransmissionSpeeds,engine:eng,engineManufacturer:x.EngineManufacturer,engineModel:x.EngineModel,
+  engineConfig:x.EngineConfiguration,cylinders:x.EngineCylinders,displacementL:x.DisplacementL,displacementCC:x.DisplacementCC,
+  horsepower:x.EngineHP,engineKW:x.EngineKW,fuelType:x.FuelTypePrimary,fuelSecondary:x.FuelTypeSecondary,
+  fuelInjection:x.FuelInjectionType,electrification:x.ElectrificationLevel,batteryKwh:x.BatteryKWH,chargerLevel:x.ChargerLevel,
+  evDriveUnit:x.EVDriveUnit,doors:x.Doors,windows:x.Windows,seats:x.Seats||x.NumberOfSeats,seatRows:x.SeatRows,
+  cabType:x.CabType,bedType:x.BedType,bedLengthIn:x.BedLengthIN,wheelbaseIn:x.WheelBaseLong||x.WheelBaseShort,
+  gvwr:x.GVWR,gcwr:x.GCWR,curbWeightLb:x.CurbWeightLB,basePrice:x.BasePrice,manufacturer:x.Manufacturer,
+  plantCity:jbTitle(x.PlantCity),plantState:x.PlantState,plantCountry:jbTitle(x.PlantCountry),
+  destinationMarket:x.DestinationMarket,brakeSystem:x.BrakeSystemDesc||x.BrakeSystemType,steering:x.SteeringLocation,
+  abs:x.ABS,esc:x.ESC,tractionControl:x.TractionControl,tpms:x.TPMS,keylessIgnition:x.KeylessIgnition,
+  airBagFront:x.AirBagLocFront,airBagSide:x.AirBagLocSide,airBagCurtain:x.AirBagLocCurtain,airBagKnee:x.AirBagLocKnee,
+  seatBelts:x.SeatBeltsAll,pretensioner:x.Pretensioner,adaptiveCruise:x.AdaptiveCruiseControl,
+  blindSpot:x.BlindSpotMon,laneDeparture:x.LaneDepartureWarning,laneKeep:x.LaneKeepSystem,
+  forwardCollision:x.ForwardCollisionWarning,autoEmergencyBraking:x.DynamicBrakeSupport||x.PedestrianAutomaticEmergencyBraking,
+  rearCrossTraffic:x.RearCrossTrafficAlert,rearVisibility:x.RearVisibilitySystem,parkAssist:x.ParkAssist,
+  adaptiveHeadlights:x.AdaptiveHeadlights,daytimeRunning:x.DaytimeRunningLight,autoReverse:x.AutoReverseSystem,
+  errorText:(x.ErrorCode&&x.ErrorCode!=='0')?(x.AdditionalErrorText||x.ErrorText||''):''};
+ Object.keys(m).forEach(function(k){m[k]=jbCleanV(m[k]);if(!m[k])delete m[k]});return m}
+function jbFetchJson(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function jbRecalls(s){var u='https://api.nhtsa.gov/recalls/recallsByVehicle?make='+encodeURIComponent(s.make)+'&model='+encodeURIComponent(s.model)+'&modelYear='+encodeURIComponent(s.year);
+ return jbFetchJson(u).then(function(j){var seen={},list=[];(j.results||[]).forEach(function(r){var c=r.NHTSACampaignNumber;if(c&&!seen[c]){seen[c]=1;list.push(r)}});
+  s.recallCount=String(list.length);s.recallCampaigns=list.map(function(r){return r.NHTSACampaignNumber}).join(', ');
+  s.recallComponents=list.map(function(r){return r.Component}).filter(Boolean).join('; ');return list}).catch(function(){return null})}
+function jbComplaints(s){var u='https://api.nhtsa.gov/complaints/complaintsByVehicle?make='+encodeURIComponent(s.make)+'&model='+encodeURIComponent(s.model)+'&modelYear='+encodeURIComponent(s.year);
+ return jbFetchJson(u).then(function(j){s.complaintCount=String(j.count!=null?j.count:(j.results||[]).length)}).catch(function(){})}
+function jbSafety(s){var u='https://api.nhtsa.gov/SafetyRatings/modelyear/'+encodeURIComponent(s.year)+'/make/'+encodeURIComponent(s.make)+'/model/'+encodeURIComponent(s.model);
+ return jbFetchJson(u).then(function(j){var rs=j.Results||[];if(!rs.length)return;
+  var pick=rs[0],best=-1;rs.forEach(function(r){var d=(r.VehicleDescription||'').toLowerCase(),sc=0;
+   if(s.trim&&d.indexOf(s.trim.toLowerCase())>-1)sc+=2;if(s.bodyClass&&d.indexOf('suv')>-1&&/suv|sport utility/i.test(s.bodyClass))sc++;
+   if(sc>best){best=sc;pick=r}});
+  return jbFetchJson('https://api.nhtsa.gov/SafetyRatings/VehicleId/'+pick.VehicleId).then(function(j2){var r=(j2.Results||[])[0];if(!r)return;
+   s.safetyVehicle=r.VehicleDescription||pick.VehicleDescription||'';
+   s.safetyOverall=r.OverallRating||'';s.safetyFrontal=r.OverallFrontCrashRating||'';
+   s.safetySide=r.OverallSideCrashRating||'';s.safetyRollover=r.RolloverRating||'';
+   if(r.RolloverPossibility)s.rolloverPossibility=String(Math.round(r.RolloverPossibility*1000)/10)+'%';
+   if(r.RecallsCount!=null&&!s.recallCount)s.recallCount=String(r.RecallsCount);
+   if(r.ComplaintsCount!=null&&!s.complaintCount)s.complaintCount=String(r.ComplaintsCount);
+   Object.keys(s).forEach(function(k){if(s[k]==='Not Rated'||!s[k])delete s[k]})})}).catch(function(){})}
+function jbXml(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){return new DOMParser().parseFromString(t,'text/xml')})}
+function jbMenuItems(doc){return[].map.call(doc.querySelectorAll('menuItem'),function(m){return{text:(m.querySelector('text')||{}).textContent||'',value:(m.querySelector('value')||{}).textContent||''}})}
+function jbEpa(s){var base='https://www.fueleconomy.gov/ws/rest/vehicle/';
+ return jbXml(base+'menu/model?year='+encodeURIComponent(s.year)+'&make='+encodeURIComponent(s.make)).then(function(doc){
+  var models=jbMenuItems(doc).map(function(m){return m.value});if(!models.length)throw 0;
+  var norm=function(t){return String(t).toLowerCase().replace(/[^a-z0-9]/g,'')},target=norm(s.model),best=models[0],bs=-1;
+  models.forEach(function(m){var n=norm(m),sc=n===target?100:n.indexOf(target)===0?80:n.indexOf(target)>-1?60:target.indexOf(n)>-1?40:0;
+   if(s.driveType&&/4wd|awd|4-wheel|all-wheel/i.test(s.driveType)&&/4wd|awd/i.test(m))sc+=5;
+   if(sc>bs){bs=sc;best=m}});
+  if(bs<40)throw 0;
+  return jbXml(base+'menu/options?year='+encodeURIComponent(s.year)+'&make='+encodeURIComponent(s.make)+'&model='+encodeURIComponent(best));
+ }).then(function(doc){var opts=jbMenuItems(doc);if(!opts.length)throw 0;
+  var pick=opts[0],bs=-1;opts.forEach(function(o){var t=o.text.toLowerCase(),sc=0;
+   if(s.trim&&t.indexOf(s.trim.toLowerCase())>-1)sc+=3;
+   if(s.cylinders&&t.indexOf(s.cylinders+' cyl')>-1)sc+=2;
+   if(s.displacementL&&t.indexOf(Number(s.displacementL).toFixed(1)+' l')>-1)sc+=2;
+   if(s.transmission&&t.indexOf(s.transmission.toLowerCase().split(' ')[0])>-1)sc++;
+   if(sc>bs){bs=sc;pick=o}});
+  s.epaOption=pick.text;
+  return jbXml(base+encodeURIComponent(pick.value));
+ }).then(function(doc){var g=function(tag){var e=doc.querySelector(tag);return e?e.textContent.trim():''};
+  s.mpgCity=g('city08');s.mpgHighway=g('highway08');s.mpgCombined=g('comb08');
+  s.epaFuelType=g('fuelType');s.epaVehicleClass=g('VClass');s.epaDrive=g('drive');s.epaTransmission=g('trany');
+  if(g('annualFuelCost'))s.epaAnnualFuelCost='$'+Number(g('annualFuelCost')).toLocaleString();
+  if(g('co2'))s.co2GramsPerMile=g('co2');
+  if(g('range'))s.evRangeMiles=g('range');
+  if(g('charge240'))s.charge240Hours=g('charge240');
+  Object.keys(s).forEach(function(k){if(!s[k]||s[k]==='0')delete s[k]});
+ }).catch(function(){})}
+var JB_LABELS={year:'Year',make:'Make',model:'Model',trim:'Trim',series:'Series',bodyClass:'Body',vehicleType:'Vehicle type',driveType:'Drivetrain',transmission:'Transmission',transmissionSpeeds:'Trans. speeds',engine:'Engine',horsepower:'Horsepower',fuelType:'Fuel',fuelSecondary:'Fuel 2',electrification:'Electrification',batteryKwh:'Battery kWh',evRangeMiles:'EV range (mi)',doors:'Doors',seats:'Seats',seatRows:'Seat rows',cabType:'Cab',bedLengthIn:'Bed length (in)',wheelbaseIn:'Wheelbase (in)',gvwr:'GVWR',gcwr:'GCWR',curbWeightLb:'Curb weight (lb)',basePrice:'Original base price $',manufacturer:'Manufacturer',plantCity:'Built in',plantCountry:'Plant country',mpgCity:'MPG city (EPA)',mpgHighway:'MPG highway (EPA)',mpgCombined:'MPG combined (EPA)',epaAnnualFuelCost:'EPA fuel cost/yr',co2GramsPerMile:'CO2 g/mi',safetyOverall:'NHTSA safety ★',safetyFrontal:'Frontal crash ★',safetySide:'Side crash ★',safetyRollover:'Rollover ★',recallCount:'Recall campaigns',complaintCount:'NHTSA complaints',abs:'ABS',esc:'Stability control',tractionControl:'Traction control',tpms:'TPMS',keylessIgnition:'Keyless ignition',airBagFront:'Front airbags',airBagSide:'Side airbags',airBagCurtain:'Curtain airbags',adaptiveCruise:'Adaptive cruise',blindSpot:'Blind-spot monitor',laneDeparture:'Lane departure',laneKeep:'Lane keep',forwardCollision:'Forward collision',autoEmergencyBraking:'Auto emergency braking',rearCrossTraffic:'Rear cross-traffic',rearVisibility:'Rear camera',parkAssist:'Park assist'};
+function jbPanelHtml(s,recalls){
+ var rows=Object.keys(JB_LABELS).filter(function(k){return s[k]}).map(function(k){
+  var v=k==='plantCity'?[s.plantCity,s.plantState].filter(Boolean).join(', '):s[k];
+  return '<div style="background:#f4f7f4;border-radius:10px;padding:9px"><b style="display:block;font-size:11px;text-transform:uppercase;color:#4a5a52">'+JB_LABELS[k]+'</b>'+jbEsc(v)+'</div>'}).join('');
+ var rec='';
+ if(recalls&&recalls.length){rec='<h4 style="margin:14px 0 6px">⚠️ '+recalls.length+' recall campaign'+(recalls.length>1?'s':'')+' for this year/make/model</h4>'+
+  recalls.slice(0,6).map(function(r){return '<div style="border:1px solid #f0c98a;background:#fff8f0;border-radius:10px;padding:10px;margin:6px 0;text-align:left"><b>'+jbEsc(r.NHTSACampaignNumber)+' · '+jbEsc(r.Component||'')+'</b>'+(r.parkIt?' <b style="color:#b3261e">PARK IT</b>':'')+(r.parkOutSide?' <b style="color:#b3261e">PARK OUTSIDE</b>':'')+'<br><span style="font-size:14px">'+jbEsc(String(r.Summary||'').slice(0,280))+'</span>'+(r.Remedy?'<br><span style="font-size:14px"><b>Remedy:</b> '+jbEsc(String(r.Remedy).slice(0,200))+'</span>':'')+'</div>'}).join('')+
+  '<p style="font-size:13px;text-align:left">Campaigns for the model — not proof this exact car is unrepaired. Confirm open recalls by VIN at <a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener">nhtsa.gov/recalls</a> (free dealer repair).</p>'}
+ else if(recalls){rec='<p style="text-align:left">✅ No NHTSA recall campaigns found for this year/make/model. Confirm by VIN at <a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener">nhtsa.gov/recalls</a>.</p>'}
+ return '<div style="text-align:left;border:2px solid #e8f5ec;border-radius:14px;padding:14px;margin:12px 0"><h3 style="margin:0 0 4px">🚗 '+jbEsc([s.year,s.make,s.model,s.trim].filter(Boolean).join(' '))+'</h3>'+
+  '<p style="margin:0 0 10px;font-size:13px;color:#4a5a52">Auto-filled from VIN (NHTSA + EPA public data). Grey fields are locked so nothing gets typed over — unlock to edit. Miles, color, condition, title, price and photos still need you: no public database has those for your exact car.</p>'+
+  jbUnlockBtnHtml()+
+  '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px">'+rows+'</div>'+rec+'</div>'}
+function jbVinLookup(vin,opts){opts=opts||{};var st=opts.statusId?document.getElementById(opts.statusId):null;
+ var panel=opts.panelId?document.getElementById(opts.panelId):null;
+ vin=String(vin||'').trim().toUpperCase().replace(/[\s-]/g,'');
+ if(!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)){if(st)st.textContent='VIN must be 17 characters (no I, O, or Q).';return Promise.resolve(null)}
+ if(st)st.textContent='Decoding VIN — specs, recalls, safety, MPG…';
+ return jbFetchJson('https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValuesExtended/'+encodeURIComponent(vin)+'?format=json')
+ .then(function(d){var x=d.Results&&d.Results[0];
+  if(!x||(!x.Make&&!x.ModelYear)){if(st)st.textContent='Could not decode that VIN — fill details by hand.';return null}
+  var s=jbSpecsFrom(x);window.JB_VIN_SPECS=s;
+  if(opts.fill)opts.fill(s,x);
+  if(st)st.textContent='✅ Decoded: '+[s.year,s.make,s.model,s.trim].filter(Boolean).join(' ')+' — pulling recalls, safety & MPG…';
+  if(panel)panel.innerHTML=jbPanelHtml(s,null);
+  return Promise.all([jbRecalls(s),jbComplaints(s),jbSafety(s),jbEpa(s)]).then(function(res){
+   window.JB_VIN_SPECS=s;if(opts.fill)opts.fill(s,x);
+   if(panel)panel.innerHTML=jbPanelHtml(s,res[0]);
+   if(st)st.textContent='✅ '+[s.year,s.make,s.model,s.trim].filter(Boolean).join(' ')+' — everything public is filled. Check grey locked fields, unlock to edit.';
+   if(opts.onSpecs)opts.onSpecs(s);return s});
+ }).catch(function(){if(st)st.textContent='VIN decode unavailable right now — fill details by hand.';return null})}
+function jbPlateMsg(plate,state){if(!plate)return '';
+ return 'Plate '+plate+(state?' ('+state+')':'')+' saved for dealer verification. Plates cannot auto-fill a car: DMV owner/registration records are private by law (DPPA) — no free public lookup. Add the VIN (dash/door sticker) and everything fills itself.'}
+</script>
+
+<script>/*JB-VIN-DEALER*/
+(function(){var vin=document.getElementById('invVin');if(!vin)return;
+ function fill(s){jbSet('invYear',s.year);jbSet('invMake',s.make);jbSet('invModel',s.model);jbSet('invTrim',s.trim);}
+ vin.addEventListener('input',function(){this.value=this.value.toUpperCase();
+  if(this.value.replace(/[\s-]/g,'').length===17)
+   jbVinLookup(vin.value,{statusId:'invVinStatus',panelId:'invVinPanel',fill:fill});});
+})();
+</script>
+<script>/*JB-ANALYTICS-V2 Dec24: tappable source/date/hour/duration/city-state aggregate. Owner + DNT/GPC excluded; no IP/ID/exact time stored by JELLIIBEAN.*/
+(function(){
+'use strict';
+function slug(v,max){return String(v==null?'':v).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').substring(0,max||64)}
+function hostOf(u){try{return new URL(u).hostname.toLowerCase().replace(/^www\./,'')}catch(e){return ''}}
+var ALIAS={fb:'facebook',meta:'facebook','facebook-ads':'facebook','meta-ads':'facebook',ig:'instagram','instagram-ads':'instagram',twitter:'x','twitter-ads':'x','x-ads':'x',snap:'snapchat','snapchat-ads':'snapchat','tiktok-ads':'tiktok',yt:'youtube','youtube-ads':'youtube','google-ads':'google',adwords:'google','bing-ads':'bing','microsoft-ads':'bing','linkedin-ads':'linkedin','pinterest-ads':'pinterest','reddit-ads':'reddit','nextdoor-ads':'nextdoor',marketplace:'facebook','fb-marketplace':'facebook','facebook-marketplace':'facebook','cars.com':'cars-com','auto-trader':'autotrader','car-gurus':'cargurus','kelly-blue-book':'kbb',text:'sms',texting:'sms','qr-code':'qr',dealer:'dealer-in-person',dealership:'dealer-in-person','in-person':'dealer-in-person',lot:'dealer-in-person'};
+var KNOWN=['google','bing','yahoo','duckduckgo','brave','ecosia','baidu','yandex','facebook','instagram','messenger','threads','tiktok','snapchat','x','youtube','linkedin','pinterest','reddit','whatsapp','telegram','discord','twitch','nextdoor','craigslist','offerup','cars-com','autotrader','cargurus','edmunds','kbb','truecar','carfax','email','sms','qr','dealer-in-person','share','affiliate','partner','direct'];
+function classify(input){
+ input=input||{};var q=input.params||{},refHost=input.referrerHost||'';
+ var raw=slug(q.utm_source||q.src||q.ref||q.source||'',48);
+ var medium=slug(q.utm_medium||q.medium||'',32);
+ var campaign=slug(q.utm_campaign||q.campaign||'',64);
+ var content=slug(q.utm_content||q.content||'',64);
+ var term=slug(q.utm_term||q.term||'',64);
+ var source='';
+ if(raw==='fb-group'){source='facebook';medium=medium||'group';campaign=campaign||'fb-group'}
+ else if(raw==='fb-page'){source='facebook';medium=medium||'page';campaign=campaign||'fb-page'}
+ else if(raw==='calculator-share'){source='share';medium=medium||'calculator';campaign=campaign||'calculator-share'}
+ else if(raw==='dealer-monday'){source='dealer-in-person';medium=medium||'referral';campaign=campaign||'dealer-monday'}
+ else if(raw){source=ALIAS[raw]||raw;if(KNOWN.indexOf(source)<0)source='other-referral'}
+ if(q.gclid||q.gbraid||q.wbraid){source='google';medium=medium||'cpc'}
+ else if(q.fbclid){if(!source||source==='other-referral')source='facebook';medium=medium||'paid-social'}
+ else if(q.ttclid){source='tiktok';medium=medium||'paid-social'}
+ else if(q.ScCid||q.sccid){source='snapchat';medium=medium||'paid-social'}
+ else if(q.twclid){source='x';medium=medium||'paid-social'}
+ else if(q.msclkid){source='bing';medium=medium||'cpc'}
+ else if(q.li_fat_id){source='linkedin';medium=medium||'paid-social'}
+ else if(q.epik){source='pinterest';medium=medium||'paid-social'}
+ if(!source&&refHost){
+  var h=refHost;
+  function has(){for(var i=0;i<arguments.length;i++)if(h===arguments[i]||h.endsWith('.'+arguments[i]))return true;return false}
+  if(has('google.com','google.co.uk','google.ca','google.com.au')||/(^|\.)google\./.test(h))source='google';
+  else if(has('bing.com'))source='bing';
+  else if(has('yahoo.com','yahoo.co.uk'))source='yahoo';
+  else if(has('duckduckgo.com'))source='duckduckgo';
+  else if(has('brave.com'))source='brave';
+  else if(has('ecosia.org'))source='ecosia';
+  else if(has('baidu.com'))source='baidu';
+  else if(has('yandex.com','yandex.ru'))source='yandex';
+  else if(has('instagram.com'))source='instagram';
+  else if(has('messenger.com','m.me'))source='messenger';
+  else if(has('threads.net','threads.com'))source='threads';
+  else if(has('facebook.com','fb.com','fb.watch','facebook.net'))source='facebook';
+  else if(has('tiktok.com'))source='tiktok';
+  else if(has('snapchat.com'))source='snapchat';
+  else if(has('x.com','twitter.com','t.co'))source='x';
+  else if(has('youtube.com','youtu.be'))source='youtube';
+  else if(has('linkedin.com','lnkd.in'))source='linkedin';
+  else if(has('pinterest.com','pin.it'))source='pinterest';
+  else if(has('reddit.com','redd.it'))source='reddit';
+  else if(has('whatsapp.com','wa.me'))source='whatsapp';
+  else if(has('telegram.org','t.me'))source='telegram';
+  else if(has('discord.com','discord.gg'))source='discord';
+  else if(has('twitch.tv'))source='twitch';
+  else if(has('nextdoor.com'))source='nextdoor';
+  else if(has('craigslist.org'))source='craigslist';
+  else if(has('offerup.com'))source='offerup';
+  else if(has('cars.com'))source='cars-com';
+  else if(has('autotrader.com'))source='autotrader';
+  else if(has('cargurus.com'))source='cargurus';
+  else if(has('edmunds.com'))source='edmunds';
+  else if(has('kbb.com'))source='kbb';
+  else if(has('truecar.com'))source='truecar';
+  else if(has('carfax.com'))source='carfax';
+  else if(/duckduckgo|bing|yahoo|ecosia|brave|baidu|yandex/.test(h))source='other-search';
+  else source='other-referral';
+ }
+ if(!source)source='direct';
+ if(!medium){
+  if(['google','bing','yahoo','duckduckgo','brave','ecosia','baidu','yandex'].indexOf(source)>=0)medium='organic';
+  else if(['facebook','instagram','messenger','threads','tiktok','snapchat','x','youtube','linkedin','pinterest','reddit','whatsapp','telegram','discord','twitch','nextdoor'].indexOf(source)>=0)medium='social';
+  else if(source==='email')medium='email';
+  else if(source==='sms')medium='sms';
+  else if(source==='qr')medium='qr';
+  else if(source==='direct')medium='direct';
+  else if(source==='share')medium='share';
+  else medium='referral';
+ }
+ if(medium==='paidsearch')medium='paid-search';
+ if(medium==='paidsocial')medium='paid-social';
+ return {source:source,medium:medium,campaign:campaign,content:content,term:term,referrerHost:refHost};
+}
+window.jbTrafficClassify=classify;
+try{
+ if(window.jbOwner&&jbOwner())return;
+ if(navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl)return;
+ if(localStorage.getItem('jb-analytics-optout')==='1')return;
+ if(navigator.webdriver)return;
+}catch(e){}
+var path=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+var pageMap={'':'home','index.html':'home','signup.html':'signup','calculator.html':'calculator','customer.html':'customer','cars.html':'cars','list.html':'list','about.html':'about','contact.html':'contact','investors.html':'investors','terms.html':'terms','dashboard.html':'dashboard','dealer.html':'dealer','form.html':'form'};
+var page=pageMap[path]||'other';
+var params={};try{new URLSearchParams(location.search).forEach(function(v,k){params[k]=v})}catch(e){}
+var refHost=hostOf(document.referrer||'');
+var internalRef=refHost&&refHost===location.hostname.replace(/^www\./,'');
+var tagged=!!(params.utm_source||params.src||params.ref||params.gclid||params.fbclid||params.ttclid||params.ScCid||params.twclid||params.msclkid||params.li_fat_id||params.epik);
+var fresh=classify({params:params,referrerHost:internalRef?'':refHost});
+var attr=null,lastActivity=0;
+try{attr=JSON.parse(sessionStorage.getItem('jb-attr-v2')||'null');lastActivity=Number(sessionStorage.getItem('jb-attr-ts')||0)}catch(e){}
+var nowMs=Date.now(),landing=false;
+if(tagged||(!internalRef&&refHost)||!attr||nowMs-lastActivity>30*60*1000){
+ attr=fresh;landing=true;
+ try{sessionStorage.setItem('jb-attr-v2',JSON.stringify(attr))}catch(e){}
+}
+try{sessionStorage.setItem('jb-attr-ts',String(nowMs))}catch(e){}
+window.jbAttribution=attr;
+try{
+ if(landing){
+  if(!localStorage.getItem('jb-first-touch'))localStorage.setItem('jb-first-touch',JSON.stringify({source:attr.source,medium:attr.medium,campaign:attr.campaign}));
+  localStorage.setItem('jb-last-touch',JSON.stringify({source:attr.source,medium:attr.medium,campaign:attr.campaign}));
+ }
+}catch(e){}
+var returning=false;
+try{returning=!!localStorage.getItem('jb-seen-v2');localStorage.setItem('jb-seen-v2','1')}catch(e){}
+var device=/iPad|Tablet/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&Math.min(screen.width,screen.height)>=768)?'tablet':(/Mobi|Android|iPhone/i.test(navigator.userAgent)?'mobile':'desktop');
+function pacificParts(){
+ try{
+  var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23',weekday:'short'}).formatToParts(new Date());
+  var o={};parts.forEach(function(p){o[p.type]=p.value});
+  var days={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+  return {date:o.year+'-'+o.month+'-'+o.day,month:o.year+'-'+o.month,year:o.year,hour:Number(o.hour)%24,weekday:days[o.weekday]};
+ }catch(e){var d=new Date();return {date:d.toISOString().slice(0,10),month:d.toISOString().slice(0,7),year:String(d.getFullYear()),hour:d.getHours(),weekday:d.getDay()}}
+}
+var pac=pacificParts(),hourLocal=new Date().getHours();
+var REGIONS={WA:'west',OR:'west',CA:'west',NV:'west',ID:'west',MT:'west',WY:'west',UT:'west',CO:'west',AZ:'west',NM:'west',AK:'west',HI:'west',ND:'midwest',SD:'midwest',NE:'midwest',KS:'midwest',MN:'midwest',IA:'midwest',MO:'midwest',WI:'midwest',IL:'midwest',MI:'midwest',IN:'midwest',OH:'midwest',TX:'south',OK:'south',AR:'south',LA:'south',MS:'south',AL:'south',GA:'south',FL:'south',SC:'south',NC:'south',TN:'south',KY:'south',VA:'south',WV:'south',MD:'south',DE:'south',DC:'south',ME:'northeast',NH:'northeast',VT:'northeast',MA:'northeast',RI:'northeast',CT:'northeast',NY:'northeast',NJ:'northeast',PA:'northeast'};
+var METROS=['tacoma','seattle','portland','spokane','vancouver','bellevue','kent','everett','olympia','lakewood','puyallup','federal-way','renton','auburn','beaverton','salem','eugene','boise','phoenix','los-angeles','san-diego','san-francisco','sacramento','las-vegas','dallas','houston','chicago','new-york','miami','atlanta','denver'];
+function hit(key){try{fetch('https://abacus.jasoncameron.dev/hit/jelliibean-perf/'+key,{keepalive:true}).catch(function(){})}catch(e){}}
+function hitNs(ns){try{fetch('https://abacus.jasoncameron.dev/hit/'+ns+'/views',{keepalive:true}).catch(function(){})}catch(e){}}
+var legacyPerf={home:'home',calculator:'calc',cars:'cars',list:'list'};
+if(legacyPerf[page]){hit(legacyPerf[page]+'-'+pac.month);hit(legacyPerf[page]+'-'+pac.year)}
+else hit(page+'-'+pac.month),hit(page+'-'+pac.year);
+if(['signup','about','contact','investors','terms','dealer','form','cars','list'].indexOf(page)>=0)hitNs('jelliibean-'+page);
+hit('a2-s-'+attr.source+'-'+pac.month);
+hit('a2-s-'+attr.source+'-all');
+if(landing)hit('a2-l-'+attr.source+'-'+pac.month);
+hit('a2-p-'+page+'-s-'+attr.source+'-'+pac.month);
+hit('a2-d-'+pac.date);
+hit('a2-h-'+String(hourLocal).padStart(2,'0')+'-'+pac.month);
+hit('a2-w-'+pac.weekday+'-'+pac.month);
+hit('a2-med-'+attr.medium+'-'+pac.month);
+if(attr.campaign){hit('a2-c-'+attr.campaign+'-'+pac.month);hit('a2-c-'+attr.campaign+'-all')}
+if(page==='calculator'){
+ try{if(sessionStorage.getItem('jb-calc-first-now')==='1'){sessionStorage.removeItem('jb-calc-first-now');hit('a2-uniq-s-'+attr.source+'-'+pac.month)}}catch(e){}
+}
+var API='https://script.google.com/macros/s/AKfycbx8invhFqPX4GMoF7I1JQmm9MyqgpCHzRwmanBP_lkaD6I3t4D664B8Kj1jxQmAwgoM/exec';
+function sendBackend(payload){
+ try{fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload),keepalive:true}).catch(function(){})}catch(e){}
+}
+function sendPageview(geo){
+ geo=geo||{};
+ var state=String(geo.state||'').toUpperCase(),country=String(geo.countryCode||'').toUpperCase();
+ if(country&&country!=='US'){hit('a2-st-outside-us-'+pac.month);hit('a2-rg-outside-us-'+pac.month)}
+ else if(REGIONS[state]){hit('a2-st-'+state+'-'+pac.month);hit('a2-rg-'+REGIONS[state]+'-'+pac.month);
+  var citySlug=slug(geo.city||'',48);hit('a2-city-'+(METROS.indexOf(citySlug)>=0?citySlug:'other-city')+'-'+pac.month);
+ }else{hit('a2-st-unknown-'+pac.month);hit('a2-rg-unknown-'+pac.month)}
+ sendBackend({action:'analyticsTrack',eventType:'pageview',page:page,source:attr.source,medium:attr.medium,campaign:attr.campaign,content:attr.content,term:attr.term,referrerHost:attr.referrerHost,landing:landing,returning:returning,device:device,hourLocal:hourLocal,city:geo.city||'',state:state,countryCode:country});
+}
+var geo=null;
+try{geo=JSON.parse(sessionStorage.getItem('jb-geo-v2')||'null')}catch(e){}
+if(geo)sendPageview(geo);
+else{
+ var done=false;
+ var timer=setTimeout(function(){if(!done){done=true;sendPageview({})}},2500);
+ fetch('https://ipwho.is/?fields=success,city,region,region_code,country,country_code')
+  .then(function(r){return r.json()})
+  .then(function(j){
+   if(done)return;done=true;clearTimeout(timer);
+   var g=(j&&j.success)?{city:j.city||'',state:j.region_code||'',countryCode:j.country_code||''}:{};
+   try{sessionStorage.setItem('jb-geo-v2',JSON.stringify(g))}catch(e){}
+   sendPageview(g);
+  }).catch(function(){if(!done){done=true;clearTimeout(timer);sendPageview({})}});
+}
+var visibleMs=0,visibleSince=document.visibilityState==='visible'?Date.now():0,durationSent=false;
+document.addEventListener('visibilitychange',function(){
+ if(document.visibilityState==='visible')visibleSince=Date.now();
+ else if(visibleSince){visibleMs+=Date.now()-visibleSince;visibleSince=0}
+});
+function bucket(sec){return sec<10?'under-10s':sec<30?'10-30s':sec<60?'30-60s':sec<180?'1-3m':sec<600?'3-10m':'10m-plus'}
+function sendDuration(){
+ if(durationSent)return;durationSent=true;
+ if(visibleSince){visibleMs+=Date.now()-visibleSince;visibleSince=0}
+ var sec=Math.round(visibleMs/1000);
+ if(sec<1)return;
+ var b=bucket(sec);
+ hit('a2-dur-'+b+'-'+pac.month);
+ hit('a2-p-'+page+'-dur-'+b+'-'+pac.month);
+ hit('a2-s-'+attr.source+'-dur-'+b+'-'+pac.month);
+ sendBackend({action:'analyticsTrack',eventType:'duration',page:page,source:attr.source,medium:attr.medium,seconds:sec,bucket:b,hourLocal:hourLocal});
+}
+window.addEventListener('pagehide',sendDuration);
+window.addEventListener('beforeunload',sendDuration);
+})();
 </script></body></html>

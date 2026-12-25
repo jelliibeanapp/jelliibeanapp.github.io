@@ -61,11 +61,11 @@ body{padding-bottom:92px}
 <meta name="twitter:description" content="Search vehicles for sale nationwide by ZIP code, city or state. Dealer inventory and private-seller cars, trucks and SUVs — every listing reviewed before it goes live.">
 <meta name="twitter:image" content="https://jelliibeanapp.github.io/mascot.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://jelliibeanapp.github.io/cars.html#vehicles","url":"https://jelliibeanapp.github.io/cars.html","name":"Vehicles for Sale Nationwide \u2014 JELLIIBEAN Vehicle Inventory","description":"Nationwide vehicle inventory from dealerships and private sellers. Search by ZIP code, city, state, make, model, price and miles.","isPartOf":{"@id":"https://jelliibeanapp.github.io/#website"},"about":{"@type":"Thing","name":"Vehicles for sale"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jelliibeanapp.github.io/"},{"@type":"ListItem","position":2,"name":"Vehicles for Sale","item":"https://jelliibeanapp.github.io/cars.html"}]}]}</script>
-<!--/JB-SEO--></head><body><style>.jbnav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:2px solid #e8f5ec;display:flex;gap:4px;overflow-x:auto;padding:10px 12px;margin:-16px -16px 16px;font-family:system-ui}.jbnav a{flex:0 0 auto;color:#14532d;text-decoration:none;font-weight:700;font-size:15px;padding:8px 13px;border-radius:999px;white-space:nowrap}.jbnav a.jb-on{background:#2f9e44;color:#fff}</style><nav class="jbnav"><a href="index.html">Home</a><a href="signup.html">Product</a><a href="calculator.html">Calculator</a><a href="customer.html">Customer</a><a href="cars.html" class="jb-on">Vehicle Inventory</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="investors.html">Investors</a><a href="dashboard.html">Dashboard</a></nav><div class=wrap><div class=brand>JELLII<span>BEAN</span></div><h1>🚗 Vehicles for Sale</h1><p class=sub>Private sellers and dealerships. Search real available vehicles by ZIP code, city, or state. Every listing reviewed before it goes live.</p><a class=btn href=list.html>List your car</a>
-<div class=filters><input id=q aria-label='Search cars' placeholder='Search make, model, city, state, ZIP'><input id=zipFilter aria-label='ZIP code' inputmode=numeric autocomplete=postal-code maxlength=5 placeholder='ZIP code'><input id=cityFilter aria-label='City' autocomplete=address-level2 placeholder='City'><select id=stateFilter aria-label='State'><option value=''>All states</option></select><input id=maxPrice type=number placeholder='Max price $'><input id=maxMiles type=number placeholder='Max miles'><select id=bodyFilter aria-label='Body style'><option value=''>All body styles</option><option>Sedan</option><option>SUV</option><option>Truck</option><option>Coupe</option><option>Convertible</option><option>Hatchback</option><option>Wagon</option><option>Van</option><option>Minivan</option></select><select id=driveFilter aria-label='Drivetrain'><option value=''>All drivetrains</option><option>FWD</option><option>RWD</option><option>AWD</option><option>4WD</option></select><select id=fuelFilter aria-label='Fuel type'><option value=''>All fuel types</option><option>Gas</option><option>Diesel</option><option>Hybrid</option><option>Plug-in Hybrid</option><option>Electric</option></select><select id=seller><option value=''>All sellers</option><option>Private</option><option>Dealer</option></select><input id=dealerFilter list=dealerNames autocomplete=off aria-label='Dealer name' placeholder='Dealer — start typing name'><datalist id=dealerNames></datalist><select id=sort><option value=new>Newest</option><option value=low>Price low-high</option><option value=high>Price high-low</option><option value=miles>Lowest miles</option></select><button id=clearFilters type=button style='padding:11px;border:1px solid #ccc;border-radius:8px;background:#e8f5ec;font-weight:700;cursor:pointer'>Clear filters</button></div>
+<!--/JB-SEO--><!--JB-LOGO--><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><!--/JB-LOGO--></head><body><script>/*JB-OWNER*/window.jbOwner=function(){try{var q=new URLSearchParams(location.search);if(q.get('owner')==='1')localStorage.setItem('jb-owner-device','1');if(q.get('owner')==='0')localStorage.removeItem('jb-owner-device');return localStorage.getItem('jb-owner-device')==='1'}catch(e){return false}};jbOwner();</script><style>.jbnav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:2px solid #e8f5ec;display:flex;gap:4px;overflow-x:auto;padding:10px 12px;margin:-16px -16px 16px;font-family:system-ui}.jbnav a{flex:0 0 auto;color:#14532d;text-decoration:none;font-weight:700;font-size:15px;padding:8px 13px;border-radius:999px;white-space:nowrap}.jbnav a.jb-on{background:#2f9e44;color:#fff}</style><nav class="jbnav"><a href="index.html">Home</a><a href="signup.html">Product</a><a href="calculator.html">Calculator</a><a href="customer.html">Customer</a><a href="cars.html" class="jb-on">Vehicle Inventory</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="investors.html">Investors</a><a href="dashboard.html">Dashboard</a></nav><div class=wrap><div class=brand><img class="jb-mascot-logo" decoding="async" src="mascot.png" alt="JELLIIBEAN mascot logo" width="58" height="58" style="width:58px;height:58px;object-fit:contain;vertical-align:middle;margin-right:8px;">JELLII<span>BEAN</span></div><h1>🚗 Vehicles for Sale</h1><p class=sub>Private sellers and dealerships. Search real available vehicles by ZIP code, city, or state. Every listing reviewed before it goes live.</p><a class=btn href=list.html>List your car</a>
+<div class=filters><input type="text" autocomplete="postal-code" inputmode="numeric" maxlength="10" id=q aria-label='Search cars' placeholder='Search make, model, city, state, ZIP'><input type="text" autocomplete="postal-code" inputmode="numeric" maxlength="10" id=zipFilter aria-label='ZIP code' inputmode=numeric autocomplete=postal-code maxlength=5 placeholder='ZIP code'><input id=cityFilter aria-label='City' autocomplete=address-level2 placeholder='City'><select id=stateFilter aria-label='State'><option value=''>All states</option></select><input id=maxPrice type=number placeholder='Max price $'><input id=maxMiles type=number placeholder='Max miles'><select id=bodyFilter aria-label='Body style'><option value=''>All body styles</option><option>Sedan</option><option>SUV</option><option>Truck</option><option>Coupe</option><option>Convertible</option><option>Hatchback</option><option>Wagon</option><option>Van</option><option>Minivan</option></select><select id=driveFilter aria-label='Drivetrain'><option value=''>All drivetrains</option><option>FWD</option><option>RWD</option><option>AWD</option><option>4WD</option></select><select id=fuelFilter aria-label='Fuel type'><option value=''>All fuel types</option><option>Gas</option><option>Diesel</option><option>Hybrid</option><option>Plug-in Hybrid</option><option>Electric</option></select><select id=seller><option value=''>All sellers</option><option>Private</option><option>Dealer</option></select><input id=dealerFilter list=dealerNames autocomplete=off aria-label='Dealer name' placeholder='Dealer — start typing name'><datalist id=dealerNames></datalist><select id=sort><option value=new>Newest</option><option value=low>Price low-high</option><option value=high>Price high-low</option><option value=miles>Lowest miles</option></select><button id=clearFilters type=button style='padding:11px;border:1px solid #ccc;border-radius:8px;background:#e8f5ec;font-weight:700;cursor:pointer'>Clear filters</button></div>
 <p id=dealerInfo class=sub style='display:none;background:#fff;border:2px solid #2f9e44;border-radius:14px;padding:12px'></p><p id=status class=sub>Loading cars…</p><div id=grid class=grid></div><div id=detailBox style='display:none;background:#fff;border:2px solid #14532d;border-radius:14px;padding:16px;margin:14px 0'></div><div id=interestBox style='display:none;background:#fff;border:2px solid #2f9e44;border-radius:14px;padding:16px;margin:14px 0'><h2 id=interestTitle style='margin:0 0 4px'>Contact Seller</h2><p class=sub style='text-align:left;margin:0 0 8px'>Send a request — JELLIIBEAN connects you with the seller/dealer. No spam, no obligation.</p>
 <div class=row><div><label>First name *</label><input id=iFirst autocomplete=given-name placeholder='First Name'></div><div><label>Last name *</label><input id=iLast autocomplete=family-name placeholder='Last Name'></div></div>
-<div class=row><div><label>Phone *</label><input id=iPhone type=tel autocomplete=tel placeholder='(253) 555-0100'></div><div><label>ZIP *</label><input id=iZip inputmode=numeric autocomplete=postal-code maxlength=5 placeholder='98467'></div></div>
+<div class=row><div><label>Phone *</label><input id=iPhone type=tel autocomplete=tel placeholder='(253) 555-0100'></div><div><label>ZIP *</label><input type="text" autocomplete="postal-code" inputmode="numeric" maxlength="10" id=iZip inputmode=numeric autocomplete=postal-code maxlength=5 placeholder='98467'></div></div>
 <label>Email</label><input id=iEmail type=email autocomplete=email placeholder='you@email.com'>
 <div class=row><div><label>Prefer</label><select id=iPref><option>Call</option><option>Text</option><option>Email</option></select></div><div><label>Trade-in?</label><select id=iTrade><option value=''>No trade-in</option><option value='1'>Yes, I have a trade-in</option></select></div></div>
 <label>Message</label><textarea id=iMsg rows=3 placeholder='Is this car still available?'></textarea>
@@ -77,11 +77,11 @@ body{padding-bottom:92px}
 <div id=financeBox style='display:none;background:#eef7f0;border-radius:18px;padding:20px;margin:14px 0'><h2 id=financeTitle style='margin:0 0 4px;color:#14532d;font-size:28px'>Check Financing</h2><p class=sub id=financeCar style='text-align:left;margin:0 0 8px;font-weight:700'></p><p class=sub style='text-align:left;margin:0 0 8px'>Quick pre-qualification only — <b>no SSN, no date of birth, no bank info</b> on this form, and no credit pull. This is not a loan application and not an approval or guarantee. The dealer/lender handles the full application directly with you.</p>
 <div class=row><div><label>First name *</label><input id=fFirst autocomplete=given-name placeholder='First Name'></div><div><label>Last name *</label><input id=fLast autocomplete=family-name placeholder='Last Name'></div></div>
 <div class=row><div><label>Phone *</label><input id=fPhone type=tel autocomplete=tel placeholder='(253) 555-0100'></div><div><label>Email *</label><input id=fEmail type=email autocomplete=email placeholder='you@email.com'></div></div>
-<div class=row><div><label>ZIP *</label><input id=fZip inputmode=numeric autocomplete=postal-code maxlength=5 placeholder='98467'></div><div><label>Monthly income (before tax) *</label><input id=fIncome type=number min=0 inputmode=decimal placeholder='$3,500'></div></div>
+<div class=row><div><label>ZIP *</label><input type="text" autocomplete="postal-code" inputmode="numeric" maxlength="10" id=fZip inputmode=numeric autocomplete=postal-code maxlength=5 placeholder='98467'></div><div><label>Monthly income (before tax) *</label><input id=fIncome type=number min=0 inputmode=decimal placeholder='$3,500'></div></div>
 <div class=row><div><label>Employment *</label><select id=fEmployment><option value=''>Choose…</option><option>Employed full-time</option><option>Employed part-time</option><option>Self-employed</option><option>Retired</option><option>Other income</option><option>Not employed</option></select></div><div><label>Employer / income source</label><input id=fEmployer autocomplete=organization placeholder='Employer name'></div></div>
 <div class=row><div><label>Time at job / income</label><select id=fJobTime><option value=''>Choose…</option><option>Under 6 months</option><option>6–12 months</option><option>1–2 years</option><option>2+ years</option></select></div><div><label>Down payment you can put down $</label><input id=fDown type=number min=0 inputmode=decimal placeholder='$1,000'></div></div>
 <div class=row><div><label>Monthly payment goal $</label><input id=fPayGoal type=number min=0 inputmode=decimal placeholder='$350'></div><div><label>Trade-in?</label><select id=fTrade><option value=''>No trade-in</option><option value='1'>Yes, I have a trade-in</option></select></div></div>
-<div id=fTradeFields style='display:none'><label>Trade-in year / make / model / miles *</label><input id=fTradeDetails placeholder='2016 Honda Accord, 120,000 miles'><label>Amount still owed on trade-in $</label><input id=fTradePayoff type=number min=0 inputmode=decimal placeholder='$0 if paid off'></div>
+<div id=fTradeFields style='display:none'><label>Trade-in year / make / model / miles *</label><input type="text" inputmode="decimal" id=fTradeDetails placeholder='2016 Honda Accord, 120,000 miles'><label>Amount still owed on trade-in $</label><input id=fTradePayoff type=number min=0 inputmode=decimal placeholder='$0 if paid off'></div>
 <input id=fWebsite style='display:none' tabindex=-1 autocomplete=off aria-hidden=true>
 <label style='font-weight:400'><input type=checkbox id=fConsent style='width:auto'> I agree JELLIIBEAN may share my name, phone, email, ZIP, income, employment, down payment and trade-in info with the seller/dealer for this car and their finance partners so they can pre-qualify me and contact me by call, text, or email. I understand this is not a credit application, no credit check is run from this form, and financing is not guaranteed. I can ask to be removed anytime. *</label>
 <button class=reqbtn id=fSend type=button>Send Pre-Qualification</button>
@@ -114,7 +114,7 @@ document.getElementById('dealerFilter').addEventListener('input',function(){var 
 
 function safePhotos(x){return (x.photoUrls||[]).filter(function(u){return /^https?:\/\//i.test(String(u||''))});}
 var DETAIL=null,DETAIL_IDX=0;
-function specRows(x){var s=x.vinSpecs||{};var mpg=(x.mpgCity||x.mpgHighway)?((x.mpgCity||'—')+' city / '+(x.mpgHighway||'—')+' highway MPG'):'';return [['Trim',x.trim||s.trim],['Body style',x.bodyStyle||s.bodyClass],['Drivetrain',x.drivetrain||s.driveType],['Transmission',x.transmission||s.transmission],['Engine',x.engine||s.engine],['Fuel type',x.fuelType||s.fuelType],['MPG',mpg],['Exterior color',x.exteriorColor],['Interior color',x.interiorColor],['Doors',x.doors||s.doors],['Seats',x.seats||s.seats],['Condition',x.condition],['Miles',x.miles?Number(x.miles).toLocaleString():''],['Location',[x.city,x.state].filter(Boolean).join(', ')+(x.zip?' '+x.zip:'')],['Seller',x.sellerType+(x.dealerName?' · '+x.dealerName:'')],['VIN (masked)',x.vinMasked],['Listed',x.createdAt?new Date(x.createdAt).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'']].filter(function(r){return r[1]!==''&&r[1]!=null});}
+function specRows(x){var s=x.vinSpecs||{};var mpg=(x.mpgCity||x.mpgHighway)?((x.mpgCity||'—')+' city / '+(x.mpgHighway||'—')+' highway MPG'):'';return [['Trim',x.trim||s.trim],['Body style',x.bodyStyle||s.bodyClass],['Drivetrain',x.drivetrain||s.driveType],['Transmission',x.transmission||s.transmission],['Engine',x.engine||s.engine],['Fuel type',x.fuelType||s.fuelType],['MPG',mpg],['Exterior color',x.exteriorColor],['Interior color',x.interiorColor],['Doors',x.doors||s.doors],['Seats',x.seats||s.seats],['Condition',x.condition],['Miles',x.miles?Number(x.miles).toLocaleString():''],['Location',[x.city,x.state].filter(Boolean).join(', ')+(x.zip?' '+x.zip:'')],['Seller',x.sellerType+(x.dealerName?' · '+x.dealerName:'')],['VIN (masked)',x.vinMasked],['MPG combined',s.mpgCombined?s.mpgCombined+' MPG':''],['Horsepower',s.horsepower?s.horsepower+' hp':''],['NHTSA safety',s.safetyOverall?s.safetyOverall+' / 5 stars':''],['Frontal / side / rollover',[s.safetyFrontal,s.safetySide,s.safetyRollover].filter(Boolean).join(' / ')],['Recall campaigns',s.recallCount!=null&&s.recallCount!==''?s.recallCount+' for this year/make/model — confirm by VIN at nhtsa.gov/recalls':''],['NHTSA complaints',s.complaintCount],['GVWR',s.gvwr],['Cab',s.cabType],['Bed length',s.bedLengthIn?s.bedLengthIn+' in':''],['Built in',[s.plantCity,s.plantState,s.plantCountry].filter(Boolean).join(', ')],['EPA fuel cost',s.epaAnnualFuelCost?s.epaAnnualFuelCost+'/yr':''],['EV range',s.evRangeMiles?s.evRangeMiles+' miles':''],['Safety tech',[s.blindSpot?'Blind-spot':null,s.adaptiveCruise?'Adaptive cruise':null,s.laneKeep||s.laneDeparture?'Lane assist':null,s.forwardCollision?'Forward collision':null,s.rearVisibility?'Rear camera':null,s.parkAssist?'Park assist':null].filter(Boolean).join(', ')],['Listed',x.createdAt?new Date(x.createdAt).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'']]/*JB-VIN-CARS*/.filter(function(r){return r[1]!==''&&r[1]!=null});}
 function carTitle(x){return (x.condition&&/new/i.test(x.condition)?'New ':'Used ')+x.year+' '+x.make+' '+x.model+(x.trim?' '+x.trim:'');}
 function colorDot(c){var m={silver:'#c0c0c0',gray:'#808080',grey:'#808080',black:'#111',white:'#fff',red:'#d6336c',blue:'#2471a3',green:'#2f9e44',orange:'#f08c00',gold:'#d4af37',brown:'#8b5a2b',beige:'#e8dcc3',yellow:'#f1c40f',purple:'#7d3c98'};var k=String(c||'').toLowerCase();for(var n in m){if(k.indexOf(n)>=0)return m[n];}return '#e8f5ec';}
 function specIconRows(x){var s=x.vinSpecs||{};var mpg=(x.mpgCity||x.mpgHighway)?((x.mpgCity||'—')+' City / '+(x.mpgHighway||'—')+' Highway'):'';var rows=[
@@ -186,27 +186,9 @@ var payload={action:'submitCarInterest',listingId:INTEREST_ID,name:(document.get
 if(!payload.name||!payload.phone||payload.zip.length!==5){st.textContent='Add your name, phone, and 5-digit ZIP.';return;}
 if(!payload.consent){st.textContent='Check the consent box so we can connect you.';return;}
 var btn=document.getElementById('iSend');btn.disabled=true;st.textContent='Sending…';
-fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)}).then(function(r){return r.json()}).then(function(j){btn.disabled=false;if(j.ok){st.textContent='✅ Sent! JELLIIBEAN will connect you with the seller/dealer. Your referral code: '+(j.referralCode||'');document.getElementById('iMsg').value='';}else{st.textContent=j.error||'Could not send — try again.';}}).catch(function(){btn.disabled=false;st.textContent='Could not send — check your connection and try again.';});});
+fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)}).then(function(r){return r.json()}).then(function(j){btn.disabled=false;if(j.ok){st.textContent='✅ Sent! JELLIIBEAN will connect you with the seller/dealer. Your referral code: '+(j.referralCode||'');document.getElementById('iMsg').value='';}else{st.textContent=(j.error&&!/unknown action/i.test(j.error)?j.error:'This feature is finishing setup — please try again shortly.')||'Could not send — try again.';}}).catch(function(){btn.disabled=false;st.textContent='Could not send — check your connection and try again.';});});
 fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'listingsList'})}).then(function(r){return r.json()}).then(function(j){ALL=j.listings||[];fillDealerNames(ALL.map(function(x){return x.dealerName}));render();var carId=new URLSearchParams(location.search).get('car');if(carId)openDetail(carId);}).catch(function(){document.getElementById('status').textContent='Cars loading soon.'});
-</script><nav class=jbbottom aria-label='Cars'><button type=button id=navShop class=on><span class=bic>🚗</span>Shop</button><button type=button id=navSaved><span class=bic>♡</span>Saved <span id=savedCount></span></button><a href=list.html><span class=bic>🏷️</span>Sell</a><a href='calculator.html?src=cars-wallet'><span class=bic>👛</span>Wallet</a></nav><script>(function(){var d=new Date(),m=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),y=String(d.getFullYear());fetch('https://abacus.jasoncameron.dev/hit/jelliibean-cars/views').catch(function(){});['cars-'+m,'cars-'+y].forEach(function(k){fetch('https://abacus.jasoncameron.dev/hit/jelliibean-perf/'+k).catch(function(){})});})();
-var FINANCE_ID='';
-function openFinance(x){if(!x)return;FINANCE_ID=x.id;document.getElementById('financeCar').textContent=carTitle(x)+' — $'+Number(x.price).toLocaleString()+' · '+((x.sellerType==='Dealer'?(x.dealerName||'Dealer'):'Private seller'));
-[['iFirst','fFirst'],['iLast','fLast'],['iPhone','fPhone'],['iEmail','fEmail'],['iZip','fZip']].forEach(function(p){var a=document.getElementById(p[0]),b=document.getElementById(p[1]);if(a&&b&&a.value&&!b.value)b.value=a.value;});
-document.getElementById('fStatus').textContent='';var box=document.getElementById('financeBox');box.style.display='block';box.scrollIntoView({behavior:'smooth'});document.getElementById('fFirst').focus();}
-document.getElementById('fTrade').addEventListener('change',function(){document.getElementById('fTradeFields').style.display=this.value==='1'?'block':'none';});
-document.getElementById('fCancel').addEventListener('click',function(){document.getElementById('financeBox').style.display='none';FINANCE_ID='';});
-document.getElementById('fSend').addEventListener('click',function(){var st=document.getElementById('fStatus');if(!FINANCE_ID){st.textContent='Pick a car first.';return;}
-function gv(id){return document.getElementById(id).value.trim();}
-var u=new URLSearchParams(location.search);var src=u.get('src')||u.get('utm_source')||'cars-detail';
-var payload={action:'submitFinanceLead',listingId:FINANCE_ID,name:(gv('fFirst')+' '+gv('fLast')).trim(),phone:gv('fPhone'),email:gv('fEmail'),zip:gv('fZip').replace(/\D/g,'').slice(0,5),monthlyIncome:gv('fIncome'),employment:gv('fEmployment'),employer:gv('fEmployer'),jobTime:gv('fJobTime'),downPayment:gv('fDown'),paymentGoal:gv('fPayGoal'),hasTradeIn:document.getElementById('fTrade').value==='1',tradeDetails:gv('fTradeDetails'),tradePayoff:gv('fTradePayoff'),website:document.getElementById('fWebsite').value,consent:document.getElementById('fConsent').checked,consentText:'Share my pre-qual info (name/phone/email/ZIP/income/employment/down/trade) with JELLIIBEAN, the seller/dealer for this car and their finance partners; contact by call/text/email. Not a credit application, no credit pull, no approval guarantee; removal on request.',pageSource:src};
-if(!payload.name||!payload.phone||payload.zip.length!==5){st.textContent='Add your name, phone, and 5-digit ZIP.';return;}
-if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(payload.email)){st.textContent='Add a valid email so the dealer can reach you.';return;}
-if(!(Number(payload.monthlyIncome)>0)||!payload.employment){st.textContent='Add your monthly income and employment so the dealer can pre-qualify you.';return;}
-if(payload.hasTradeIn&&!payload.tradeDetails){st.textContent='Add your trade-in year / make / model / miles.';return;}
-if(!payload.consent){st.textContent='Check the consent box so we can share this with the dealer.';return;}
-var btn=document.getElementById('fSend');btn.disabled=true;st.textContent='Sending…';
-fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)}).then(function(r){return r.json()}).then(function(j){btn.disabled=false;if(j.ok){st.textContent='✅ Sent! The dealer will contact you about financing this car. Your code: '+(j.financeCode||'')+' — no credit was pulled.';}else{st.textContent=j.error||'Could not send — try again.';}}).catch(function(){btn.disabled=false;st.textContent='Could not send — check your connection and try again.';});});
-</script><!--JB-SEO-DYN--><script>
+</script><nav class=jbbottom aria-label='Cars'><button type=button id=navShop class=on><span class=bic>🚗</span>Shop</button><button type=button id=navSaved><span class=bic>♡</span>Saved <span id=savedCount></span></button><a href=list.html><span class=bic>🏷️</span>Sell</a><a href='calculator.html?src=cars-wallet'><span class=bic>👛</span>Wallet</a></nav><!--JB-SEO-DYN--><script>
 /* Dynamic SEO: live Vehicle structured data from Approved public listings only.
    Full VIN / seller phone / email are never emitted (public map is masked). */
 (function(){
@@ -282,4 +264,197 @@ window.jbSeoReset=function(){
  setMeta('meta[property="og:image"]','content','https://jelliibeanapp.github.io/mascot.png');
 };
 })();
-</script><!--/JB-SEO-DYN--></body></html>
+</script><!--/JB-SEO-DYN--><script>/*JB-ANALYTICS-V2 Dec24: tappable source/date/hour/duration/city-state aggregate. Owner + DNT/GPC excluded; no IP/ID/exact time stored by JELLIIBEAN.*/
+(function(){
+'use strict';
+function slug(v,max){return String(v==null?'':v).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').substring(0,max||64)}
+function hostOf(u){try{return new URL(u).hostname.toLowerCase().replace(/^www\./,'')}catch(e){return ''}}
+var ALIAS={fb:'facebook',meta:'facebook','facebook-ads':'facebook','meta-ads':'facebook',ig:'instagram','instagram-ads':'instagram',twitter:'x','twitter-ads':'x','x-ads':'x',snap:'snapchat','snapchat-ads':'snapchat','tiktok-ads':'tiktok',yt:'youtube','youtube-ads':'youtube','google-ads':'google',adwords:'google','bing-ads':'bing','microsoft-ads':'bing','linkedin-ads':'linkedin','pinterest-ads':'pinterest','reddit-ads':'reddit','nextdoor-ads':'nextdoor',marketplace:'facebook','fb-marketplace':'facebook','facebook-marketplace':'facebook','cars.com':'cars-com','auto-trader':'autotrader','car-gurus':'cargurus','kelly-blue-book':'kbb',text:'sms',texting:'sms','qr-code':'qr',dealer:'dealer-in-person',dealership:'dealer-in-person','in-person':'dealer-in-person',lot:'dealer-in-person'};
+var KNOWN=['google','bing','yahoo','duckduckgo','brave','ecosia','baidu','yandex','facebook','instagram','messenger','threads','tiktok','snapchat','x','youtube','linkedin','pinterest','reddit','whatsapp','telegram','discord','twitch','nextdoor','craigslist','offerup','cars-com','autotrader','cargurus','edmunds','kbb','truecar','carfax','email','sms','qr','dealer-in-person','share','affiliate','partner','direct'];
+function classify(input){
+ input=input||{};var q=input.params||{},refHost=input.referrerHost||'';
+ var raw=slug(q.utm_source||q.src||q.ref||q.source||'',48);
+ var medium=slug(q.utm_medium||q.medium||'',32);
+ var campaign=slug(q.utm_campaign||q.campaign||'',64);
+ var content=slug(q.utm_content||q.content||'',64);
+ var term=slug(q.utm_term||q.term||'',64);
+ var source='';
+ if(raw==='fb-group'){source='facebook';medium=medium||'group';campaign=campaign||'fb-group'}
+ else if(raw==='fb-page'){source='facebook';medium=medium||'page';campaign=campaign||'fb-page'}
+ else if(raw==='calculator-share'){source='share';medium=medium||'calculator';campaign=campaign||'calculator-share'}
+ else if(raw==='dealer-monday'){source='dealer-in-person';medium=medium||'referral';campaign=campaign||'dealer-monday'}
+ else if(raw){source=ALIAS[raw]||raw;if(KNOWN.indexOf(source)<0)source='other-referral'}
+ if(q.gclid||q.gbraid||q.wbraid){source='google';medium=medium||'cpc'}
+ else if(q.fbclid){if(!source||source==='other-referral')source='facebook';medium=medium||'paid-social'}
+ else if(q.ttclid){source='tiktok';medium=medium||'paid-social'}
+ else if(q.ScCid||q.sccid){source='snapchat';medium=medium||'paid-social'}
+ else if(q.twclid){source='x';medium=medium||'paid-social'}
+ else if(q.msclkid){source='bing';medium=medium||'cpc'}
+ else if(q.li_fat_id){source='linkedin';medium=medium||'paid-social'}
+ else if(q.epik){source='pinterest';medium=medium||'paid-social'}
+ if(!source&&refHost){
+  var h=refHost;
+  function has(){for(var i=0;i<arguments.length;i++)if(h===arguments[i]||h.endsWith('.'+arguments[i]))return true;return false}
+  if(has('google.com','google.co.uk','google.ca','google.com.au')||/(^|\.)google\./.test(h))source='google';
+  else if(has('bing.com'))source='bing';
+  else if(has('yahoo.com','yahoo.co.uk'))source='yahoo';
+  else if(has('duckduckgo.com'))source='duckduckgo';
+  else if(has('brave.com'))source='brave';
+  else if(has('ecosia.org'))source='ecosia';
+  else if(has('baidu.com'))source='baidu';
+  else if(has('yandex.com','yandex.ru'))source='yandex';
+  else if(has('instagram.com'))source='instagram';
+  else if(has('messenger.com','m.me'))source='messenger';
+  else if(has('threads.net','threads.com'))source='threads';
+  else if(has('facebook.com','fb.com','fb.watch','facebook.net'))source='facebook';
+  else if(has('tiktok.com'))source='tiktok';
+  else if(has('snapchat.com'))source='snapchat';
+  else if(has('x.com','twitter.com','t.co'))source='x';
+  else if(has('youtube.com','youtu.be'))source='youtube';
+  else if(has('linkedin.com','lnkd.in'))source='linkedin';
+  else if(has('pinterest.com','pin.it'))source='pinterest';
+  else if(has('reddit.com','redd.it'))source='reddit';
+  else if(has('whatsapp.com','wa.me'))source='whatsapp';
+  else if(has('telegram.org','t.me'))source='telegram';
+  else if(has('discord.com','discord.gg'))source='discord';
+  else if(has('twitch.tv'))source='twitch';
+  else if(has('nextdoor.com'))source='nextdoor';
+  else if(has('craigslist.org'))source='craigslist';
+  else if(has('offerup.com'))source='offerup';
+  else if(has('cars.com'))source='cars-com';
+  else if(has('autotrader.com'))source='autotrader';
+  else if(has('cargurus.com'))source='cargurus';
+  else if(has('edmunds.com'))source='edmunds';
+  else if(has('kbb.com'))source='kbb';
+  else if(has('truecar.com'))source='truecar';
+  else if(has('carfax.com'))source='carfax';
+  else if(/duckduckgo|bing|yahoo|ecosia|brave|baidu|yandex/.test(h))source='other-search';
+  else source='other-referral';
+ }
+ if(!source)source='direct';
+ if(!medium){
+  if(['google','bing','yahoo','duckduckgo','brave','ecosia','baidu','yandex'].indexOf(source)>=0)medium='organic';
+  else if(['facebook','instagram','messenger','threads','tiktok','snapchat','x','youtube','linkedin','pinterest','reddit','whatsapp','telegram','discord','twitch','nextdoor'].indexOf(source)>=0)medium='social';
+  else if(source==='email')medium='email';
+  else if(source==='sms')medium='sms';
+  else if(source==='qr')medium='qr';
+  else if(source==='direct')medium='direct';
+  else if(source==='share')medium='share';
+  else medium='referral';
+ }
+ if(medium==='paidsearch')medium='paid-search';
+ if(medium==='paidsocial')medium='paid-social';
+ return {source:source,medium:medium,campaign:campaign,content:content,term:term,referrerHost:refHost};
+}
+window.jbTrafficClassify=classify;
+try{
+ if(window.jbOwner&&jbOwner())return;
+ if(navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl)return;
+ if(localStorage.getItem('jb-analytics-optout')==='1')return;
+ if(navigator.webdriver)return;
+}catch(e){}
+var path=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+var pageMap={'':'home','index.html':'home','signup.html':'signup','calculator.html':'calculator','customer.html':'customer','cars.html':'cars','list.html':'list','about.html':'about','contact.html':'contact','investors.html':'investors','terms.html':'terms','dashboard.html':'dashboard','dealer.html':'dealer','form.html':'form'};
+var page=pageMap[path]||'other';
+var params={};try{new URLSearchParams(location.search).forEach(function(v,k){params[k]=v})}catch(e){}
+var refHost=hostOf(document.referrer||'');
+var internalRef=refHost&&refHost===location.hostname.replace(/^www\./,'');
+var tagged=!!(params.utm_source||params.src||params.ref||params.gclid||params.fbclid||params.ttclid||params.ScCid||params.twclid||params.msclkid||params.li_fat_id||params.epik);
+var fresh=classify({params:params,referrerHost:internalRef?'':refHost});
+var attr=null,lastActivity=0;
+try{attr=JSON.parse(sessionStorage.getItem('jb-attr-v2')||'null');lastActivity=Number(sessionStorage.getItem('jb-attr-ts')||0)}catch(e){}
+var nowMs=Date.now(),landing=false;
+if(tagged||(!internalRef&&refHost)||!attr||nowMs-lastActivity>30*60*1000){
+ attr=fresh;landing=true;
+ try{sessionStorage.setItem('jb-attr-v2',JSON.stringify(attr))}catch(e){}
+}
+try{sessionStorage.setItem('jb-attr-ts',String(nowMs))}catch(e){}
+window.jbAttribution=attr;
+try{
+ if(landing){
+  if(!localStorage.getItem('jb-first-touch'))localStorage.setItem('jb-first-touch',JSON.stringify({source:attr.source,medium:attr.medium,campaign:attr.campaign}));
+  localStorage.setItem('jb-last-touch',JSON.stringify({source:attr.source,medium:attr.medium,campaign:attr.campaign}));
+ }
+}catch(e){}
+var returning=false;
+try{returning=!!localStorage.getItem('jb-seen-v2');localStorage.setItem('jb-seen-v2','1')}catch(e){}
+var device=/iPad|Tablet/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&Math.min(screen.width,screen.height)>=768)?'tablet':(/Mobi|Android|iPhone/i.test(navigator.userAgent)?'mobile':'desktop');
+function pacificParts(){
+ try{
+  var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23',weekday:'short'}).formatToParts(new Date());
+  var o={};parts.forEach(function(p){o[p.type]=p.value});
+  var days={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+  return {date:o.year+'-'+o.month+'-'+o.day,month:o.year+'-'+o.month,year:o.year,hour:Number(o.hour)%24,weekday:days[o.weekday]};
+ }catch(e){var d=new Date();return {date:d.toISOString().slice(0,10),month:d.toISOString().slice(0,7),year:String(d.getFullYear()),hour:d.getHours(),weekday:d.getDay()}}
+}
+var pac=pacificParts(),hourLocal=new Date().getHours();
+var REGIONS={WA:'west',OR:'west',CA:'west',NV:'west',ID:'west',MT:'west',WY:'west',UT:'west',CO:'west',AZ:'west',NM:'west',AK:'west',HI:'west',ND:'midwest',SD:'midwest',NE:'midwest',KS:'midwest',MN:'midwest',IA:'midwest',MO:'midwest',WI:'midwest',IL:'midwest',MI:'midwest',IN:'midwest',OH:'midwest',TX:'south',OK:'south',AR:'south',LA:'south',MS:'south',AL:'south',GA:'south',FL:'south',SC:'south',NC:'south',TN:'south',KY:'south',VA:'south',WV:'south',MD:'south',DE:'south',DC:'south',ME:'northeast',NH:'northeast',VT:'northeast',MA:'northeast',RI:'northeast',CT:'northeast',NY:'northeast',NJ:'northeast',PA:'northeast'};
+var METROS=['tacoma','seattle','portland','spokane','vancouver','bellevue','kent','everett','olympia','lakewood','puyallup','federal-way','renton','auburn','beaverton','salem','eugene','boise','phoenix','los-angeles','san-diego','san-francisco','sacramento','las-vegas','dallas','houston','chicago','new-york','miami','atlanta','denver'];
+function hit(key){try{fetch('https://abacus.jasoncameron.dev/hit/jelliibean-perf/'+key,{keepalive:true}).catch(function(){})}catch(e){}}
+function hitNs(ns){try{fetch('https://abacus.jasoncameron.dev/hit/'+ns+'/views',{keepalive:true}).catch(function(){})}catch(e){}}
+var legacyPerf={home:'home',calculator:'calc',cars:'cars',list:'list'};
+if(legacyPerf[page]){hit(legacyPerf[page]+'-'+pac.month);hit(legacyPerf[page]+'-'+pac.year)}
+else hit(page+'-'+pac.month),hit(page+'-'+pac.year);
+if(['signup','about','contact','investors','terms','dealer','form','cars','list'].indexOf(page)>=0)hitNs('jelliibean-'+page);
+hit('a2-s-'+attr.source+'-'+pac.month);
+hit('a2-s-'+attr.source+'-all');
+if(landing)hit('a2-l-'+attr.source+'-'+pac.month);
+hit('a2-p-'+page+'-s-'+attr.source+'-'+pac.month);
+hit('a2-d-'+pac.date);
+hit('a2-h-'+String(hourLocal).padStart(2,'0')+'-'+pac.month);
+hit('a2-w-'+pac.weekday+'-'+pac.month);
+hit('a2-med-'+attr.medium+'-'+pac.month);
+if(attr.campaign){hit('a2-c-'+attr.campaign+'-'+pac.month);hit('a2-c-'+attr.campaign+'-all')}
+if(page==='calculator'){
+ try{if(sessionStorage.getItem('jb-calc-first-now')==='1'){sessionStorage.removeItem('jb-calc-first-now');hit('a2-uniq-s-'+attr.source+'-'+pac.month)}}catch(e){}
+}
+var API='https://script.google.com/macros/s/AKfycbx8invhFqPX4GMoF7I1JQmm9MyqgpCHzRwmanBP_lkaD6I3t4D664B8Kj1jxQmAwgoM/exec';
+function sendBackend(payload){
+ try{fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload),keepalive:true}).catch(function(){})}catch(e){}
+}
+function sendPageview(geo){
+ geo=geo||{};
+ var state=String(geo.state||'').toUpperCase(),country=String(geo.countryCode||'').toUpperCase();
+ if(country&&country!=='US'){hit('a2-st-outside-us-'+pac.month);hit('a2-rg-outside-us-'+pac.month)}
+ else if(REGIONS[state]){hit('a2-st-'+state+'-'+pac.month);hit('a2-rg-'+REGIONS[state]+'-'+pac.month);
+  var citySlug=slug(geo.city||'',48);hit('a2-city-'+(METROS.indexOf(citySlug)>=0?citySlug:'other-city')+'-'+pac.month);
+ }else{hit('a2-st-unknown-'+pac.month);hit('a2-rg-unknown-'+pac.month)}
+ sendBackend({action:'analyticsTrack',eventType:'pageview',page:page,source:attr.source,medium:attr.medium,campaign:attr.campaign,content:attr.content,term:attr.term,referrerHost:attr.referrerHost,landing:landing,returning:returning,device:device,hourLocal:hourLocal,city:geo.city||'',state:state,countryCode:country});
+}
+var geo=null;
+try{geo=JSON.parse(sessionStorage.getItem('jb-geo-v2')||'null')}catch(e){}
+if(geo)sendPageview(geo);
+else{
+ var done=false;
+ var timer=setTimeout(function(){if(!done){done=true;sendPageview({})}},2500);
+ fetch('https://ipwho.is/?fields=success,city,region,region_code,country,country_code')
+  .then(function(r){return r.json()})
+  .then(function(j){
+   if(done)return;done=true;clearTimeout(timer);
+   var g=(j&&j.success)?{city:j.city||'',state:j.region_code||'',countryCode:j.country_code||''}:{};
+   try{sessionStorage.setItem('jb-geo-v2',JSON.stringify(g))}catch(e){}
+   sendPageview(g);
+  }).catch(function(){if(!done){done=true;clearTimeout(timer);sendPageview({})}});
+}
+var visibleMs=0,visibleSince=document.visibilityState==='visible'?Date.now():0,durationSent=false;
+document.addEventListener('visibilitychange',function(){
+ if(document.visibilityState==='visible')visibleSince=Date.now();
+ else if(visibleSince){visibleMs+=Date.now()-visibleSince;visibleSince=0}
+});
+function bucket(sec){return sec<10?'under-10s':sec<30?'10-30s':sec<60?'30-60s':sec<180?'1-3m':sec<600?'3-10m':'10m-plus'}
+function sendDuration(){
+ if(durationSent)return;durationSent=true;
+ if(visibleSince){visibleMs+=Date.now()-visibleSince;visibleSince=0}
+ var sec=Math.round(visibleMs/1000);
+ if(sec<1)return;
+ var b=bucket(sec);
+ hit('a2-dur-'+b+'-'+pac.month);
+ hit('a2-p-'+page+'-dur-'+b+'-'+pac.month);
+ hit('a2-s-'+attr.source+'-dur-'+b+'-'+pac.month);
+ sendBackend({action:'analyticsTrack',eventType:'duration',page:page,source:attr.source,medium:attr.medium,seconds:sec,bucket:b,hourLocal:hourLocal});
+}
+window.addEventListener('pagehide',sendDuration);
+window.addEventListener('beforeunload',sendDuration);
+})();
+</script>
+<script src="dealer-autocomplete.js"></script><script>/* Inventory filter: Active + directory dealers only (OSM dealers have no cars here yet). */if(window.JBDealerAutocomplete)JBDealerAutocomplete.attach(document.getElementById("dealerFilter"),{api:API,allowOsm:false,fields:{name:"dealerFilter"}});</script></body></html>

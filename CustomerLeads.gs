@@ -219,6 +219,7 @@ function submitCustomerLead(api) {
     'MODEL': hasCar ? clClean_(api.model, 60) : '',
     'MILES': hasCar ? clNum_(api.miles) : null,
     'VIN': vin,
+    'VIN SPECS': hasCar && typeof liSpecs_ === 'function' ? liSpecs_(api.vinSpecs) : '',
     'LICENSE PLATE': plate,
     'PLATE STATE': plateState,
     'PHOTO URLS': savedPhotos.map(function (p) { return p.url; }).join('\n'),
@@ -256,7 +257,7 @@ function submitCustomerLead(api) {
     try {
       var core = {};
       Object.keys(fields).forEach(function (k) {
-        if (['VIN', 'LICENSE PLATE', 'PLATE STATE', 'PHOTO URLS', 'PHOTO FILE IDS'].indexOf(k) < 0) core[k] = fields[k];
+        if (['VIN', 'VIN SPECS', 'LICENSE PLATE', 'PLATE STATE', 'PHOTO URLS', 'PHOTO FILE IDS'].indexOf(k) < 0) core[k] = fields[k];
       });
       var created2 = airtablePost('/' + BASE_ID + '/' +
         encodeURIComponent(customerLeadsTable_()),
