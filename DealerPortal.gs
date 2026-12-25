@@ -1,7 +1,11 @@
 // =====================================================================
 // JELLIIBEAN Dealer Portal (Dec 24, 2026) — ADD-ON.
-// Corporate/Watermelon dealers do NOT get a barcode/QR. Legend creates
-// a dealer account in Admin; the dealer logs in at dealer.html with
+// Corporate/Watermelon dealers do NOT get a barcode/QR. A dealer
+// self-registers at dealer.html (Register button) -> account is
+// created STATUS=Pending and CANNOT log in until Legend approves it
+// in Admin (Pending -> Active, approval email sent automatically).
+// Legend can also create an account in Admin directly. Either way
+// the dealer logs in at dealer.html with
 // email + password and sees ONLY the lead queue Legend assigned to
 // that dealer account: customer Sell/Buy/Trade-In leads, car referral
 // leads, and finance pre-qual leads, in one queue.
@@ -28,6 +32,7 @@
 // reports/team roles) lives in DealerCrm.gs; this file keeps auth +
 // queue. Dealer account login = Owner; team users have own logins.
 // Dispatch lines to add in Code.gs dispatchApi, before "Unknown action":
+//   if (action === 'dealerRegister') return dealerRegister(api);
 //   if (action === 'dealerLogin') return dealerLogin(api);
 //   if (action === 'dealerQueue') return dealerQueue(api);
 //   if (action === 'dealerLeadUpdate') return dealerLeadUpdate(api);
@@ -91,7 +96,7 @@ function dealerPublic_(rec) {
     phone: f['PHONE'] || '', address: f['ADDRESS'] || '',
     city: f['CITY'] || '', state: f['STATE'] || '', zip: f['ZIP'] || '',
     status: f['STATUS'] || 'Pending', plan: f['PLAN'] || '',
-    lastLoginAt: f['LAST LOGIN AT'] || '',
+    notes: f['NOTES'] || '', lastLoginAt: f['LAST LOGIN AT'] || '',
     createdAt: f['CREATED AT'] || rec.createdTime || '' };
 }
 function dealerSession_(api) {
@@ -134,9 +139,15 @@ function dealerLogin(api) {
   var rec;
   try { rec = dealerByEmail_(email); } catch (e) { return generic; }
   var f = (rec && rec.fields) || {};
-  var ok = rec && f['STATUS'] === 'Active' && f['PASSWORD HASH'] &&
-    f['PASSWORD SALT'] &&
+  var pwMatches = rec && f['PASSWORD HASH'] && f['PASSWORD SALT'] &&
     dealerHash_(password, f['PASSWORD SALT']) === f['PASSWORD HASH'];
+  if (pwMatches && f['STATUS'] === 'Pending') {
+    return { ok: false, error: 'Registration received — your dealer account is still Pending approval. We will email you when it is approved, then log in here.' };
+  }
+  if (pwMatches && f['STATUS'] !== 'Active') {
+    return { ok: false, error: 'This dealer account is not active. Contact JELLIIBEAN.' };
+  }
+  var ok = pwMatches && f['STATUS'] === 'Active';
   if (!ok) {
     // Team user login (DealerCrm.gs): own email + password + role.
     var userAuth = (typeof dealerUserLogin_ === 'function')
@@ -169,6 +180,122 @@ function dealerLogin(api) {
   return { ok: true, dealerToken: token, dealer: dealerPublic_(rec),
     user: { id: '', name: f['CONTACT NAME'] || f['DEALER NAME'] || '',
       email: email, role: 'Owner' } };
+}
+
+// ---------- dealer self-registration (Pending approval) ----------
+// Public Register form on dealer.html. Creates the account as
+// STATUS=Pending with the password the dealer chose (salted hash
+// only). Pending accounts cannot log in, see no leads, and get no
+// CRM access. Legend approves in Admin (Pending -> Active), which
+// emails the dealer that they can log in. Registering charges
+// nothing; the corporate plan is confirmed at onboarding.
+function dealerRegister(api) {
+  api = api || {};
+  if (api.website) { // honeypot: silently drop bots
+    return { ok: true, status: 'Pending',
+      message: 'Registration received ✓ Your account is Pending approval.' };
+  }
+  var dealerName = clClean_(api.dealerName, 160);
+  var contactName = clClean_(api.contactName, 120);
+  var email = clEmail_(api.email);
+  var phone = clClean_(api.phone, 40);
+  var city = clClean_(api.city, 80);
+  var state = clClean_(api.state, 2).toUpperCase();
+  var zip = clClean_(api.zip, 5);
+  var password = String(api.password || '');
+  if (!dealerName || !contactName || !email ||
+      phone.replace(/\D/g, '').length < 10 || !city ||
+      !/^[A-Z]{2}$/.test(state) || !/^\d{5}$/.test(zip)) {
+    return { ok: false, error: 'Fill dealership, your name, valid email, phone, city, 2-letter state and 5-digit ZIP.' };
+  }
+  if (password.length < 8 || password.length > 128) {
+    return { ok: false, error: 'Password needs at least 8 characters.' };
+  }
+  if (String(api.confirmPassword || '') !== password) {
+    return { ok: false, error: 'Passwords do not match — type the same password twice.' };
+  }
+  if (api.consent !== true) {
+    return { ok: false, error: 'Agree to the Terms so we can review your registration.' };
+  }
+  // Throttle registration attempts per email.
+  var cache = CacheService.getScriptCache();
+  var regKey = 'DEALER_REG_' + sha256hex(email);
+  var tries = Number(cache.get(regKey) || 0);
+  if (tries >= 3) {
+    return { ok: false, error: 'Too many registration tries for that email. Wait an hour, or log in / use Forgot password.' };
+  }
+  cache.put(regKey, String(tries + 1), 3600);
+  var existing;
+  try { existing = dealerByEmail_(email); } catch (e) { existing = null; }
+  if (existing) {
+    var st = (existing.fields || {})['STATUS'] || 'Pending';
+    return { ok: false, error: st === 'Pending'
+      ? 'That email already registered and is Pending approval — watch your inbox, no need to register again.'
+      : 'That email already has a dealer account — log in, or use Forgot password.' };
+  }
+  if (typeof dcrmUserByEmail_ === 'function') {
+    var teamUser = null;
+    try { teamUser = dcrmUserByEmail_(email); } catch (e2) { teamUser = null; }
+    if (teamUser) {
+      return { ok: false, error: 'That email already has a Dealer CRM team login — log in with it, or register the dealership with a different email.' };
+    }
+  }
+  var salt = Utilities.getUuid();
+  var now = new Date().toISOString();
+  var notes = 'Self-registered ' + now + ' via dealer.html Register. ' +
+    'Terms consent: yes. Authorized-to-register confirmed by registrant.';
+  var msg = clClean_(api.notes, 1000);
+  if (msg) notes += '\nRegistrant message: ' + msg;
+  var fields = {
+    'DEALER NAME': dealerName, 'EMAIL': email,
+    'CONTACT NAME': contactName, 'PHONE': phone,
+    'ADDRESS': clClean_(api.address, 200),
+    'CITY': city, 'STATE': state, 'ZIP': zip,
+    'PASSWORD SALT': salt,
+    'PASSWORD HASH': dealerHash_(password, salt),
+    'STATUS': 'Pending',
+    'PLAN': 'Watermelon Corporate — pending approval',
+    'NOTES': notes, 'CREATED AT': now, 'UPDATED AT': now
+  };
+  Object.keys(fields).forEach(function (k) {
+    if (fields[k] === '') delete fields[k];
+  });
+  var created;
+  try {
+    created = airtablePost('/' + BASE_ID + '/' +
+      encodeURIComponent(dealerAccountsTable_()),
+      { fields: fields, typecast: true });
+  } catch (e3) {
+    return { ok: false, error: 'Registration could not be saved yet — try again in a minute.' };
+  }
+  var alertTo = (typeof ONBOARDING_ALERT_EMAIL !== 'undefined')
+    ? ONBOARDING_ALERT_EMAIL : 'jelliibeanapp@gmail.com';
+  try {
+    GmailApp.sendEmail(alertTo,
+      'JELLIIBEAN dealer registration PENDING: ' + dealerName,
+      'New dealer self-registration — approve or leave Pending in Admin > Dealer portal accounts.\n\n' +
+      'Dealership: ' + dealerName + '\nContact: ' + contactName +
+      '\nEmail: ' + email + '\nPhone: ' + phone +
+      '\nLocation: ' + [fields['ADDRESS'], city, state, zip].filter(Boolean).join(', ') +
+      (msg ? '\nMessage: ' + msg : '') +
+      '\n\nStatus: Pending (cannot log in until you approve). ' +
+      'Approving in Admin emails them their login link automatically.\n' +
+      'Record: ' + created.id,
+      { name: 'JELLIIBEAN', replyTo: email });
+  } catch (e4) { Logger.log('dealer register alert failed: ' + e4); }
+  try {
+    GmailApp.sendEmail(email, 'JELLIIBEAN dealer registration received — pending approval',
+      'Hi ' + contactName + ',\n\nThanks for registering ' + dealerName +
+      ' for the JELLIIBEAN Dealer CRM.\n\nYour account is Pending approval. ' +
+      'We will email you at this address as soon as it is approved — then ' +
+      'log in at https://jelliibeanapp.github.io/dealer.html with this ' +
+      'email and the password you just created (no barcode needed).\n\n' +
+      'Registering does not charge you; your corporate plan is confirmed ' +
+      'with you at onboarding.\n\nJELLIIBEAN',
+      { name: 'JELLIIBEAN' });
+  } catch (e5) { Logger.log('dealer register confirm failed: ' + e5); }
+  return { ok: true, status: 'Pending',
+    message: 'Registration received ✓ Your account is Pending approval. We will email you when it is approved — then log in here with the password you just created.' };
 }
 
 function dealerLogout(api) {
@@ -513,6 +640,8 @@ function dealerAccountsList(api) {
       encodeURIComponent(dealerAccountsTable_()) + '?pageSize=100');
     var dealers = (x.records || []).map(dealerPublic_);
     dealers.sort(function (a, b) {
+      var pa = a.status === 'Pending' ? 0 : 1, pb = b.status === 'Pending' ? 0 : 1;
+      if (pa !== pb) return pa - pb;
       return a.dealerName.toLowerCase() < b.dealerName.toLowerCase() ? -1 : 1;
     });
     return { ok: true, dealers: dealers };
@@ -601,14 +730,44 @@ function dealerAccountUpdate(api) {
     fields['PASSWORD SALT'] = salt;
     fields['PASSWORD HASH'] = dealerHash_(tempPassword, salt);
   }
+  var before = null;
+  if (fields['STATUS'] === 'Active') {
+    try {
+      before = airtableGet('/' + BASE_ID + '/' +
+        encodeURIComponent(dealerAccountsTable_()) + '/' + id);
+    } catch (e0) { before = null; }
+  }
   try {
     airtablePatch('/' + BASE_ID + '/' +
       encodeURIComponent(dealerAccountsTable_()) + '/' + id,
       { fields: fields, typecast: true });
-    return { ok: true, tempPassword: tempPassword };
   } catch (e) {
     return { ok: false, error: 'Update failed — check the DEALER ACCOUNTS table.' };
   }
+  // Approving a self-registration (Pending -> Active): tell the
+  // dealer they can log in with the password they chose.
+  var approvedEmailed = false;
+  var bf = (before && before.fields) || {};
+  if (fields['STATUS'] === 'Active' && bf['STATUS'] === 'Pending' && bf['EMAIL']) {
+    try {
+      GmailApp.sendEmail(bf['EMAIL'],
+        'Approved ✓ Your JELLIIBEAN Dealer CRM login is ready',
+        'Hi ' + (bf['CONTACT NAME'] || bf['DEALER NAME'] || '') + ',\n\n' +
+        'Your JELLIIBEAN Dealer CRM account for ' +
+        (bf['DEALER NAME'] || 'your dealership') + ' is approved.\n\n' +
+        'Log in (no barcode — just email + password):\n' +
+        'https://jelliibeanapp.github.io/dealer.html\n\n' +
+        'Login email: ' + bf['EMAIL'] + '\n' +
+        'Password: the one you created when you registered ' +
+        '(use Forgot password on the login page if you need a new one).\n\n' +
+        'Your assigned leads, pipeline, tasks, appointments, inventory ' +
+        'and team logins are inside.\n\nJELLIIBEAN',
+        { name: 'JELLIIBEAN' });
+      approvedEmailed = true;
+    } catch (e6) { Logger.log('dealer approval email failed: ' + e6); }
+  }
+  return { ok: true, tempPassword: tempPassword,
+    approvedEmailed: approvedEmailed };
 }
 
 // Legend assigns (or unassigns, dealerId='') one lead to a dealer.

@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /dashboard.html
+Disallow: /dealer.html
+Disallow: /form.html
+Disallow: /team.html
+Disallow: /calculator-saved-dec21.html
+Disallow: /dashboard-redesign.html
+Disallow: /index-backup-dec21.html
+Disallow: /index-saved-dec21-pro.html
+
+Sitemap: https://jelliibeanapp.github.io/sitemap.xml

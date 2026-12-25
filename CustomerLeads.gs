@@ -286,7 +286,7 @@ function submitCustomerLead(api) {
   // Email backup / alert to Legend — lead is never lost.
   try {
     var to = (typeof ONBOARDING_ALERT_EMAIL !== 'undefined')
-      ? ONBOARDING_ALERT_EMAIL : 'legendthompsoncleaning@gmail.com';
+      ? ONBOARDING_ALERT_EMAIL : 'jelliibeanapp@gmail.com';
     var lines = ['New JELLIIBEAN customer lead (' + type + ')', ''];
     Object.keys(fields).forEach(function (k) { lines.push(k + ': ' + fields[k]); });
     lines.push('', stored ? 'Saved in Airtable CUSTOMER LEADS.'
@@ -509,7 +509,7 @@ function customerLeadQuoteSend(api) {
   if (email) {
     try {
       var replyTo = (typeof ONBOARDING_ALERT_EMAIL !== 'undefined')
-        ? ONBOARDING_ALERT_EMAIL : 'legendthompsoncleaning@gmail.com';
+        ? ONBOARDING_ALERT_EMAIL : 'jelliibeanapp@gmail.com';
       var detail = [];
       if (f['MILES']) detail.push('Miles: ' + Number(f['MILES']).toLocaleString('en-US'));
       if (f['CONDITION']) detail.push('Condition: ' + f['CONDITION']);

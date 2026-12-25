@@ -162,7 +162,7 @@ function submitFinanceLead(api) {
       stored ? 'Saved in Airtable FINANCE LEADS. Forward to the dealer, then mark status in Admin.'
              : 'NOT saved in Airtable yet — this email is the record. Create the FINANCE LEADS table.'
     ];
-    GmailApp.sendEmail('legendthompsoncleaning@gmail.com',
+    GmailApp.sendEmail('jelliibeanapp@gmail.com',
       '💳 Finance pre-qual ' + code + ': ' + car + ' — ' + name, lines.join('\n'));
   } catch (err2) { Logger.log('finance lead email failed: ' + err2); }
   if (recordId && typeof crmAutoRouteLead_ === 'function') crmAutoRouteLead_('finance', recordId);

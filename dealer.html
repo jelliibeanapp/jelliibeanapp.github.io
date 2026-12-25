@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dealer CRM — JELLIIBEAN</title>
-<meta name="robots" content="noindex,nofollow">
+
 <style>
 *{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f8f4;color:#202124}
 header{background:#fff;border-bottom:1px solid #e3e8e0;padding:14px 18px;position:sticky;top:0;z-index:5}
@@ -47,24 +47,64 @@ details{margin-top:10px}summary{cursor:pointer;color:#2f9e44;font-weight:700}
 .pipecol{background:#f6f8f4;border:1px solid #e3e8e0;border-radius:12px;padding:10px}
 .pipecol h4{margin:4px 0 8px}
 .barrow{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:14px}
+.pwWrap{position:relative}.pwWrap input{padding-right:54px!important}
+.eyeBtn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;margin:0;padding:0;background:transparent;color:#5f6368;font-size:20px;line-height:1;border-radius:8px}
+.eyeBtn:hover{background:#eef3ec}
+.backLink{display:inline-block;color:#2f9e44;font-weight:700;text-decoration:none;font-size:15px;margin-bottom:14px}
 .barrow span{flex:0 0 150px}.barrow .bar{flex:1;background:#e8f0e8;border-radius:999px;height:14px;overflow:hidden}
 .barrow .bar i{display:block;height:100%;background:linear-gradient(90deg,#2f9e44,#f08c00)}
-</style></head><body>
+</style><!--JB-SEO--><meta name="robots" content="noindex,nofollow"><!--/JB-SEO--></head><body>
 <header><div class="brand"><span class="g">JELLII</span><span class="o">BEAN</span></div>
 <div class="sub">Dealer CRM · dashboard · pipeline · leads · tasks · appointments · inventory · reports · team — no barcode, just log in</div></header>
 <main>
 
 <section id="loginCard" class="card" style="max-width:480px;margin:24px auto">
+<a class="backLink" href="index.html">← Back to Home</a>
 <h2 style="margin-top:0">🏢 Dealer log in</h2>
 <p class="small">Your dealership CRM: JELLIIBEAN leads + your own leads, pipeline, follow-ups, appointments, inventory, reports and team logins. No outside CRM needed.</p>
 <form id="loginForm">
 <label for="email">Login email</label>
 <input id="email" type="email" autocomplete="username" autocapitalize="off" placeholder="you@dealership.com">
 <label for="pw">Password</label>
-<input id="pw" type="password" autocomplete="current-password" placeholder="Your password">
+<span class="pwWrap" style="display:block"><input id="pw" type="password" autocomplete="current-password" placeholder="Your password"><button type="button" class="eyeBtn" data-eye="pw" aria-label="Show password" aria-pressed="false" title="Show / hide password">👁️</button></span>
 <button type="submit" id="loginBtn">Log in to my CRM</button>
 </form>
 <p class="msg" id="loginMsg"></p>
+<p class="small" style="text-align:center;margin:16px 0 0">New dealership? No barcode — register once, log in.</p>
+<button type="button" class="orange" id="registerBtn">Register your dealership</button>
+<div id="registerBox" style="display:none;border-top:1px solid #e3e8e0;margin-top:18px;padding-top:6px">
+<button type="button" class="ghost small" id="registerBackBtn" style="margin-top:10px">← Back to log in</button>
+<h3 style="margin:14px 0 4px">📝 Register your dealership</h3>
+<p class="small">Create your Dealer CRM login. Your account stays <b>Pending</b> until JELLIIBEAN approves it — no leads and no CRM access until approval. Corporate plan is confirmed with you at onboarding; registering here does not charge you.</p>
+<form id="registerForm">
+<label for="regDealerName">Dealership name *</label>
+<input id="regDealerName" autocomplete="organization" placeholder="ABC Motors">
+<label for="regContactName">Your name *</label>
+<input id="regContactName" autocomplete="name" placeholder="First and last name">
+<label for="regEmail">Login email *</label>
+<input id="regEmail" type="email" autocomplete="username" autocapitalize="off" placeholder="you@dealership.com">
+<label for="regPhone">Phone *</label>
+<input id="regPhone" type="tel" autocomplete="tel" placeholder="253-555-0100">
+<label for="regAddress">Dealership address</label>
+<input id="regAddress" autocomplete="street-address" placeholder="Street address">
+<div class="grid2">
+<div><label for="regCity">City *</label><input id="regCity" autocomplete="address-level2" placeholder="Tacoma"></div>
+<div><label for="regState">State *</label><input id="regState" autocomplete="address-level1" maxlength="2" autocapitalize="characters" placeholder="WA"></div>
+</div>
+<label for="regZip">ZIP *</label>
+<input id="regZip" autocomplete="postal-code" maxlength="5" inputmode="numeric" placeholder="98467">
+<label for="regPw">Create password (8+ characters) *</label>
+<span class="pwWrap" style="display:block"><input id="regPw" type="password" autocomplete="new-password" placeholder="Create a password"><button type="button" class="eyeBtn" data-eye="regPw" aria-label="Show password" aria-pressed="false" title="Show / hide password">👁️</button></span>
+<label for="regPw2">Confirm password *</label>
+<span class="pwWrap" style="display:block"><input id="regPw2" type="password" autocomplete="new-password" placeholder="Type it again"><button type="button" class="eyeBtn" data-eye="regPw2" aria-label="Show password" aria-pressed="false" title="Show / hide password">👁️</button></span>
+<label for="regNotes">Anything we should know? (optional)</label>
+<textarea id="regNotes" rows="3" placeholder="Inventory size, CRM you use today, best time to call…"></textarea>
+<input id="regWebsite" name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+<label class="small" style="display:flex;gap:8px;align-items:flex-start;margin-top:14px"><input id="regConsent" type="checkbox" style="width:auto;margin-top:2px"><span>I agree to the <a href="terms.html" target="_blank" rel="noopener">JELLIIBEAN Terms</a> and confirm I am authorized to register this dealership. JELLIIBEAN may contact me about approval and onboarding. *</span></label>
+<button type="submit" class="orange" id="registerSubmitBtn">Register — request approval</button>
+</form>
+<p class="msg" id="registerMsg"></p>
+</div>
 <p class="small"><a href="#" id="forgotLink">Forgot password?</a></p>
 <div id="resetBox" style="display:none">
 <label for="resetEmail">Email for reset link</label>
@@ -73,7 +113,7 @@ details{margin-top:10px}summary{cursor:pointer;color:#2f9e44;font-weight:700}
 </div>
 <div id="newPwBox" style="display:none">
 <label for="newPw">Set a new password (8+ characters)</label>
-<input id="newPw" type="password" autocomplete="new-password">
+<span class="pwWrap" style="display:block"><input id="newPw" type="password" autocomplete="new-password"><button type="button" class="eyeBtn" data-eye="newPw" aria-label="Show password" aria-pressed="false" title="Show / hide password">👁️</button></span>
 <button type="button" class="orange" id="newPwBtn">Save new password</button>
 </div>
 </section>
@@ -238,7 +278,7 @@ details{margin-top:10px}summary{cursor:pointer;color:#2f9e44;font-weight:700}
 <input id="dcrmSource" placeholder="Source name in CRM (JELLIIBEAN)" style="padding:10px;font-size:16px">
 <input id="dcrmLeadEmail" type="email" placeholder="CRM lead-import email (from VinSolutions/Elead)" style="padding:10px;font-size:16px">
 <input id="dcrmWebhook" placeholder="Webhook URL (https://…)" style="padding:10px;font-size:16px">
-<input id="dcrmSecret" type="password" autocomplete="off" placeholder="Webhook secret (blank = keep current)" style="padding:10px;font-size:16px">
+<span class="pwWrap" style="display:block"><input id="dcrmSecret" type="password" autocomplete="off" placeholder="Webhook secret (blank = keep current)" style="padding:10px;font-size:16px"><button type="button" class="eyeBtn" data-eye="dcrmSecret" aria-label="Show password" aria-pressed="false" title="Show / hide password">👁️</button></span>
 <input id="dcrmTerrZips" placeholder="Territory ZIPs/prefixes (984, 98501, 98400-98499)" style="padding:10px;font-size:16px">
 <input id="dcrmTerrStates" placeholder="Territory states (WA, OR)" style="padding:10px;font-size:16px">
 <input id="dcrmTerrCities" placeholder="Territory cities (Tacoma, Seattle)" style="padding:10px;font-size:16px">
@@ -262,9 +302,9 @@ details{margin-top:10px}summary{cursor:pointer;color:#2f9e44;font-weight:700}
 <div class="card" id="pwCard" style="display:none">
 <details><summary>Change my password</summary>
 <label for="curPw">Current password</label>
-<input id="curPw" type="password" autocomplete="current-password">
+<span class="pwWrap" style="display:block"><input id="curPw" type="password" autocomplete="current-password"><button type="button" class="eyeBtn" data-eye="curPw" aria-label="Show password" aria-pressed="false" title="Show / hide password">👁️</button></span>
 <label for="chgPw">New password (8+ characters)</label>
-<input id="chgPw" type="password" autocomplete="new-password">
+<span class="pwWrap" style="display:block"><input id="chgPw" type="password" autocomplete="new-password"><button type="button" class="eyeBtn" data-eye="chgPw" aria-label="Show password" aria-pressed="false" title="Show / hide password">👁️</button></span>
 <button type="button" class="orange" id="chgBtn">Change password</button>
 <p class="msg" id="chgMsg"></p></details>
 <p class="small">Leads are shared with your dealership under the customer's consent. Use them only to contact that customer about their request. Finance leads are pre-qualification only — no credit was pulled; your dealership takes the full application directly.</p>
@@ -292,6 +332,45 @@ document.getElementById('newPwBtn').addEventListener('click',async function(){
    document.getElementById('newPwBox').style.display='none';
    history.replaceState(null,'','dealer.html');}
   else setMsg('loginMsg',j.error||'Reset failed.');}catch(e){setMsg('loginMsg','Network error — try again.');}});
+function togglePw(id,btn){var i=document.getElementById(id);if(!i)return;
+ var show=i.type==='password';i.type=show?'text':'password';
+ btn.textContent=show?'🙈':'👁️';btn.setAttribute('aria-pressed',show?'true':'false');
+ btn.setAttribute('aria-label',show?'Hide password':'Show password');i.focus();}
+document.querySelectorAll('[data-eye]').forEach(function(b){
+ b.addEventListener('click',function(){togglePw(b.getAttribute('data-eye'),b);});});
+function showRegister(open){var b=document.getElementById('registerBox');
+ b.style.display=open?'block':'none';
+ document.getElementById('registerBtn').textContent=open?'Hide registration':'Register your dealership';
+ if(open)b.scrollIntoView({behavior:'smooth',block:'start'});}
+document.getElementById('registerBtn').addEventListener('click',function(){
+ showRegister(document.getElementById('registerBox').style.display==='none');});
+document.getElementById('registerBackBtn').addEventListener('click',function(){
+ showRegister(false);document.getElementById('loginCard').scrollIntoView({behavior:'smooth',block:'start'});
+ document.getElementById('email').focus();});
+if(new URLSearchParams(location.search).get('register')==='1')showRegister(true);
+document.getElementById('registerForm').addEventListener('submit',async function(e){
+ e.preventDefault();var btn=document.getElementById('registerSubmitBtn');
+ var v=function(id){return document.getElementById(id).value.trim();};
+ var pw=document.getElementById('regPw').value,pw2=document.getElementById('regPw2').value;
+ if(!v('regDealerName')||!v('regContactName')||!v('regEmail')||!v('regPhone')||!v('regCity')||v('regState').length!==2||!/^\d{5}$/.test(v('regZip'))){
+  setMsg('registerMsg','Fill dealership, your name, email, phone, city, 2-letter state and 5-digit ZIP.');return;}
+ if(pw.length<8){setMsg('registerMsg','Password needs at least 8 characters.');return;}
+ if(pw!==pw2){setMsg('registerMsg','Passwords do not match — type the same password twice.');return;}
+ if(!document.getElementById('regConsent').checked){
+  setMsg('registerMsg','Check the Terms box so we can review your registration.');return;}
+ btn.disabled=true;btn.textContent='Registering…';setMsg('registerMsg','');
+ try{var j=await post({action:'dealerRegister',dealerName:v('regDealerName'),
+   contactName:v('regContactName'),email:v('regEmail'),phone:v('regPhone'),
+   address:v('regAddress'),city:v('regCity'),state:v('regState').toUpperCase(),
+   zip:v('regZip'),password:pw,confirmPassword:pw2,notes:v('regNotes'),
+   consent:true,website:document.getElementById('regWebsite').value});
+  if(!j.ok){setMsg('registerMsg',j.error||'Registration failed — try again.');return;}
+  document.getElementById('regPw').value='';document.getElementById('regPw2').value='';
+  document.getElementById('email').value=v('regEmail');
+  setMsg('registerMsg',j.message||'Registration received ✓ Your account is Pending approval. We will email you when it is approved — then log in here with the password you just created.',true);
+  btn.textContent='Registered — pending approval ✓';
+ }catch(err){setMsg('registerMsg','Registration backend not live yet, or network error. Try again in a minute.');}
+ finally{btn.disabled=false;if(btn.textContent==='Registering…')btn.textContent='Register — request approval';}});
 document.getElementById('loginForm').addEventListener('submit',async function(e){
  e.preventDefault();var btn=document.getElementById('loginBtn');
  btn.disabled=true;btn.textContent='Logging in…';setMsg('loginMsg','');

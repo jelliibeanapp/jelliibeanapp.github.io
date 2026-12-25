@@ -150,7 +150,7 @@ function submitCarInterest(api) {
       stored ? 'Saved in Airtable CAR REFERRALS. Forward/introduce, then mark status + fee in Admin.'
              : 'NOT saved in Airtable yet — this email is the record. Create the CAR REFERRALS table.'
     ].filter(function (x) { return x !== ''; });
-    GmailApp.sendEmail('legendthompsoncleaning@gmail.com',
+    GmailApp.sendEmail('jelliibeanapp@gmail.com',
       '🚗 Car referral ' + code + ': ' + car + ' — ' + name, lines.join('\n'));
   } catch (err2) { Logger.log('car referral email failed: ' + err2); }
   if (recordId && typeof crmAutoRouteLead_ === 'function') crmAutoRouteLead_('referral', recordId);
