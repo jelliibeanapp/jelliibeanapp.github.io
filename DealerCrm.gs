@@ -36,6 +36,9 @@
 //   if (action === 'dealerUsersList') return dealerUsersList(api);
 //   if (action === 'dealerUserCreate') return dealerUserCreate(api);
 //   if (action === 'dealerUserUpdate') return dealerUserUpdate(api);
+//   if (action === 'dealerDealList') return dealerDealList(api);
+//   if (action === 'dealerDealCreate') return dealerDealCreate(api);
+//   if (action === 'dealerDealUpdate') return dealerDealUpdate(api);
 //
 // Airtable (JelliiBean CRM base) NEW tables:
 // "DEALER USERS": NAME (primary), EMAIL, DEALER ID, DEALER NAME,
@@ -58,6 +61,20 @@
 //   LEAD ID, LEAD NAME, USER ID, USER NAME,
 //   TYPE [Call,Text,Email,Note,Status,Appointment,Task],
 //   NOTES (long), CREATED AT [datetime].
+// "DEALER DEALS": DEAL NAME (primary), DEALER ID, LEAD TYPE, LEAD ID,
+//   CUSTOMER NAME, CUSTOMER PHONE, CUSTOMER EMAIL, LISTING ID, VEHICLE,
+//   STOCK NUMBER, VIN, STAGE [Deal started,Docs ready,Titled &
+//   registered,Ready / in transit,Out for delivery,Delivered,Cancelled],
+//   PAYMENT METHOD [Finance,Cash,Outside lender], PRICE [number],
+//   ACCESSORIES [number], PROTECTION [number], DEALER FEES [number],
+//   TAXES FEES [number], TRADE VALUE [number], TRADE PAYOFF [number],
+//   DOWN PAYMENT [number], APR [number], TERM MONTHS [number],
+//   AMOUNT FINANCED [number], MONTHLY PAYMENT [number], TOTAL [number],
+//   CHECKLIST [long, JSON], DOCUMENTS [long, JSON], DOCS LINK,
+//   TITLE REGISTERED AT [datetime], DELIVERY METHOD,
+//   DELIVERY ETA [datetime], CARRIER, TRACKING, DELIVERY LOCATION,
+//   NOTES [long], ASSIGNED USER ID, ASSIGNED USER NAME, CREATED BY,
+//   CREATED AT [datetime], UPDATED AT [datetime].
 // Add to LISTINGS: DEALER ID, STOCK NUMBER, COST [number],
 //   INTERNAL NOTES (long). COST/INTERNAL NOTES are dealer-only, never
 //   returned by the public listings map.
@@ -792,6 +809,8 @@ function dcrmReportData_(dealerId) {
   try { tasks = dcrmDealerRecords_(dealerTasksTable_(), dealerId).map(dcrmTaskPublic_); } catch (e) {}
   try { appts = dcrmDealerRecords_(dealerAppointmentsTable_(), dealerId).map(dcrmApptPublic_); } catch (e2) {}
   try { inventory = dcrmDealerRecords_(listingsTable_(), dealerId).map(dcrmInventoryPublic_); } catch (e3) {}
+  var deals = [];
+  try { deals = dcrmDealerRecords_(dealerDealsTable_(), dealerId).map(dcrmDealPublic_); } catch (e4) {}
   function tally(rows, keyFn) {
     var out = {};
     rows.forEach(function (r) {
@@ -815,7 +834,7 @@ function dcrmReportData_(dealerId) {
     .filter(function (x) { return x.status !== 'Sold' && x.cost; })
     .reduce(function (s, x) { return s + (Number(x.price || 0) - Number(x.cost || 0)); }, 0);
   return {
-    leads: leads, tasks: tasks, appointments: appts, inventory: inventory,
+    leads: leads, tasks: tasks, appointments: appts, inventory: inventory, deals: deals,
     summary: {
       totalLeads: leads.length, openLeads: open.length,
       hot: leads.filter(function (l) { return l.heat === 'Hot'; }).length,
@@ -857,7 +876,15 @@ function dcrmReportData_(dealerId) {
       inventoryValue: inventoryValue, grossPotential: grossPotential,
       aged60: inventory.filter(function (x) {
         return x.status !== 'Sold' && x.daysInStock >= 60;
-      }).length } };
+      }).length,
+      dealsTotal: deals.length,
+      dealsActive: deals.filter(function (x) {
+        return ['Delivered', 'Cancelled'].indexOf(x.stage) < 0;
+      }).length,
+      dealsDelivered: deals.filter(function (x) { return x.stage === 'Delivered'; }).length,
+      dealPipelineValue: deals.filter(function (x) {
+        return ['Delivered', 'Cancelled'].indexOf(x.stage) < 0;
+      }).reduce(function (sum, x) { return sum + Number(x.total || 0); }, 0) } };
 }
 function dealerCrmDashboard(api) {
   var g = dcrmAuth_(api, null); if (g.error) return g.error;
@@ -894,4 +921,254 @@ function dealerReports(api) {
   });
   return { ok: true, me: g.auth, summary: d.summary,
     leadsCsv: lines.join('\n') };
+}
+
+
+// ---------- premium vehicle-retail deal builder ----------
+// Visual checkout: customer + vehicle, accessories/protection, trade,
+// payment estimate, order progress, title/registration, delivery ETA
+// and a documents checklist. Estimates only; final numbers/approval
+// stay on dealer/lender paperwork. NO SSN/DOB/bank fields ever — the
+// credit application stays on the dealer/lender secure system and is
+// only checked off here. Every deal re-checks DEALER ID server-side.
+
+function dealerDealsTable_() {
+  return PropertiesService.getScriptProperties()
+    .getProperty('DEALER_DEALS_TABLE') || 'DEALER DEALS';
+}
+var DCRM_DEAL_STAGES = ['Deal started', 'Docs ready',
+  'Titled & registered', 'Ready / in transit', 'Out for delivery',
+  'Delivered', 'Cancelled'];
+var DCRM_DEAL_STEPS = ['customer', 'vehicle', 'trade', 'accessories',
+  'payment', 'prequal', 'creditapp', 'review', 'protection', 'docs',
+  'delivery'];
+var DCRM_DEAL_DOCS = ['id', 'insurance', 'title', 'registration',
+  'signed', 'dmv', 'payoff', 'keys'];
+function dcrmDealJson_(v, keys) {
+  var out = {}, src = v;
+  if (typeof src === 'string') {
+    try { src = JSON.parse(src); } catch (e) { src = {}; }
+  }
+  keys.forEach(function (k) { out[k] = !!(src && src[k]); });
+  return out;
+}
+function dcrmDealPublic_(r) {
+  var f = (r && r.fields) || {};
+  return { id: r.id, dealName: f['DEAL NAME'] || '',
+    leadType: f['LEAD TYPE'] || '', leadId: f['LEAD ID'] || '',
+    customerName: f['CUSTOMER NAME'] || '',
+    customerPhone: f['CUSTOMER PHONE'] || '',
+    customerEmail: f['CUSTOMER EMAIL'] || '',
+    listingId: f['LISTING ID'] || '', vehicle: f['VEHICLE'] || '',
+    stockNumber: f['STOCK NUMBER'] || '', vin: f['VIN'] || '',
+    stage: f['STAGE'] || 'Deal started',
+    paymentMethod: f['PAYMENT METHOD'] || 'Finance',
+    price: Number(f['PRICE'] || 0),
+    accessories: Number(f['ACCESSORIES'] || 0),
+    protection: Number(f['PROTECTION'] || 0),
+    dealerFees: Number(f['DEALER FEES'] || 0),
+    taxesFees: Number(f['TAXES FEES'] || 0),
+    tradeValue: Number(f['TRADE VALUE'] || 0),
+    tradePayoff: Number(f['TRADE PAYOFF'] || 0),
+    downPayment: Number(f['DOWN PAYMENT'] || 0),
+    apr: Number(f['APR'] || 0), termMonths: Number(f['TERM MONTHS'] || 0),
+    amountFinanced: Number(f['AMOUNT FINANCED'] || 0),
+    monthlyPayment: Number(f['MONTHLY PAYMENT'] || 0),
+    total: Number(f['TOTAL'] || 0),
+    checklist: dcrmDealJson_(f['CHECKLIST'], DCRM_DEAL_STEPS),
+    documents: dcrmDealJson_(f['DOCUMENTS'], DCRM_DEAL_DOCS),
+    docsLink: f['DOCS LINK'] || '',
+    titleRegisteredAt: f['TITLE REGISTERED AT'] || '',
+    deliveryMethod: f['DELIVERY METHOD'] || '',
+    deliveryEta: f['DELIVERY ETA'] || '', carrier: f['CARRIER'] || '',
+    tracking: f['TRACKING'] || '',
+    deliveryLocation: f['DELIVERY LOCATION'] || '',
+    notes: f['NOTES'] || '',
+    assignedUserId: f['ASSIGNED USER ID'] || '',
+    assignedUserName: f['ASSIGNED USER NAME'] || '',
+    createdAt: f['CREATED AT'] || r.createdTime || '',
+    updatedAt: f['UPDATED AT'] || '' };
+}
+function dcrmDealSensitive_(api) {
+  var bad = ['ssn', 'socialSecurity', 'social_security', 'dob',
+    'dateOfBirth', 'bankAccount', 'routingNumber', 'accountNumber'];
+  return bad.some(function (k) {
+    return api && api[k] != null && String(api[k]).trim() !== '';
+  });
+}
+// Optional lead/inventory links must belong to this dealership.
+function dcrmDealLinkOk_(api, dealerId) {
+  var leadType = clClean_(api && api.leadType, 20);
+  var leadId = clClean_(api && api.leadId, 40);
+  if (leadId) {
+    var tables = dcrmLeadTables_();
+    if (!tables[leadType] || !/^rec[A-Za-z0-9]+$/.test(leadId)) return false;
+    try {
+      var lead = airtableGet('/' + BASE_ID + '/' +
+        encodeURIComponent(tables[leadType]) + '/' + leadId);
+      if (((lead.fields || {})['ASSIGNED DEALER ID'] || '') !== dealerId) {
+        return false;
+      }
+    } catch (e) { return false; }
+  }
+  var listingId = clClean_(api && api.listingId, 40);
+  if (listingId) {
+    if (!/^rec[A-Za-z0-9]+$/.test(listingId)) return false;
+    try {
+      var listing = airtableGet('/' + BASE_ID + '/' +
+        encodeURIComponent(listingsTable_()) + '/' + listingId);
+      if (((listing.fields || {})['DEALER ID'] || '') !== dealerId) {
+        return false;
+      }
+    } catch (e2) { return false; }
+  }
+  return true;
+}
+function dcrmDealFields_(api, auth) {
+  function num(v) { var n = clNum_(v); return n == null ? 0 : Math.max(0, n); }
+  var price = num(api.price), accessories = num(api.accessories);
+  var protection = num(api.protection), dealerFees = num(api.dealerFees);
+  var taxesFees = num(api.taxesFees), tradeValue = num(api.tradeValue);
+  var tradePayoff = num(api.tradePayoff), down = num(api.downPayment);
+  var apr = Math.min(40, num(api.apr));
+  var term = Math.min(120, Math.round(num(api.termMonths)));
+  var method = ['Finance', 'Cash', 'Outside lender']
+    .indexOf(api.paymentMethod) >= 0 ? api.paymentMethod : 'Finance';
+  var stage = DCRM_DEAL_STAGES.indexOf(api.stage) >= 0
+    ? api.stage : 'Deal started';
+  var subtotal = price + accessories + protection + dealerFees + taxesFees;
+  var equity = tradeValue - tradePayoff;
+  var financed = Math.max(0, subtotal - equity - down);
+  var monthly = 0;
+  if (method !== 'Cash' && financed > 0 && term > 0) {
+    var r = apr / 1200;
+    monthly = r > 0 ? financed * r / (1 - Math.pow(1 + r, -term))
+      : financed / term;
+  }
+  function money2(n) { return Math.round(n * 100) / 100; }
+  var customer = clClean_(api.customerName, 120);
+  var vehicle = clClean_(api.vehicle, 160);
+  var docsLink = clClean_(api.docsLink, 500);
+  if (docsLink && !/^https:\/\//i.test(docsLink)) docsLink = '';
+  return dcrmCleanFields_({
+    'DEAL NAME': clClean_(customer + ' — ' + vehicle, 200),
+    'DEALER ID': auth.dealerId,
+    'LEAD TYPE': clClean_(api.leadType, 20),
+    'LEAD ID': clClean_(api.leadId, 40),
+    'CUSTOMER NAME': customer,
+    'CUSTOMER PHONE': clClean_(api.customerPhone, 40),
+    'CUSTOMER EMAIL': clEmail_(api.customerEmail),
+    'LISTING ID': clClean_(api.listingId, 40),
+    'VEHICLE': vehicle, 'STOCK NUMBER': clClean_(api.stockNumber, 80),
+    'VIN': clClean_(api.vin, 17).toUpperCase(),
+    'STAGE': stage, 'PAYMENT METHOD': method,
+    'PRICE': money2(price), 'ACCESSORIES': money2(accessories),
+    'PROTECTION': money2(protection), 'DEALER FEES': money2(dealerFees),
+    'TAXES FEES': money2(taxesFees), 'TRADE VALUE': money2(tradeValue),
+    'TRADE PAYOFF': money2(tradePayoff), 'DOWN PAYMENT': money2(down),
+    'APR': apr, 'TERM MONTHS': term,
+    'AMOUNT FINANCED': money2(financed),
+    'MONTHLY PAYMENT': money2(monthly), 'TOTAL': money2(subtotal),
+    'CHECKLIST': JSON.stringify(dcrmDealJson_(api.checklist, DCRM_DEAL_STEPS)),
+    'DOCUMENTS': JSON.stringify(dcrmDealJson_(api.documents, DCRM_DEAL_DOCS)),
+    'DOCS LINK': docsLink,
+    'TITLE REGISTERED AT': clClean_(api.titleRegisteredAt, 40),
+    'DELIVERY METHOD': clClean_(api.deliveryMethod, 60),
+    'DELIVERY ETA': clClean_(api.deliveryEta, 40),
+    'CARRIER': clClean_(api.carrier, 120),
+    'TRACKING': clClean_(api.tracking, 120),
+    'DELIVERY LOCATION': clClean_(api.deliveryLocation, 240),
+    'NOTES': clClean_(api.notes, 2000),
+    'ASSIGNED USER ID': auth.userId || '',
+    'ASSIGNED USER NAME': auth.name || '',
+    'UPDATED AT': dcrmNow_() });
+}
+function dealerDealList(api) {
+  var g = dcrmAuth_(api, null); if (g.error) return g.error;
+  try {
+    var deals = dcrmDealerRecords_(dealerDealsTable_(), g.auth.dealerId)
+      .map(dcrmDealPublic_);
+    deals.sort(function (a, b) {
+      return String(b.updatedAt || b.createdAt)
+        .localeCompare(String(a.updatedAt || a.createdAt));
+    });
+    return { ok: true, deals: deals, counts: {
+      total: deals.length,
+      active: deals.filter(function (d) {
+        return ['Delivered', 'Cancelled'].indexOf(d.stage) < 0;
+      }).length,
+      delivered: deals.filter(function (d) {
+        return d.stage === 'Delivered';
+      }).length } };
+  } catch (e) {
+    return { ok: false, error: 'DEALER DEALS table not ready yet — create it in Airtable (see DealerCrm.gs header).' };
+  }
+}
+function dealerDealCreate(api) {
+  var g = dcrmAuth_(api, DCRM_EDIT_ROLES); if (g.error) return g.error;
+  if (dcrmDealSensitive_(api)) {
+    return { ok: false, error: 'No SSN, date of birth or bank info in JELLIIBEAN. Use your dealership/lender secure credit application.' };
+  }
+  if (!clClean_(api && api.customerName, 120) ||
+      !clClean_(api && api.vehicle, 160) || !clNum_(api && api.price)) {
+    return { ok: false, error: 'Customer, vehicle and vehicle price required.' };
+  }
+  if (!dcrmDealLinkOk_(api, g.auth.dealerId)) {
+    return { ok: false, error: 'Lead or vehicle not found for your dealership.' };
+  }
+  var fields = dcrmDealFields_(api, g.auth);
+  fields['CREATED BY'] = g.auth.name || g.auth.email || '';
+  fields['CREATED AT'] = dcrmNow_();
+  try {
+    var created = airtablePost('/' + BASE_ID + '/' +
+      encodeURIComponent(dealerDealsTable_()),
+      { fields: fields, typecast: true });
+    var deal = dcrmDealPublic_(created);
+    dcrmLog_(g.auth, 'Note', 'Deal built: ' + deal.customerName +
+      ' — ' + deal.vehicle + ' (' + deal.stage + ')',
+      deal.leadType, deal.leadId, deal.customerName, '');
+    return { ok: true, deal: deal };
+  } catch (e) {
+    return { ok: false, error: 'Could not save deal — create the DEALER DEALS table first (see DealerCrm.gs header).' };
+  }
+}
+function dealerDealUpdate(api) {
+  var g = dcrmAuth_(api, DCRM_EDIT_ROLES); if (g.error) return g.error;
+  if (dcrmDealSensitive_(api)) {
+    return { ok: false, error: 'No SSN, date of birth or bank info in JELLIIBEAN. Use your dealership/lender secure credit application.' };
+  }
+  var id = clClean_(api && api.dealId, 40);
+  if (!/^rec[A-Za-z0-9]+$/.test(id)) return { ok: false, error: 'Deal not found.' };
+  if (!clClean_(api.customerName, 120) || !clClean_(api.vehicle, 160) ||
+      !clNum_(api.price)) {
+    return { ok: false, error: 'Customer, vehicle and vehicle price required.' };
+  }
+  var rec;
+  try {
+    rec = airtableGet('/' + BASE_ID + '/' +
+      encodeURIComponent(dealerDealsTable_()) + '/' + id);
+  } catch (e) { return { ok: false, error: 'Deal not found.' }; }
+  if (((rec.fields || {})['DEALER ID'] || '') !== g.auth.dealerId) {
+    return { ok: false, error: 'Deal not found.' };
+  }
+  if (!dcrmDealLinkOk_(api, g.auth.dealerId)) {
+    return { ok: false, error: 'Lead or vehicle not found for your dealership.' };
+  }
+  try {
+    var updated = airtablePatch('/' + BASE_ID + '/' +
+      encodeURIComponent(dealerDealsTable_()) + '/' + id,
+      { fields: dcrmDealFields_(api, g.auth), typecast: true });
+    // Airtable PATCH may return only changed fields; re-read for truth.
+    try {
+      updated = airtableGet('/' + BASE_ID + '/' +
+        encodeURIComponent(dealerDealsTable_()) + '/' + id);
+    } catch (e2) {}
+    var deal = dcrmDealPublic_(updated);
+    dcrmLog_(g.auth, 'Note', 'Deal updated: ' + deal.customerName +
+      ' — ' + deal.vehicle + ' (' + deal.stage + ')',
+      deal.leadType, deal.leadId, deal.customerName, '');
+    return { ok: true, deal: deal };
+  } catch (e3) {
+    return { ok: false, error: 'Deal update failed — check the DEALER DEALS table fields.' };
+  }
 }

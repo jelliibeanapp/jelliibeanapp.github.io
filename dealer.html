@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dealer CRM — JELLIIBEAN</title>
+<title>Dealer CRM & Vehicle Retail — JELLIIBEAN</title>
 
 <style>
 *{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f8f4;color:#202124}
@@ -53,11 +53,88 @@ details{margin-top:10px}summary{cursor:pointer;color:#2f9e44;font-weight:700}
 .backLink{display:inline-block;color:#2f9e44;font-weight:700;text-decoration:none;font-size:15px;margin-bottom:14px}
 .barrow span{flex:0 0 150px}.barrow .bar{flex:1;background:#e8f0e8;border-radius:999px;height:14px;overflow:hidden}
 .barrow .bar i{display:block;height:100%;background:linear-gradient(90deg,#2f9e44,#f08c00)}
-</style><!--JB-SEO--><meta name="robots" content="noindex,nofollow"><!--/JB-SEO--></head><body>
+</style><!--JB-SEO--><meta name="robots" content="noindex,nofollow"><!--/JB-SEO-->
+<style id="jb-retail-theme">
+:root{--jb-green:#22c55e;--jb-green2:#15803d;--jb-orange:#f59e0b;--jb-orange2:#ea580c;--jb-ink:#07130c;--jb-panel:#0c1f14;--jb-line:#dbe7dc}
+body{background:radial-gradient(900px 520px at 12% -8%,rgba(34,197,94,.34),transparent 62%),radial-gradient(820px 520px at 96% 0,rgba(245,158,11,.30),transparent 58%),linear-gradient(180deg,#06130b 0,#0a2113 330px,#eef5ee 331px,#f7faf5 100%);color:#17211a}
+header{background:rgba(6,19,11,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.12);color:#fff;padding:16px 22px}
+header .brand{font-size:31px;text-shadow:0 2px 18px rgba(34,197,94,.35)}header .brand .g{color:#4ade80}header .brand .o{color:#fbbf24}
+header .sub{color:#cfe8d4;font-size:14px}
+main{max-width:1240px;padding:20px 16px 44px}
+.card{border:1px solid rgba(21,128,61,.14);border-radius:22px;padding:20px;box-shadow:0 18px 45px rgba(7,35,18,.10)}
+input,select,textarea{border:1.5px solid #cfddd1;border-radius:13px;background:#fbfdfb}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(34,197,94,.20);border-color:var(--jb-green2)}
+button{background:linear-gradient(135deg,var(--jb-green2),var(--jb-green));border-radius:13px;box-shadow:0 10px 24px rgba(21,128,61,.22)}
+button.orange{background:linear-gradient(135deg,var(--jb-orange2),var(--jb-orange));box-shadow:0 10px 24px rgba(234,88,12,.24)}
+button.ghost{background:#fff;box-shadow:none}
+.tabs{position:sticky;top:78px;z-index:4;background:rgba(6,19,11,.92);backdrop-filter:blur(12px);padding:8px;border-radius:999px;box-shadow:0 16px 38px rgba(0,0,0,.24);overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}.tabs button{flex:0 0 auto;background:transparent;color:#dff5e3;border:1px solid rgba(255,255,255,.16);box-shadow:none}
+.tabs button.on{background:linear-gradient(135deg,var(--jb-green),#84cc16);color:#04150a;border-color:transparent}
+.kpi{border-radius:18px;border:1px solid rgba(21,128,61,.14);box-shadow:0 12px 28px rgba(7,35,18,.07);padding:16px 10px}
+.kpi b{font-size:29px;color:#0b3d20}.lead{border-radius:18px;box-shadow:0 10px 26px rgba(7,35,18,.06)}
+.retailHero{position:relative;overflow:hidden;color:#fff;border-radius:30px;padding:34px;margin:8px 0 20px;background:radial-gradient(620px 360px at 88% 8%,rgba(245,158,11,.46),transparent 62%),radial-gradient(700px 420px at 8% 100%,rgba(34,197,94,.42),transparent 60%),linear-gradient(135deg,#04150a,#0b351b 58%,#3b2403);box-shadow:0 30px 70px rgba(0,0,0,.30)}
+.retailHero:before{content:"";position:absolute;inset:auto -12% -48% 34%;height:330px;border:2px solid rgba(74,222,128,.35);border-radius:50%;transform:rotate(-8deg)}
+.retailHeroGrid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:7px 12px;border-radius:999px;font-weight:800;font-size:13px}
+.retailHero h1{font-size:clamp(38px,6vw,68px);line-height:.98;margin:16px 0 14px;letter-spacing:-1.5px;text-transform:uppercase}
+.retailHero h1 .o{color:#fbbf24}.retailHero p{font-size:18px;line-height:1.55;color:#e4f5e8;max-width:620px}
+.heroChips{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.heroChips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:9px 13px;font-weight:700}
+.checkoutMock{background:rgba(255,255,255,.96);color:#17211a;border-radius:24px;padding:18px;box-shadow:0 28px 60px rgba(0,0,0,.34);transform:rotate(1deg)}
+.checkoutMock h3{margin:0 0 4px}.mockGrid{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;margin-top:14px}
+.mockStep{display:flex;gap:8px;align-items:center;padding:7px 0;font-size:14px;font-weight:650}.mockStep i{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#dcfce7;color:#15803d;font-style:normal;flex:0 0 auto}
+.mockVehicle{background:linear-gradient(135deg,#052e16,#14532d 58%,#92400e);color:#fff;border-radius:18px;padding:16px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end}
+.mockVehicle b{font-size:23px}.mockVehicle span{color:#dcfce7}.mockPrice{font-size:34px;font-weight:900;color:#fbbf24}
+.retailBanner{display:flex;justify-content:space-between;gap:18px;align-items:center;color:#fff;border-radius:24px;padding:22px;margin:14px 0;background:radial-gradient(520px 260px at 92% 0,rgba(245,158,11,.52),transparent 62%),linear-gradient(120deg,#052e16,#14532d 62%,#713f12);box-shadow:0 22px 48px rgba(7,35,18,.22)}
+.retailBanner h2{margin:0 0 6px;font-size:30px}.retailBanner p{margin:0;color:#dcfce7;line-height:1.5}.retailBanner .row{flex:0 0 auto}
+.dealTop{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.dealTop select{flex:1;min-width:220px}.dealTop button{width:auto;margin:0}
+.dealGrid{display:grid;grid-template-columns:290px minmax(0,1fr) 340px;gap:16px;align-items:start}
+.dealGrid .card{margin:0}.dealSticky{position:sticky;top:150px}
+.dealStep{display:flex;gap:11px;padding:12px;border:1px solid #e0eadf;border-radius:15px;margin:9px 0;background:#fbfdfb;cursor:pointer}
+.dealStep input{width:22px;height:22px;flex:0 0 auto;margin-top:2px;accent-color:#15803d}.dealStep b{display:block}.dealStep span{font-size:12.5px;color:#647067;line-height:1.4}
+.dealStep.done{background:#ecfdf3;border-color:#86efac}.dealStep.done b{color:#14532d}
+.progressTrack{height:13px;background:#e5eee6;border-radius:999px;overflow:hidden}.progressTrack i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16,#f59e0b);border-radius:999px;transition:width .3s}
+.summaryVehicle{overflow:hidden;border-radius:18px;background:linear-gradient(135deg,#052e16,#14532d 60%,#92400e);color:#fff;margin:-4px -4px 16px}
+.summaryVehicle img{width:100%;height:190px;object-fit:cover;display:block}.summaryVehicle .svBody{padding:16px}.summaryVehicle h3{margin:0 0 5px;font-size:24px}.summaryVehicle p{margin:0;color:#dcfce7}
+.sumLine{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed #dbe7dc;font-size:15px}.sumLine.total{font-size:19px;font-weight:900;border-bottom:0;color:#0b3d20}
+.monthlyBox{background:#052e16;color:#fff;border-radius:18px;padding:17px;margin-top:15px}.monthlyBox b{display:block;font-size:38px;color:#fbbf24;line-height:1}.monthlyBox span{color:#dcfce7;font-size:13px}
+.timeline{position:relative;margin:16px 0 4px;padding-left:28px}.timeline:before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:3px;background:#dbe7dc;border-radius:99px}
+.tlItem{position:relative;padding:9px 0;color:#718075}.tlItem:before{content:"";position:absolute;left:-27px;top:13px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid #b8cbb9;z-index:1}
+.tlItem.done{color:#14532d;font-weight:750}.tlItem.done:before{background:#22c55e;border-color:#bbf7d0}.tlItem.current{color:#9a3412;font-weight:900}.tlItem.current:before{background:#f59e0b;border-color:#fed7aa;box-shadow:0 0 0 6px rgba(245,158,11,.16)}
+.docGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.docGrid label{display:flex;gap:8px;align-items:center;margin:0;padding:11px;border:1px solid #e0eadf;border-radius:13px;color:#26332a;font-size:14px;background:#fbfdfb}.docGrid input{width:20px;height:20px;accent-color:#15803d}
+@media(max-width:1050px){.dealGrid{grid-template-columns:260px minmax(0,1fr)}.dealSummary{grid-column:1/-1}.dealSticky{position:static}}
+@media(max-width:760px){main{padding:14px 10px 36px}.retailHero{padding:24px 19px;border-radius:24px}.retailHeroGrid,.mockGrid,.dealGrid{grid-template-columns:1fr}.retailBanner{align-items:flex-start;flex-direction:column}.tabs{top:86px;border-radius:20px}.docGrid{grid-template-columns:1fr}.dealTop button{flex:1}}
+@media print{header,.tabs,.retailHero,.retailBanner,.dealTop button,#meLine{display:none!important}body{background:#fff}main{max-width:none}.dealGrid{grid-template-columns:1fr 1fr}.card{box-shadow:none}}
+</style>
+</head><body>
 <header><div class="brand"><span class="g">JELLII</span><span class="o">BEAN</span></div>
-<div class="sub">Dealer CRM · dashboard · pipeline · leads · tasks · appointments · inventory · reports · team — no barcode, just log in</div></header>
+<div class="sub">Vehicle retail CRM · leads · deal builder · checkout progress · delivery · documents — no barcode, just log in</div></header>
 <main>
 
+
+<section class="retailHero" id="retailHero">
+ <div class="retailHeroGrid">
+  <div>
+   <span class="eyebrow">🫘 JELLIIBEAN Dealer CRM</span>
+   <h1>Vehicle retail.<br><span class="o">First lead</span> to final sale.</h1>
+   <p>One easy platform for your dealership: hot leads, inventory, a visual deal builder, checkout progress, documents, title/registration and delivery — in your JELLIIBEAN green + orange.</p>
+   <div class="heroChips"><span>🔥 Hot leads first</span><span>🧾 Build the deal</span><span>🚚 Track delivery</span><span>📁 Docs in one place</span></div>
+  </div>
+  <div class="checkoutMock" aria-label="Deal checkout preview">
+   <h3>Build your deal</h3><div class="small">Checkout progress your team can follow at a glance.</div>
+   <div class="mockGrid">
+    <div>
+     <div class="mockStep"><i>✓</i>Customer details</div>
+     <div class="mockStep"><i>✓</i>Vehicle + trade-in</div>
+     <div class="mockStep"><i>✓</i>Payment + pre-qual</div>
+     <div class="mockStep"><i>✓</i>Review offer</div>
+     <div class="mockStep"><i>✓</i>Title + registration</div>
+     <div class="mockStep"><i>✓</i>Delivery scheduled</div>
+    </div>
+    <div class="mockVehicle"><span>Order summary</span><b>Your next vehicle</b><span>Price · trade · down · taxes · fees</span><div class="mockPrice">$—/mo</div><span>Delivery ETA shown on every deal</span></div>
+   </div>
+  </div>
+ </div>
+</section>
 <section id="loginCard" class="card" style="max-width:480px;margin:24px auto">
 <a class="backLink" href="index.html">← Back to Home</a>
 <h2 style="margin-top:0">🏢 Dealer log in</h2>
@@ -122,6 +199,7 @@ details{margin-top:10px}summary{cursor:pointer;color:#2f9e44;font-weight:700}
 <nav class="tabs" id="crmTabs">
 <button type="button" data-tab="dashboard" class="on">🏠 Dashboard</button>
 <button type="button" data-tab="pipeline">📊 Pipeline</button>
+<button type="button" data-tab="dealbuilder">🧾 Deal Builder</button>
 <button type="button" data-tab="leads">👥 Leads</button>
 <button type="button" data-tab="tasks">✅ Tasks</button>
 <button type="button" data-tab="appointments">📅 Appointments</button>
@@ -133,6 +211,11 @@ details{margin-top:10px}summary{cursor:pointer;color:#2f9e44;font-weight:700}
 <p class="small" id="meLine"></p>
 
 <section data-pane="dashboard">
+
+<div class="retailBanner">
+ <div><h2>🧾 Vehicle retail command center</h2><p>Turn a hot lead into a finished deal: vehicle, trade, payment, documents, title/registration and delivery — all tracked in one checkout.</p></div>
+ <div class="row"><button type="button" class="orange" data-open-deal>Build a deal →</button><button type="button" class="ghost" data-open-inventory>View inventory</button></div>
+</div>
 <div class="kpis" id="dashKpis"></div>
 <div class="card"><h3 style="margin-top:0">🔥 Hot leads — work these first</h3><div id="dashHot"><p class="small">Loading…</p></div></div>
 <div class="card"><h3 style="margin-top:0">✅ Tasks due</h3><div id="dashTasks"></div></div>
@@ -144,6 +227,105 @@ details{margin-top:10px}summary{cursor:pointer;color:#2f9e44;font-weight:700}
 <div class="card"><h3 style="margin-top:0">📊 Pipeline</h3>
 <p class="small">Every lead by stage, hottest first in each column. Change a stage right on the card.</p>
 <div class="pipe" id="pipeBoard"></div></div>
+</section>
+
+
+<section data-pane="dealbuilder" style="display:none">
+<div class="card">
+ <div class="dealTop">
+  <div style="flex:1;min-width:240px"><h2 style="margin:0">🧾 Deal Builder — vehicle checkout</h2>
+  <p class="small" style="margin:5px 0 0">Build the deal left to right. Numbers update live. Save it, print the summary, or copy a customer progress update.</p></div>
+  <select id="dbSaved" aria-label="Saved deals"><option value="">Saved deals…</option></select>
+  <button type="button" class="ghost" id="dbNew">＋ New deal</button>
+  <button type="button" class="orange" id="dbSave">Save deal</button>
+  <button type="button" class="ghost" id="dbPrint">🖨 Print</button>
+  <button type="button" class="ghost" id="dbCopy">Copy update</button>
+ </div>
+ <p class="msg" id="dbMsg"></p>
+</div>
+
+<div class="dealGrid">
+ <aside class="card dealSticky">
+  <h3 style="margin-top:0">Build your deal</h3>
+  <div class="progressTrack"><i id="dbProgressBar"></i></div>
+  <p class="small"><b id="dbProgressText">0% ready</b> · <span id="dbNextStep">Start with customer details.</span></p>
+  <div id="dbSteps"></div>
+  <p class="small">🔒 No SSN, date of birth or bank info in JELLIIBEAN. Credit application stays on your dealership/lender secure system — check it off here when sent.</p>
+ </aside>
+
+ <div>
+  <div class="card">
+   <h3 style="margin-top:0">1 · Customer + vehicle</h3>
+   <div class="grid2">
+    <div><label for="dbLead">Pick a lead</label><select id="dbLead"><option value="">Manual customer…</option></select></div>
+    <div><label for="dbVehiclePick">Pick from my inventory</label><select id="dbVehiclePick"><option value="">Manual vehicle…</option></select></div>
+    <div><label for="dbCustomer">Customer name *</label><input id="dbCustomer" placeholder="Customer name"></div>
+    <div><label for="dbPhone">Phone</label><input id="dbPhone" placeholder="253-555-0100"></div>
+    <div><label for="dbEmail">Email</label><input id="dbEmail" type="email" placeholder="customer@email.com"></div>
+    <div><label for="dbVehicle">Vehicle *</label><input id="dbVehicle" placeholder="2022 Toyota Tacoma SR5"></div>
+    <div><label for="dbStock">Stock #</label><input id="dbStock" placeholder="Stock #"></div>
+    <div><label for="dbVin">VIN (dealer record)</label><input id="dbVin" maxlength="17" placeholder="17-character VIN"></div>
+   </div>
+  </div>
+
+  <div class="card">
+   <h3 style="margin-top:0">2 · Numbers</h3>
+   <div class="grid2">
+    <div><label for="dbPrice">Vehicle price $ *</label><input id="dbPrice" inputmode="decimal" placeholder="32900"></div>
+    <div><label for="dbAccessories">Accessories $</label><input id="dbAccessories" inputmode="decimal" placeholder="0"></div>
+    <div><label for="dbProtection">Protection products $</label><input id="dbProtection" inputmode="decimal" placeholder="0"></div>
+    <div><label for="dbDealerFees">Dealer fees $</label><input id="dbDealerFees" inputmode="decimal" placeholder="0"></div>
+    <div><label for="dbTaxes">Taxes + title/registration fees $</label><input id="dbTaxes" inputmode="decimal" placeholder="0"></div>
+    <div><label for="dbTradeValue">Trade-in value $</label><input id="dbTradeValue" inputmode="decimal" placeholder="0"></div>
+    <div><label for="dbTradePayoff">Trade payoff owed $</label><input id="dbTradePayoff" inputmode="decimal" placeholder="0"></div>
+    <div><label for="dbDown">Down payment $</label><input id="dbDown" inputmode="decimal" placeholder="0"></div>
+    <div><label for="dbPaymentMethod">Payment method</label><select id="dbPaymentMethod"><option>Finance</option><option>Cash</option><option>Outside lender</option></select></div>
+    <div><label for="dbTerm">Loan term (months)</label><input id="dbTerm" inputmode="numeric" value="60"></div>
+    <div><label for="dbApr">APR % (estimate)</label><input id="dbApr" inputmode="decimal" placeholder="7.9"></div>
+    <div><label for="dbStage">Order progress</label><select id="dbStage">
+      <option>Deal started</option><option>Docs ready</option><option>Titled &amp; registered</option>
+      <option>Ready / in transit</option><option>Out for delivery</option><option>Delivered</option><option>Cancelled</option>
+    </select></div>
+   </div>
+   <p class="small">Payment is an estimate for planning only — final APR, term, taxes, fees and approval come from your dealership/lender paperwork.</p>
+  </div>
+
+  <div class="card">
+   <h3 style="margin-top:0">3 · Order progress + delivery</h3>
+   <div class="timeline" id="dbTimeline"></div>
+   <div class="grid2">
+    <div><label for="dbTitleDate">Titled + registered date/time</label><input id="dbTitleDate" type="datetime-local"></div>
+    <div><label for="dbDeliveryEta">Delivery ETA</label><input id="dbDeliveryEta" type="datetime-local"></div>
+    <div><label for="dbDeliveryMethod">Delivery method</label><select id="dbDeliveryMethod"><option>Pickup at dealership</option><option>Home delivery</option><option>Carrier / transport</option><option>Other</option></select></div>
+    <div><label for="dbCarrier">Carrier / driver</label><input id="dbCarrier" placeholder="Carrier or driver name"></div>
+    <div><label for="dbTracking">Tracking / reference #</label><input id="dbTracking" placeholder="Tracking or order reference"></div>
+    <div><label for="dbDeliveryLocation">Delivery location</label><input id="dbDeliveryLocation" placeholder="Dealership or delivery city/address"></div>
+   </div>
+  </div>
+
+  <div class="card">
+   <h3 style="margin-top:0">4 · Documents</h3>
+   <div class="docGrid" id="dbDocs"></div>
+   <label for="dbDocsLink">Secure documents link (your dealer system)</label>
+   <input id="dbDocsLink" placeholder="https://your-secure-dealer-system/…">
+   <p class="small">Link only to your dealership's secure document system. Do not paste public links or upload SSN/bank documents here.</p>
+   <label for="dbNotes">Deal notes</label>
+   <textarea id="dbNotes" rows="3" placeholder="Accessories promised, payoff letter due, delivery instructions…"></textarea>
+  </div>
+ </div>
+
+ <aside class="card dealSticky dealSummary">
+  <div class="summaryVehicle">
+   <img id="dbPhoto" alt="" style="display:none">
+   <div class="svBody"><span class="small" style="color:#bbf7d0">ORDER SUMMARY</span>
+   <h3 id="dbSumVehicle">Pick a vehicle</h3><p id="dbSumMeta">Customer + stock details show here.</p></div>
+  </div>
+  <div id="dbSummaryLines"></div>
+  <div class="monthlyBox"><span id="dbMonthlyLabel">ESTIMATED PAYMENT</span><b id="dbMonthly">$0/mo</b><span id="dbMonthlyMeta">Add price, down, APR and term.</span></div>
+  <p class="small" id="dbDeliverySummary" style="margin-top:14px">🚚 Delivery ETA not set yet.</p>
+  <button type="button" class="orange" id="dbSave2">Save this deal</button>
+ </aside>
+</div>
 </section>
 
 <section data-pane="tasks" style="display:none">
@@ -590,7 +772,7 @@ async function loadDashboard(){
   el('dashKpis').innerHTML=kpiCards([[s.openLeads,'Open leads'],[s.hot,'🔥 Hot'],
    [s.tasksOverdue,'⚠️ Overdue tasks'],[s.appointmentsUpcoming,'📅 Upcoming appts'],
    [s.sold,'Sold'],[s.conversionPct+'%','Conversion'],
-   [money(s.pipelineValue),'Pipeline value'],[s.inventoryLive+' / '+s.inventoryTotal,'Inventory live / total']]);
+   [money(s.pipelineValue),'Pipeline value'],[(s.dealsActive||0),'🧾 Active deals'],[s.inventoryLive+' / '+s.inventoryTotal,'Inventory live / total']]);
   el('dashHot').innerHTML=j.hotLeads.length?j.hotLeads.map(leadMini).join(''):'<p class="small">No hot leads right now.</p>';
   el('dashTasks').innerHTML=j.todayTasks.length?j.todayTasks.map(taskRow).join(''):'<p class="small">No open tasks. Add follow-ups from Tasks or any lead.</p>';
   el('dashAppts').innerHTML=j.upcomingAppointments.length?j.upcomingAppointments.map(apptRow).join(''):'<p class="small">No upcoming appointments.</p>';
@@ -869,4 +1051,260 @@ showPortal=function(d){_showPortal(d);showTab(crmTab||'dashboard');loadTeam();lo
 var _loadQueue=loadQueue;
 loadQueue=async function(){await _loadQueue();renderPipeline();};
 if(token){showTab('dashboard');loadTeam();}
+
+/* ===== Premium vehicle-retail Deal Builder ===== */
+var dbCurrentId='',dbInventory=[],dbDeals=[],dbLeadMeta=null;
+var DB_STEPS=[
+ ['customer','Customer details','Name + best phone/email'],
+ ['vehicle','Vehicle selected','Stock #, VIN and price locked'],
+ ['trade','Trade-in reviewed','Value + payoff checked'],
+ ['accessories','Accessories','Add-ons priced into the deal'],
+ ['payment','Payment method','Cash, finance or outside lender'],
+ ['prequal','Finance pre-qualification','No SSN here — pre-qual only'],
+ ['creditapp','Credit application sent','Dealer/lender secure system only'],
+ ['review','Review your offer','Customer approved the numbers'],
+ ['protection','Protection','Products accepted or declined'],
+ ['docs','DMV paperwork','Title, registration, taxes + fees'],
+ ['delivery','Delivery scheduled','Pickup, home delivery or carrier']];
+var DB_DOCS=[
+ ['id','Customer ID checked'],['insurance','Insurance confirmed'],
+ ['title','Title ready'],['registration','Registration ready'],
+ ['signed','Signed documents'],['dmv','DMV paperwork filed'],
+ ['payoff','Trade payoff letter'],['keys','Keys / accessories ready']];
+var DB_STAGES=['Deal started','Docs ready','Titled & registered','Ready / in transit','Out for delivery','Delivered'];
+function dbNum(id){var n=parseFloat(String(el(id).value||'').replace(/[^0-9.-]/g,''));return isNaN(n)?0:n;}
+function dbVal(id){return el(id).value.trim();}
+function dbSet(id,v){el(id).value=(v==null?'':v);}
+function dbLocalInput(v){if(!v)return '';var d=new Date(v);if(isNaN(d))return '';
+ return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);}
+function dbCalc(){
+ var price=dbNum('dbPrice'),acc=dbNum('dbAccessories'),prot=dbNum('dbProtection'),
+  fees=dbNum('dbDealerFees'),tax=dbNum('dbTaxes'),trade=dbNum('dbTradeValue'),
+  payoff=dbNum('dbTradePayoff'),down=dbNum('dbDown'),apr=dbNum('dbApr'),
+  term=Math.max(0,Math.round(dbNum('dbTerm'))),method=el('dbPaymentMethod').value;
+ var subtotal=price+acc+prot+fees+tax,equity=trade-payoff;
+ var financed=Math.max(0,subtotal-equity-down),monthly=0;
+ if(method!=='Cash'&&financed>0&&term>0){
+  var r=apr/1200;monthly=r>0?financed*r/(1-Math.pow(1+r,-term)):financed/term;}
+ return {price:price,accessories:acc,protection:prot,dealerFees:fees,taxes:tax,
+  tradeValue:trade,tradePayoff:payoff,tradeEquity:equity,down:down,apr:apr,term:term,
+  method:method,subtotal:subtotal,financed:financed,monthly:monthly,
+  cashDue:Math.max(0,subtotal-equity)};}
+function dbChecked(boxId){
+ var out={};document.querySelectorAll('#'+boxId+' input[type=checkbox]').forEach(function(c){
+  out[c.getAttribute('data-key')]=!!c.checked;
+  var lab=c.closest('label');if(lab)lab.classList.toggle('done',c.checked);});
+ return out;}
+function dbRenderDeal(){
+ var c=dbCalc(),steps=dbChecked('dbSteps'),docs=dbChecked('dbDocs');
+ var done=Object.keys(steps).filter(function(k){return steps[k];}).length+
+  Object.keys(docs).filter(function(k){return docs[k];}).length;
+ var total=DB_STEPS.length+DB_DOCS.length,pct=Math.round(100*done/total);
+ el('dbProgressBar').style.width=pct+'%';
+ el('dbProgressText').textContent=pct+'% ready';
+ var next=DB_STEPS.filter(function(x){return !steps[x[0]];})[0];
+ el('dbNextStep').textContent=next?('Next: '+next[1]+'.'):'Checklist complete — ready for delivery.';
+ el('dbSumVehicle').textContent=dbVal('dbVehicle')||'Pick a vehicle';
+ el('dbSumMeta').textContent=[dbVal('dbCustomer'),dbVal('dbStock')?'Stock #'+dbVal('dbStock'):'',
+  dbVal('dbVin')?'VIN •••'+dbVal('dbVin').slice(-4):''].filter(Boolean).join(' · ')||
+  'Customer + stock details show here.';
+ function line(label,val,cls){return '<div class="sumLine '+(cls||'')+'"><span>'+label+'</span><b>'+val+'</b></div>';}
+ el('dbSummaryLines').innerHTML=
+  line('Vehicle cost',money(c.price))+line('Accessories',money(c.accessories))+
+  line('Protection',money(c.protection))+line('Dealer fees',money(c.dealerFees))+
+  line('Taxes + title/reg.',money(c.taxes))+
+  line('Trade equity',(c.tradeEquity<0?'−':'')+money(Math.abs(c.tradeEquity)))+
+  line('Down payment',money(c.down))+
+  line(c.method==='Cash'?'Cash due':'Amount financed',money(c.method==='Cash'?c.cashDue:c.financed),'total');
+ el('dbMonthlyLabel').textContent=c.method==='Cash'?'CASH DUE':'ESTIMATED PAYMENT';
+ el('dbMonthly').textContent=c.method==='Cash'?money(c.cashDue):money(c.monthly)+'/mo';
+ el('dbMonthlyMeta').textContent=c.method==='Cash'
+  ?'Before any deposit already collected.'
+  :(c.term?c.term+' months · '+c.apr+'% APR estimate · '+money(c.down)+' down':'Add term + APR for an estimate.');
+ var stage=el('dbStage').value,idx=DB_STAGES.indexOf(stage);
+ el('dbTimeline').innerHTML=DB_STAGES.map(function(x,i){
+  var cls=stage==='Cancelled'?'':(i<idx?'done':(i===idx?'current':''));
+  return '<div class="tlItem '+cls+'">'+esc(x)+
+   (x==='Titled & registered'&&el('dbTitleDate').value?' · '+esc(new Date(el('dbTitleDate').value).toLocaleString()):'')+
+   (x==='Delivered'&&el('dbDeliveryEta').value?' · ETA '+esc(new Date(el('dbDeliveryEta').value).toLocaleString()):'')+
+   '</div>';}).join('')+(stage==='Cancelled'?'<div class="tlItem current">Cancelled</div>':'');
+ el('dbDeliverySummary').innerHTML='🚚 <b>'+esc(el('dbDeliveryMethod').value)+'</b>'+
+  (el('dbDeliveryEta').value?' · ETA '+esc(new Date(el('dbDeliveryEta').value).toLocaleString()):' · ETA not set')+
+  (dbVal('dbCarrier')?'<br>Carrier/driver: '+esc(dbVal('dbCarrier')):'')+
+  (dbVal('dbTracking')?'<br>Tracking/reference: '+esc(dbVal('dbTracking')):'')+
+  (dbVal('dbDeliveryLocation')?'<br>'+esc(dbVal('dbDeliveryLocation')):'');
+ var viewer=me&&me.role==='Viewer';
+ el('dbSave').disabled=viewer;el('dbSave2').disabled=viewer;
+ if(viewer)setMsg('dbMsg','Viewer role is read-only — ask Owner/Manager to save changes.');
+}
+function dbBuildChecklists(){
+ el('dbSteps').innerHTML=DB_STEPS.map(function(x){
+  return '<label class="dealStep"><input type="checkbox" data-key="'+x[0]+'"><span><b>'+x[1]+'</b><span>'+x[2]+'</span></span></label>';}).join('');
+ el('dbDocs').innerHTML=DB_DOCS.map(function(x){
+  return '<label><input type="checkbox" data-key="'+x[0]+'"><span>'+x[1]+'</span></label>';}).join('');
+ document.querySelectorAll('#dbSteps input,#dbDocs input').forEach(function(c){
+  c.addEventListener('change',dbRenderDeal);});}
+function dbPopulateLeads(){
+ el('dbLead').innerHTML='<option value="">Manual customer…</option>'+leads.map(function(l,i){
+  return '<option value="'+i+'">'+esc(l.name)+' · '+esc(typeLabel(l))+' · '+esc(l.heat)+'</option>';}).join('');}
+function dbPopulateInventory(){
+ el('dbVehiclePick').innerHTML='<option value="">Manual vehicle…</option>'+dbInventory.map(function(x,i){
+  return '<option value="'+i+'">'+esc([x.year,x.make,x.model,x.trim].filter(Boolean).join(' '))+
+   ' · '+money(x.price)+(x.stockNumber?' · #'+esc(x.stockNumber):'')+' · '+esc(x.status)+'</option>';}).join('');}
+function dbPopulateSaved(){
+ el('dbSaved').innerHTML='<option value="">Saved deals…</option>'+dbDeals.map(function(d,i){
+  return '<option value="'+i+'">'+esc(d.customerName||'Customer')+' · '+esc(d.vehicle||'Vehicle')+
+   ' · '+esc(d.stage||'')+'</option>';}).join('');}
+async function loadDealBuilder(){
+ dbPopulateLeads();dbRenderDeal();
+ try{
+  var results=await Promise.all([
+   post({action:'dealerDealList',dealerToken:token}),
+   post({action:'dealerInventoryList',dealerToken:token})]);
+  if(results[0].ok){dbDeals=results[0].deals||[];dbPopulateSaved();
+   setMsg('dbMsg',dbDeals.length?dbDeals.length+' saved deal(s). Pick one or build a new deal.':'No saved deals yet — build your first deal.',true);}
+  else setMsg('dbMsg',results[0].error||'Deal backend not ready yet — you can still build/print, saving needs the DEALER DEALS table.');
+  if(results[1].ok){dbInventory=results[1].inventory||[];dbPopulateInventory();}
+ }catch(e){setMsg('dbMsg','Deal backend not live yet, or network error. You can still build/print.');}
+ dbPopulateLeads();dbRenderDeal();}
+function dbApplyLead(){
+ var i=el('dbLead').value;if(i===''){dbLeadMeta=null;return;}
+ var l=leads[Number(i)];if(!l)return;dbLeadMeta=l;
+ dbSet('dbCustomer',l.name);dbSet('dbPhone',l.phone);dbSet('dbEmail',l.email);
+ if(l.car)dbSet('dbVehicle',l.car);else if(l.want)dbSet('dbVehicle',l.want);
+ if(l.price)dbSet('dbPrice',l.price);else if(l.budget)dbSet('dbPrice',l.budget);
+ if(l.downPayment)dbSet('dbDown',l.downPayment);
+ if(l.tradePayoff)dbSet('dbTradePayoff',l.tradePayoff);
+ if(l.vin)dbSet('dbVin',l.vin);
+ var steps=dbChecked('dbSteps');steps.customer=true;
+ document.querySelector('#dbSteps [data-key=customer]').checked=true;
+ if(l.car)document.querySelector('#dbSteps [data-key=vehicle]').checked=true;
+ dbRenderDeal();}
+function dbApplyVehicle(){
+ var i=el('dbVehiclePick').value;if(i==='')return;
+ var x=dbInventory[Number(i)];if(!x)return;
+ dbSet('dbVehicle',[x.year,x.make,x.model,x.trim].filter(Boolean).join(' '));
+ dbSet('dbPrice',x.price);dbSet('dbStock',x.stockNumber);dbSet('dbVin',x.vin);
+ var photo=(x.photoUrls||[])[0],img=el('dbPhoto');
+ if(photo&&/^https?:\/\//.test(photo)){img.src=photo;img.style.display='block';}
+ else img.style.display='none';
+ document.querySelector('#dbSteps [data-key=vehicle]').checked=true;
+ dbRenderDeal();}
+function dbPayload(){
+ var c=dbCalc(),lead=dbLeadMeta,inv=el('dbVehiclePick').value===''?
+  null:dbInventory[Number(el('dbVehiclePick').value)];
+ return {dealId:dbCurrentId,leadType:lead?lead.leadType:'',leadId:lead?lead.id:'',
+  listingId:inv?inv.id:'',customerName:dbVal('dbCustomer'),customerPhone:dbVal('dbPhone'),
+  customerEmail:dbVal('dbEmail'),vehicle:dbVal('dbVehicle'),stockNumber:dbVal('dbStock'),
+  vin:dbVal('dbVin'),stage:el('dbStage').value,paymentMethod:c.method,
+  price:c.price,accessories:c.accessories,protection:c.protection,dealerFees:c.dealerFees,
+  taxesFees:c.taxes,tradeValue:c.tradeValue,tradePayoff:c.tradePayoff,downPayment:c.down,
+  apr:c.apr,termMonths:c.term,checklist:dbChecked('dbSteps'),documents:dbChecked('dbDocs'),
+  docsLink:dbVal('dbDocsLink'),titleRegisteredAt:el('dbTitleDate').value?
+   new Date(el('dbTitleDate').value).toISOString():'',
+  deliveryMethod:el('dbDeliveryMethod').value,
+  deliveryEta:el('dbDeliveryEta').value?new Date(el('dbDeliveryEta').value).toISOString():'',
+  carrier:dbVal('dbCarrier'),tracking:dbVal('dbTracking'),
+  deliveryLocation:dbVal('dbDeliveryLocation'),notes:dbVal('dbNotes')};}
+async function dbSaveDeal(){
+ var p=dbPayload();
+ if(!p.customerName||!p.vehicle||!p.price){setMsg('dbMsg','Customer, vehicle and vehicle price are required.');return;}
+ setMsg('dbMsg','Saving deal…',true);
+ try{p.action=dbCurrentId?'dealerDealUpdate':'dealerDealCreate';p.dealerToken=token;
+  var j=await post(p);
+  if(!j.ok){setMsg('dbMsg',j.error||'Save failed.');return;}
+  dbCurrentId=j.deal.id;setMsg('dbMsg','Deal saved ✓ '+j.deal.stage+' · '+money(j.deal.monthlyPayment)+'/mo estimate.',true);
+  await loadDealBuilder();
+ }catch(e){setMsg('dbMsg','Deal backend not live yet, or network error.');}}
+function dbLoadDeal(d){
+ dbCurrentId=d.id;dbLeadMeta=null;
+ dbSet('dbCustomer',d.customerName);dbSet('dbPhone',d.customerPhone);dbSet('dbEmail',d.customerEmail);
+ dbSet('dbVehicle',d.vehicle);dbSet('dbStock',d.stockNumber);dbSet('dbVin',d.vin);
+ dbSet('dbPrice',d.price);dbSet('dbAccessories',d.accessories);dbSet('dbProtection',d.protection);
+ dbSet('dbDealerFees',d.dealerFees);dbSet('dbTaxes',d.taxesFees);dbSet('dbTradeValue',d.tradeValue);
+ dbSet('dbTradePayoff',d.tradePayoff);dbSet('dbDown',d.downPayment);dbSet('dbApr',d.apr);
+ dbSet('dbTerm',d.termMonths||60);el('dbPaymentMethod').value=d.paymentMethod||'Finance';
+ el('dbStage').value=d.stage||'Deal started';
+ el('dbTitleDate').value=dbLocalInput(d.titleRegisteredAt);
+ el('dbDeliveryEta').value=dbLocalInput(d.deliveryEta);
+ el('dbDeliveryMethod').value=d.deliveryMethod||'Pickup at dealership';
+ dbSet('dbCarrier',d.carrier);dbSet('dbTracking',d.tracking);
+ dbSet('dbDeliveryLocation',d.deliveryLocation);dbSet('dbDocsLink',d.docsLink);dbSet('dbNotes',d.notes);
+ document.querySelectorAll('#dbSteps input').forEach(function(c){
+  c.checked=!!(d.checklist||{})[c.getAttribute('data-key')];});
+ document.querySelectorAll('#dbDocs input').forEach(function(c){
+  c.checked=!!(d.documents||{})[c.getAttribute('data-key')];});
+ el('dbPhoto').style.display='none';dbRenderDeal();
+ setMsg('dbMsg','Loaded saved deal ✓',true);}
+function dbNewDeal(){
+ dbCurrentId='';dbLeadMeta=null;el('dbSaved').value='';el('dbLead').value='';el('dbVehiclePick').value='';
+ ['dbCustomer','dbPhone','dbEmail','dbVehicle','dbStock','dbVin','dbPrice','dbAccessories',
+  'dbProtection','dbDealerFees','dbTaxes','dbTradeValue','dbTradePayoff','dbDown','dbApr',
+  'dbCarrier','dbTracking','dbDeliveryLocation','dbDocsLink','dbNotes']
+  .forEach(function(id){dbSet(id,'');});
+ dbSet('dbTerm',60);el('dbPaymentMethod').value='Finance';el('dbStage').value='Deal started';
+ el('dbTitleDate').value='';el('dbDeliveryEta').value='';
+ el('dbDeliveryMethod').value='Pickup at dealership';el('dbPhoto').style.display='none';
+ document.querySelectorAll('#dbSteps input,#dbDocs input').forEach(function(c){c.checked=false;});
+ dbRenderDeal();setMsg('dbMsg','New deal started.',true);}
+function dbSummaryText(){
+ var c=dbCalc();
+ return 'JELLIIBEAN deal update\nCustomer: '+dbVal('dbCustomer')+'\nVehicle: '+dbVal('dbVehicle')+
+  '\nProgress: '+el('dbStage').value+' ('+el('dbProgressText').textContent+')'+
+  '\nVehicle: '+money(c.price)+' · Down: '+money(c.down)+
+  (c.method==='Cash'?'\nCash due estimate: '+money(c.cashDue):
+   '\nEstimated payment: '+money(c.monthly)+'/mo · '+c.term+' months · '+c.apr+'% APR')+
+  (el('dbDeliveryEta').value?'\nDelivery ETA: '+new Date(el('dbDeliveryEta').value).toLocaleString():'')+
+  (dbVal('dbTracking')?'\nTracking/reference: '+dbVal('dbTracking'):'')+
+  '\nEstimate only — final numbers are on dealership/lender paperwork.';}
+dbBuildChecklists();
+['dbCustomer','dbPhone','dbEmail','dbVehicle','dbStock','dbVin','dbPrice','dbAccessories',
+ 'dbProtection','dbDealerFees','dbTaxes','dbTradeValue','dbTradePayoff','dbDown','dbApr','dbTerm',
+ 'dbPaymentMethod','dbStage','dbTitleDate','dbDeliveryEta','dbDeliveryMethod','dbCarrier',
+ 'dbTracking','dbDeliveryLocation'].forEach(function(id){
+  el(id).addEventListener('input',dbRenderDeal);el(id).addEventListener('change',dbRenderDeal);});
+el('dbLead').addEventListener('change',dbApplyLead);
+el('dbVehiclePick').addEventListener('change',dbApplyVehicle);
+el('dbSaved').addEventListener('change',function(){
+ if(this.value!=='')dbLoadDeal(dbDeals[Number(this.value)]);});
+el('dbNew').addEventListener('click',dbNewDeal);
+el('dbSave').addEventListener('click',dbSaveDeal);
+el('dbSave2').addEventListener('click',dbSaveDeal);
+el('dbCopy').addEventListener('click',async function(){
+ var text=dbSummaryText();
+ try{await navigator.clipboard.writeText(text);setMsg('dbMsg','Customer update copied ✓ Paste it into text/email.',true);}
+ catch(e){window.prompt('Copy this customer update:',text);}});
+el('dbPrint').addEventListener('click',function(){
+ var w=window.open('','_blank');
+ if(!w){setMsg('dbMsg','Pop-up blocked — allow pop-ups to print, or Copy update.');return;}
+ w.document.write('<title>JELLIIBEAN Deal Summary</title><style>body{font-family:system-ui;padding:32px;color:#17211a}h1{color:#14532d}pre{white-space:pre-wrap;font:16px/1.6 system-ui}</style>'+
+  '<h1><span style="color:#16a34a">JELLII</span><span style="color:#f59e0b">BEAN</span> Deal Summary</h1><pre>'+
+  esc(dbSummaryText())+'</pre><p>Documents: '+esc(DB_DOCS.filter(function(x){
+   return dbChecked('dbDocs')[x[0]];}).map(function(x){return x[1];}).join(', ')||'None checked yet')+'</p>');
+ w.document.close();w.focus();w.print();});
+document.querySelectorAll('[data-open-deal]').forEach(function(b){
+ b.addEventListener('click',function(){showTab('dealbuilder');});});
+document.querySelectorAll('[data-open-inventory]').forEach(function(b){
+ b.addEventListener('click',function(){showTab('inventory');});});
+var _showTabRetail=showTab;
+showTab=function(tab){_showTabRetail(tab);if(tab==='dealbuilder')loadDealBuilder();};
+var _showPortalRetail=showPortal;
+showPortal=function(d){_showPortalRetail(d);var h=el('retailHero');if(h)h.style.display='none';};
+el('logoutBtn').addEventListener('click',function(){var h=el('retailHero');if(h)h.style.display='block';});
+if(token){var _hero=el('retailHero');if(_hero)_hero.style.display='none';}
+/* Build-deal shortcut on every lead card. */
+var _renderRetail=render;
+render=function(){_renderRetail();
+ document.querySelectorAll('#queue [data-lead]').forEach(function(card){
+  if(card.querySelector('[data-build-deal]'))return;
+  var b=document.createElement('button');b.type='button';b.className='orange';
+  b.setAttribute('data-build-deal','1');b.textContent='🧾 Build deal with this lead →';
+  b.addEventListener('click',function(){
+   var id=card.getAttribute('data-lead'),type=card.getAttribute('data-type');
+   var idx=leads.findIndex(function(l){return l.id===id&&l.leadType===type;});
+   showTab('dealbuilder');
+   setTimeout(function(){dbPopulateLeads();if(idx>=0){el('dbLead').value=String(idx);dbApplyLead();}},50);});
+  card.appendChild(b);});};
+dbRenderDeal();
+
 </script></body></html>
