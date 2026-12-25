@@ -100,23 +100,42 @@ document.getElementById('photos').addEventListener('change',function(){PHOTO_CAC
   var files=[].slice.call(this.files).slice(0,10);
   document.getElementById('prev').innerHTML=files.map(function(f){return '<img src="'+URL.createObjectURL(f)+'" alt="Listing photo preview">'}).join('')+(this.files.length>10?'<p class=sub>Only the first 10 photos will upload.</p>':'');
   if(files.length)readPhotos();else document.getElementById('photoProgWrap').style.display='none';});
-function postListing(p){return new Promise(function(res,rej){var x=new XMLHttpRequest(),t0=Date.now();
-  x.open('POST',API);x.setRequestHeader('Content-Type','text/plain');x.timeout=90000;
-  x.upload.onprogress=function(e){if(e.lengthComputable)photoProg(40+e.loaded/e.total*55,'Uploading… '+Math.round(e.loaded/e.total*100)+'% — keep this page open.');};
-  x.onload=function(){try{res(JSON.parse(x.responseText));}catch(e){rej(new Error('bad'));}};
-  x.onerror=function(){rej(new Error('net'));};
-  x.ontimeout=function(){rej(new Error('timeout'));};
-  photoProg(40,'Uploading… keep this page open.');
-  x.send(JSON.stringify(p));});}
+/* Apps Script submit: fetch text/plain = simple request, no CORS preflight,
+   follows the script.google.com -> googleusercontent redirect (XHR reading
+   that redirect response failed client-side while doPost completed).
+   NO keepalive: browsers cap keepalive bodies at 64KB, photo payloads exceed it. */
+var LIST_EXT_ID='';
+function postListing(p){
+  if(!LIST_EXT_ID)LIST_EXT_ID='web-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
+  p.externalId=LIST_EXT_ID;
+  var ctl=('AbortController' in window)?new AbortController():null;
+  var timer=ctl?setTimeout(function(){ctl.abort();},90000):null;
+  var pct=40;photoProg(pct,'Uploading… keep this page open.');
+  var creep=setInterval(function(){if(pct<90){pct+=2;photoProg(pct,'Uploading… keep this page open.');}},800);
+  function done(){clearInterval(creep);if(timer)clearTimeout(timer);}
+  return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},
+    body:JSON.stringify(p),redirect:'follow',credentials:'omit',
+    cache:'no-store',signal:ctl?ctl.signal:undefined})
+  .then(function(r){return r.text();})
+  .then(function(t){done();
+    try{return JSON.parse(t);}catch(e){}
+    var m=String(t||'').match(/\{[\s\S]*\}/);
+    if(m){try{return JSON.parse(m[0]);}catch(e){}}
+    throw new Error('maybe');})
+  .catch(function(e){done();
+    if(e&&(e.name==='AbortError'))throw new Error('timeout');
+    if(e&&e.message==='maybe')throw e;
+    throw new Error('maybe');});}
 document.getElementById('f').onsubmit=async function(e){e.preventDefault();var st=document.getElementById('status'),btn=document.getElementById('f').querySelector('button.btn');
 if(btn.disabled)return;btn.disabled=true;st.textContent='Sending…';
 try{
 var p={action:'submitListing',consent:document.getElementById('consent').checked,photos:await readPhotos()};['sellerType','dealerName','dealerAddress','name','phone','email','city','state','zip','year','miles','make','model','price','vin','plate','plateState','trim','bodyStyle','drivetrain','transmission','engine','fuelType','mpgCity','mpgHighway','exteriorColor','interiorColor','doors','seats','condition','titleStatus','owners','accidents','serviceHistory','description'].forEach(function(id){p[id]=document.getElementById(id).value});p.dealerPublicConsent=document.getElementById('dealerPublicConsent').checked;p.features=[].map.call(document.querySelectorAll('.featCheck:checked'),function(c){return c.value}).concat(document.getElementById('featuresOther').value.split(',').map(function(s){return s.trim()}).filter(Boolean)).join(', ');p.vinSpecs=VIN_SPECS;
 if(p.sellerType==='Dealer'&&!p.dealerName.trim()){btn.disabled=false;st.textContent='Add your dealership name.';return;}var j=await postListing(p);
-if(j.ok){photoProg(100,'Done ✅');st.innerHTML=(j.warning?j.warning+'<br><br>':'')+'Submitted! Your listing is <b>pending approval</b>. Now pay $9.99 for 30 days — use the same email you listed with. If we reject your listing, your $9.99 is refunded.<br><br><a class=btn href="https://buy.stripe.com/cNi5kxb0s6B10ATe8Te3e0v">Pay $9.99 — 30-day listing</a>';}
+if(j.ok){LIST_EXT_ID='';photoProg(100,'Done ✅');st.innerHTML=(j.warning?j.warning+'<br><br>':'')+'Submitted! Your listing is <b>pending approval</b>. Now pay $9.99 for 30 days — use the same email you listed with. If we reject your listing, your $9.99 is refunded.<br><br><a class=btn href="https://buy.stripe.com/cNi5kxb0s6B10ATe8Te3e0v">Pay $9.99 — 30-day listing</a>';}
 else{btn.disabled=false;photoProg(40,'');st.textContent=(j.error&&!/unknown action/i.test(j.error)?j.error:'This feature is finishing setup — please try again shortly.');;}
 }catch(x){btn.disabled=false;
 if(x&&x.message==='timeout'){photoProg(95,'Timed out — it may still have gone through. Check your email / wait a minute before submitting again so you do not double-list.');st.textContent='Slow connection — check email before retrying.';}
+else if(x&&x.message==='maybe'){photoProg(95,'It may already have gone through — tap Submit again to confirm. Retrying is safe: it will not double-list.');st.textContent='Connection hiccup — tap Submit again to confirm (no duplicate).';}
 else{photoProg(40,'');st.textContent='Could not send — check connection and tap Submit again. Your photos stay ready.';}}};
 </script>
 <script>/*JB-VIN-AUTOFILL v2 Dec24: VIN -> everything public. NHTSA vPIC extended + recalls/complaints/safety + EPA FuelEconomy MPG. Plate/tag: NO public DMV lookup exists (DPPA-protected, paid providers only) - plate is saved for dealer verification, never auto-filled from DMV, no owner/title/registration data pulled. Autofilled fields grey+locked; unlock to edit.*/
