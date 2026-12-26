@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#052e16">
 <title>Dealer CRM & Vehicle Retail — JELLIIBEAN</title>
 
 <style>
@@ -22,13 +23,13 @@ label{font-size:13px;color:#5f6368;display:block;margin:12px 0 4px}
 .pill.on{background:#e6f4ea;color:#14532d;border-color:#2f9e44;font-weight:700}
 .pill.hot.on{background:#fdecea;color:#b3261e;border-color:#b3261e}
 .pill.warm.on{background:#fff4e0;color:#8a5300;border-color:#f08c00}
-.pill.cold.on{background:#e8f0fe;color:#1a56db;border-color:#1a56db}
+.pill.cold.on{background:#e8f5ec;color:#47685a;border-color:#47685a}
 .lead{border:1px solid #e3e8e0;border-left:6px solid #dadce0;border-radius:12px;padding:14px;margin:12px 0;background:#fff}
 .lead.Hot{border-left-color:#d93025}.lead.Warm{border-left-color:#f08c00}
-.lead.Cold{border-left-color:#1a56db}.lead.Closed{opacity:.65}
+.lead.Cold{border-left-color:#47685a}.lead.Closed{opacity:.65}
 .heat{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;vertical-align:middle}
 .heat.Hot{background:#fdecea;color:#b3261e}.heat.Warm{background:#fff4e0;color:#8a5300}
-.heat.Cold{background:#e8f0fe;color:#1a56db}.heat.Closed{background:#eee;color:#5f6368}
+.heat.Cold{background:#e8f5ec;color:#47685a}.heat.Closed{background:#eee;color:#5f6368}
 .tag{display:inline-block;background:#e6f4ea;color:#14532d;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row>*{flex:1}.row .narrow{flex:0 0 auto}
@@ -134,58 +135,95 @@ button.ghost{background:#fff;box-shadow:none}
 </style>
 <!--JB-LOGO--><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><!--/JB-LOGO--><style>/*JB-MASCOT-AR Dec24: never squeeze mascot*/img.mascot,.logo img,img.jb-mascot-logo{height:auto!important;aspect-ratio:1/1;object-fit:contain;flex:0 0 auto}</style>
 <style id="jb-vin-crm">
-/* Dec 26 2026: VinSolutions-STYLE professional dealer CRM shell,
-   JELLIIBEAN brand only. White, compact, tap-first. No backend change. */
-html{overflow-x:hidden}body{background:#f2f5f3!important;color:#17211a}
-header{background:#fff!important;backdrop-filter:none;border-bottom:3px solid #15803d;padding:8px 16px!important;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header .brand{font-size:22px!important;text-shadow:none;display:flex;align-items:center}
-header .brand .g{color:#15803d}header .brand .o{color:#ea580c}
-header img.jb-mascot-logo{width:38px!important;height:38px!important;border-radius:9px!important}
-header .sub{color:#52615a!important;font-size:13px;font-weight:650}
+/* Dec 26 2026: VinSolutions-STYLE professional dealer CRM workflow,
+   theme-synced to Legend's own JELLIIBEAN colors (same as homepage/signup):
+   dark green #052e16/#14532d, green #2f9e44, orange #f08c00, yellow #fbbf24,
+   mint #e8f5ec, white readable cards, mascot + green JELLII / orange BEAN.
+   No generic blue, no VinSolutions branding. No backend change. */
+html{overflow-x:hidden}
+body{background:linear-gradient(180deg,#e8f5ec 0,#f4faf2 260px,#fff8f0 100%)!important;color:#17211a}
+::selection{background:#fbbf24;color:#052e16}
+a{color:#15803d}
+header{background:linear-gradient(120deg,#052e16,#14532d 70%,#713f12)!important;backdrop-filter:none;border-bottom:3px solid #f08c00;padding:8px 16px!important;display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 6px 20px rgba(5,46,22,.25)}
+header .brand{font-size:22px!important;text-shadow:0 2px 14px rgba(34,197,94,.35);display:flex;align-items:center}
+header .brand .g{color:#4ade80}header .brand .o{color:#fbbf24}
+header img.jb-mascot-logo{width:38px!important;height:38px!important;border-radius:9px!important;background:#fff}
+header .sub{color:#cfe8d4!important;font-size:13px;font-weight:650}
 main{max-width:1180px;padding:14px 14px 90px}
-.card{border:1px solid #dfe7e0;border-radius:12px;padding:16px;box-shadow:0 2px 10px rgba(20,60,35,.05);margin:12px 0}
-.card h2,.card h3{letter-spacing:-.2px}
-input,select,textarea{border:1.5px solid #c9d6cc;border-radius:9px;background:#fff;min-height:48px}
-button{border-radius:9px;min-height:48px;box-shadow:none}
-button.orange{background:#ea580c}button.ghost{background:#fff}
-a.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;flex:1}
-:focus-visible{outline:3px solid rgba(21,128,61,.45);outline-offset:2px}
-/* compact login hero — no giant dark block on phone */
-.retailHero{border-radius:14px;padding:20px 22px;margin:4px 0 12px;box-shadow:none;background:linear-gradient(120deg,#052e16,#14532d 65%,#713f12)}
+.card{background:#fff;border:1px solid #d7e8d9;border-radius:12px;padding:16px;box-shadow:0 2px 10px rgba(20,60,35,.06);margin:12px 0}
+.card h2,.card h3{letter-spacing:-.2px;color:#14532d}
+input,select,textarea{border:1.5px solid #bcd8c0;border-radius:9px;background:#fff;min-height:48px}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(240,140,0,.30);border-color:#2f9e44}
+button{background:linear-gradient(135deg,#15803d,#2f9e44);border-radius:9px;min-height:48px;box-shadow:0 6px 16px rgba(21,128,61,.20)}
+button.orange{background:linear-gradient(135deg,#ea580c,#f08c00);box-shadow:0 6px 16px rgba(234,88,12,.24)}
+button.ghost{background:#fff;color:#15803d;border:1.5px solid #2f9e44;box-shadow:none}
+a.btn{background:linear-gradient(135deg,#ea580c,#f08c00);min-height:48px;display:inline-flex;align-items:center;justify-content:center;flex:1}
+a.btn.green{background:linear-gradient(135deg,#15803d,#2f9e44)}
+.backLink{color:#ea580c}
+summary{color:#15803d}
+:focus-visible{outline:3px solid rgba(240,140,0,.55);outline-offset:2px}
+/* chips / badges in theme */
+.pill{border-color:#bcd8c0;color:#33463a}
+.pill.on{background:#e8f5ec;color:#14532d;border-color:#2f9e44}
+.pill.warm.on{background:#fff0e6;color:#9a3412;border-color:#f08c00}
+.pill.cold.on{background:#e8f5ec;color:#47685a;border-color:#8aa892}
+.lead.Cold{border-left-color:#8aa892}
+.heat.Cold{background:#e8f5ec;color:#47685a}
+.heat.Warm{background:#fff0e6;color:#9a3412}
+.tag{background:#e8f5ec;color:#14532d}
+.dbChips button{border-color:#bcd8c0;color:#14532d}
+.dbChips button.on{background:#14532d;color:#fff;border-color:#f08c00}
+/* compact login hero — dark JELLIIBEAN, no giant block on phone */
+.retailHero{border-radius:14px;padding:20px 22px;margin:4px 0 12px;box-shadow:0 14px 34px rgba(5,46,22,.22);background:radial-gradient(520px 260px at 92% 0,rgba(245,158,11,.45),transparent 62%),linear-gradient(120deg,#052e16,#14532d 65%,#713f12)}
 .retailHero h1{font-size:clamp(26px,4vw,40px);margin:10px 0 8px}
-.retailHero p{font-size:15px}
+.retailHero h1 .o{color:#fbbf24}
+.retailHero p{font-size:15px;color:#e4f5e8}
+.eyebrow{background:rgba(255,255,255,.12);border-color:rgba(251,191,36,.45);color:#fff}
+.heroChips span{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22)}
 .checkoutMock{transform:none;border-radius:12px}.mockVehicle{min-height:130px}
-#loginCard{box-shadow:0 8px 30px rgba(20,60,35,.10)}
-/* CRM nav: white professional bar */
-.tabs{background:#fff!important;backdrop-filter:none;border:1px solid #dfe7e0;border-radius:12px;padding:6px;box-shadow:0 2px 10px rgba(20,60,35,.06);top:60px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
-.tabs button{background:#fff;color:#33463a;border:1px solid transparent;min-height:46px;padding:10px 13px;white-space:nowrap;flex:0 0 auto}
-.tabs button.on{background:#14532d;color:#fff}
-#meLine{font-weight:700;color:#33463a;margin:10px 2px 0}
+#loginCard{box-shadow:0 8px 30px rgba(20,60,35,.12);border-top:4px solid #f08c00}
+/* CRM nav: dark green JELLIIBEAN bar / rail / phone bottom nav */
+.tabs{background:linear-gradient(120deg,#052e16,#14532d)!important;backdrop-filter:none;border:1px solid #14532d;border-bottom:3px solid #f08c00;border-radius:12px;padding:6px;box-shadow:0 8px 22px rgba(5,46,22,.25);top:60px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+.tabs button{background:transparent;color:#dff5e3;border:1px solid rgba(255,255,255,.18);min-height:46px;padding:10px 13px;white-space:nowrap;flex:0 0 auto;box-shadow:none}
+.tabs button:hover{background:rgba(255,255,255,.12)}
+.tabs button.on{background:linear-gradient(135deg,#22c55e,#2f9e44);color:#052e16;border-color:#fbbf24;font-weight:900}
+#meLine{font-weight:700;color:#14532d;margin:10px 2px 0}
 /* dashboard widgets */
-.retailBanner{border-radius:12px;padding:16px 18px;background:linear-gradient(120deg,#052e16,#14532d 65%,#713f12);box-shadow:none}
-.retailBanner h2{font-size:22px}
+.retailBanner{border-radius:12px;padding:16px 18px;background:radial-gradient(520px 260px at 92% 0,rgba(245,158,11,.45),transparent 62%),linear-gradient(120deg,#052e16,#14532d 65%,#713f12);box-shadow:none}
+.retailBanner h2{font-size:22px;color:#fff}
 .kpis{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
-.kpi{border-radius:12px;padding:14px 10px;box-shadow:none;text-align:left;border-top:4px solid #22c55e}
-.kpi b{font-size:26px;color:#0b3d20}.kpi span{font-weight:700}
-#dashKpis .kpi{cursor:pointer}#dashKpis .kpi:hover{border-color:#15803d;background:#f4fbf5}
-#dashKpis .kpi:after{content:"Tap to open ›";display:block;font-size:11px;color:#15803d;font-weight:800;margin-top:5px}
-.lead{border-radius:12px;box-shadow:none;padding:13px}
+.kpi{background:#fff;border-radius:12px;padding:14px 10px;box-shadow:none;text-align:left;border:1px solid #d7e8d9;border-top:4px solid #2f9e44}
+.kpi:nth-child(2n){border-top-color:#f08c00}
+.kpi:nth-child(3n){border-top-color:#fbbf24}
+.kpi b{font-size:26px;color:#0b3d20}.kpi span{font-weight:700;color:#52615a}
+#dashKpis .kpi{cursor:pointer}#dashKpis .kpi:hover{border-color:#2f9e44;background:#f4fbf5}
+#dashKpis .kpi:after{content:"Tap to open ›";display:block;font-size:11px;color:#ea580c;font-weight:800;margin-top:5px}
+.lead{background:#fff;border-color:#d7e8d9;border-radius:12px;box-shadow:none;padding:13px}
 #queue .lead{cursor:pointer}
-.pipe{gap:8px}.pipecol{background:#f7faf7;border-radius:12px}
+.pipe{gap:8px}.pipecol{background:#f0f8f0;border:1px solid #d7e8d9;border-radius:12px}
+.pipecol h4{color:#14532d}
 details>summary{min-height:44px;display:flex;align-items:center;font-size:16px}
-.jbAdd{border:1px solid #dfe7e0;border-radius:12px;padding:4px 14px 14px;background:#fbfdfb;margin-bottom:12px}
+.jbAdd{border:1px solid #d7e8d9;border-radius:12px;padding:4px 14px 14px;background:#fbfdfb;margin-bottom:12px}
 .jbAdd>summary{font-weight:850;color:#14532d;cursor:pointer}
 .jbLeadTools{display:grid;grid-template-columns:1fr 190px;gap:8px;margin:12px 0 4px}
-#jbLeadProfile{display:none}
+#jbLeadProfile{display:none;border-top:4px solid #f08c00}
 .jbProfileHead{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
-.jbAvatar{width:54px;height:54px;border-radius:50%;background:#14532d;color:#fff;display:grid;place-items:center;font-size:21px;font-weight:900;flex:0 0 auto}
+.jbAvatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#14532d,#2f9e44);color:#fff;border:3px solid #fbbf24;display:grid;place-items:center;font-size:21px;font-weight:900;flex:0 0 auto}
 .jbProfileGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin-top:12px;font-size:15px}
 .jbProfileGrid b{color:#52615a;font-size:12px;text-transform:uppercase;letter-spacing:.4px;display:block}
-.dbStickyBar{background:#052e16;border-radius:14px}
-.summaryVehicle{border-radius:12px}.monthlyBox{border-radius:12px}
+/* deal builder to home delivery, in theme */
+.dbEasyHint{background:#e8f5ec;border-color:#86efac}
+.dbOpt{border-color:#d7e8d9;background:#fbfdfb}
+.dbOpt>summary{color:#14532d}
+.dbStickyBar{background:linear-gradient(120deg,#052e16,#14532d);border:1px solid #f08c00;border-radius:14px}
+.dbStickyBar .dbPay b{color:#fbbf24}
+.dbStickyBar .dbBack{background:#fff;color:#14532d}
+.summaryVehicle{border-radius:12px}.monthlyBox{background:#052e16;border:1px solid #f08c00;border-radius:12px}
+.monthlyBox b{color:#fbbf24}
+.progressTrack i{background:linear-gradient(90deg,#16a34a,#84cc16,#f59e0b)}
 @media(min-width:900px){
  body.jb-in-crm main{margin-left:204px;max-width:1120px}
- body.jb-in-crm .tabs{position:fixed;left:0;top:57px;bottom:0;width:190px;flex-direction:column;overflow-y:auto;overflow-x:hidden;border-radius:0;border:0;border-right:1px solid #dfe7e0;padding:12px 10px;z-index:5}
+ body.jb-in-crm .tabs{position:fixed;left:0;top:57px;bottom:0;width:190px;flex-direction:column;overflow-y:auto;overflow-x:hidden;border-radius:0;border:0;border-right:3px solid #f08c00;padding:12px 10px;z-index:5}
  body.jb-in-crm .tabs button{text-align:left;width:100%}
  .jbProfileGrid{grid-template-columns:repeat(3,1fr)}
 }
@@ -194,7 +232,7 @@ details>summary{min-height:44px;display:flex;align-items:center;font-size:16px}
  .retailHero{padding:16px}.checkoutMock{display:none}
  .retailHeroGrid{grid-template-columns:1fr}
  header{padding:7px 12px!important}header .sub{display:none}
- body.jb-in-crm .tabs{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;border-radius:0;border:0;border-top:2px solid #15803d;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ body.jb-in-crm .tabs{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;border-radius:0;border:0;border-top:3px solid #f08c00;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
  body.jb-in-crm .tabs button{min-height:52px;padding:10px 12px}
  .dbStickyBar{bottom:74px}
  .jbLeadTools{grid-template-columns:1fr}
@@ -203,7 +241,7 @@ details>summary{min-height:44px;display:flex;align-items:center;font-size:16px}
  .kpis{grid-template-columns:repeat(2,1fr)}
  .row>*{min-width:0}
 }
-@media print{.tabs,#jbLeadProfile{display:none!important}body.jb-in-crm main{margin-left:0}}
+@media print{.tabs,#jbLeadProfile{display:none!important}body{background:#fff!important}body.jb-in-crm main{margin-left:0}}
 </style>
 </head><body><script>/*JB-OWNER*/window.jbOwner=function(){try{var q=new URLSearchParams(location.search);if(q.get('owner')==='1')localStorage.setItem('jb-owner-device','1');if(q.get('owner')==='0')localStorage.removeItem('jb-owner-device');return localStorage.getItem('jb-owner-device')==='1'}catch(e){return false}};jbOwner();</script>
 <header><div class="brand"><img class="jb-mascot-logo" decoding="async" src="mascot.png" alt="JELLIIBEAN mascot logo" width="58" height="58" style="width:58px;height:58px;object-fit:contain;vertical-align:middle;margin-right:8px;background:#fff;border-radius:14px;"><span class="g">JELLII</span><span class="o">BEAN</span></div>
