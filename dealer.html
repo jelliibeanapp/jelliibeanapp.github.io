@@ -138,7 +138,7 @@ button.ghost{background:#fff;box-shadow:none}
 <section id="loginCard" class="card" style="max-width:480px;margin:24px auto">
 <a class="backLink" href="index.html">← Back to Home</a>
 <h2 style="margin-top:0">🏢 Dealer log in</h2>
-<p class="small">Your dealership CRM: JELLIIBEAN leads + your own leads, pipeline, follow-ups, appointments, inventory, reports and team logins. No outside CRM needed. <b>Free for your first year after approval</b> — no card to register.</p>
+<p class="small">Your dealership CRM: JELLIIBEAN leads + your own leads, pipeline, follow-ups, appointments, inventory, reports and team logins. No outside CRM needed. <b>Free for your first year</b> — register and you're in right away, no card. First time? Use the temporary password from your welcome email, then set your own.</p>
 <form id="loginForm">
 <label for="email">Login email</label>
 <input id="email" type="email" autocomplete="username" autocapitalize="off" placeholder="you@dealership.com">
@@ -152,9 +152,9 @@ button.ghost{background:#fff;box-shadow:none}
 <div id="registerBox" style="display:none;border-top:1px solid #e3e8e0;margin-top:18px;padding-top:6px">
 <button type="button" class="ghost small" id="registerBackBtn" style="margin-top:10px">← Back to log in</button>
 <h3 style="margin:14px 0 4px">📝 Register in under a minute</h3>
-<p class="small"><b>Just 5 things.</b> Address and everything else can wait — add them later.</p>
-<p class="small" style="background:#e8f5ec;border:1px solid #b7e4c7;border-radius:10px;padding:10px"><b>🎉 Free first year.</b> Your free year starts the day JELLIIBEAN approves your dealership — not while you wait. No card and no charge to register. Inventory tools to add and manage your vehicles are included. Before the free year ends, we email you the paid-plan details if you want to continue; there is <b>no surprise auto-charge</b>. Public vehicle listings, leads, and Watermelon integration are separate unless your signed agreement says they are included.</p>
-<p class="small" style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0"><span>① Register</span><span>→</span><span>② We email your approval</span><span>→</span><span>③ Log in</span></p>
+<p class="small"><b>Just 4 things.</b> No password to create — we email your login instantly. Address and everything else can wait.</p>
+<p class="small" style="background:#e8f5ec;border:1px solid #b7e4c7;border-radius:10px;padding:10px"><b>🎉 Free first year.</b> You're approved instantly and your free year starts today — no waiting. No card and no charge to register. Inventory tools to add and manage your vehicles are included. Before the free year ends, we email you the paid-plan details if you want to continue; there is <b>no surprise auto-charge</b>. Public vehicle listings, leads, and Watermelon integration are separate unless your signed agreement says they are included.</p>
+<p class="small" style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0"><span>① Register</span><span>→</span><span>② Welcome email with your login</span><span>→</span><span>③ Log in + set your password</span></p>
 <form id="registerForm" autocomplete="on">
 <label for="regDealerName">Dealership name</label>
 <input id="regDealerName" name="organization" autocomplete="organization" autocapitalize="words" enterkeyhint="next" list="regDealerList" placeholder="Start typing — e.g. Tacoma Dodge">
@@ -166,8 +166,6 @@ button.ghost{background:#fff;box-shadow:none}
 <input id="regEmail" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" inputmode="email" enterkeyhint="next" placeholder="you@dealership.com">
 <label for="regPhone">Phone</label>
 <input id="regPhone" name="tel" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" placeholder="253-555-0100">
-<label for="regPw">Create a password (8+ characters)</label>
-<span class="pwWrap" style="display:block"><input id="regPw" name="new-password" type="password" autocomplete="new-password" enterkeyhint="done" placeholder="Create a password"><button type="button" class="eyeBtn" data-eye="regPw" aria-label="Show password" aria-pressed="false" title="Show / hide password">👁️</button></span>
 <details style="margin-top:14px">
 <summary class="small" style="cursor:pointer;font-weight:700">➕ Add address now (optional — or later)</summary>
 <label for="regAddress">Dealership address</label>
@@ -182,10 +180,10 @@ button.ghost{background:#fff;box-shadow:none}
 <textarea id="regNotes" rows="2" placeholder="Inventory size, CRM you use today, best time to call…"></textarea>
 </details>
 <input id="regWebsite" name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
-<label class="small" style="display:flex;gap:8px;align-items:flex-start;margin-top:14px"><input id="regPublicConsent" type="checkbox" checked style="width:auto;margin-top:2px"><span>List my dealership in the public JELLIIBEAN dealer directory — name, address, phone and email show in dealer search/autocomplete once approved. Uncheck to keep phone/email private.</span></label>
+<label class="small" style="display:flex;gap:8px;align-items:flex-start;margin-top:14px"><input id="regPublicConsent" type="checkbox" checked style="width:auto;margin-top:2px"><span>List my dealership in the public JELLIIBEAN dealer directory — name, address, phone and email show in dealer search/autocomplete right away. Uncheck to keep phone/email private.</span></label>
 <label class="small" style="display:flex;gap:8px;align-items:flex-start;margin-top:14px"><input id="regConsent" type="checkbox" style="width:auto;margin-top:2px"><span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a>, including the free first year; paid-plan details will be emailed before billing and I will only continue if I choose to, and I can register this dealership.</span></label>
 <button type="submit" class="orange" id="registerSubmitBtn">Start my free year →</button>
-<p class="small" style="text-align:center">Account stays <b>Pending</b> until JELLIIBEAN approves — we email you, then you log in.</p>
+<p class="small" style="text-align:center">Approved <b>instantly</b> — your welcome email with login + temporary password lands right away. First login, you set your own password.</p>
 </form>
 <p class="msg" id="registerMsg"></p>
 </div>
@@ -555,25 +553,22 @@ if(new URLSearchParams(location.search).get('register')==='1')regPrefill();
 document.getElementById('registerForm').addEventListener('submit',async function(e){
  e.preventDefault();var btn=document.getElementById('registerSubmitBtn');
  var v=function(id){return document.getElementById(id).value.trim();};
- var pw=document.getElementById('regPw').value;
  if(!v('regDealerName')||!v('regContactName')||!v('regEmail')||v('regPhone').replace(/\D/g,'').length<10){
   setMsg('registerMsg','Just fill dealership, your name, email and phone — address can wait.');return;}
  if(v('regState')&&v('regState').length!==2){setMsg('registerMsg','State is 2 letters, like WA — or leave it blank for now.');return;}
  if(v('regZip')&&!/^\d{5}$/.test(v('regZip'))){setMsg('registerMsg','ZIP is 5 digits — or leave it blank for now.');return;}
- if(pw.length<8){setMsg('registerMsg','Password needs at least 8 characters.');return;}
  if(!document.getElementById('regConsent').checked){
-  setMsg('registerMsg','Check the Terms box so we can review your registration.');return;}
+  setMsg('registerMsg','Check the Terms box to start your Dealer CRM.');return;}
  btn.disabled=true;btn.textContent='Registering…';setMsg('registerMsg','');
  try{var j=await post({action:'dealerRegister',dealerName:v('regDealerName'),
    contactName:v('regContactName'),email:v('regEmail'),phone:v('regPhone'),
    address:v('regAddress'),city:v('regCity'),state:v('regState').toUpperCase(),
-   zip:v('regZip'),password:pw,confirmPassword:pw,notes:v('regNotes'),publicDirectoryConsent:document.getElementById('regPublicConsent').checked,
+   zip:v('regZip'),notes:v('regNotes'),publicDirectoryConsent:document.getElementById('regPublicConsent').checked,
    consent:true,website:document.getElementById('regWebsite').value});
   if(!j.ok){setMsg('registerMsg',j.error||'Registration failed — try again.');return;}
-  document.getElementById('regPw').value='';
   document.getElementById('email').value=v('regEmail');
-  setMsg('registerMsg',j.message||'Registration received ✓ Your account is Pending approval. Your free year starts on approval — we will email you, then log in here with the password you just created.',true);
-  btn.textContent='Registered ✓ Watch your email';
+  setMsg('registerMsg',j.message||'Welcome ✓ You are approved. Check your email (and spam) for your login + temporary password, then log in here and set your own password.',true);
+  btn.textContent='Registered ✓ Check your email';showRegister(false);document.getElementById('pw').focus();
  }catch(err){setMsg('registerMsg','Registration backend not live yet, or network error. Try again in a minute.');}
  finally{btn.disabled=false;if(btn.textContent==='Registering…')btn.textContent='Start my free year →';}});
 document.getElementById('loginForm').addEventListener('submit',async function(e){
@@ -582,16 +577,56 @@ document.getElementById('loginForm').addEventListener('submit',async function(e)
  try{var j=await post({action:'dealerLogin',email:document.getElementById('email').value.trim(),password:document.getElementById('pw').value});
   if(!j.ok){setMsg('loginMsg',j.error||'Email or password is wrong.');return;}
   token=j.dealerToken;try{sessionStorage.setItem('jb-dealer-token',token);}catch(x){}
+  var typedPw=document.getElementById('pw').value;
+  if(j.mustChangePassword||/^Bean-/.test(typedPw)){
+   try{sessionStorage.setItem('jb-dealer-must-change','1');}catch(x){}
+   showForcePw(typedPw,j.dealer);return;}
   showPortal(j.dealer);loadQueue();loadDealerCrm();
  }catch(err){setMsg('loginMsg','Dealer portal backend not live yet, or network error. Try again in a minute.');}
  finally{btn.disabled=false;btn.textContent='Log in to my CRM';}});
+
+/* First-login set-own-password, like the main dashboard: blocking
+   screen until the temporary welcome-email password is replaced. */
+var forcePwDealer=null;
+function showForcePw(tempPw,dealer){
+ if(dealer)forcePwDealer=dealer;
+ if(document.getElementById('forcePwOverlay'))return;
+ var o=document.createElement('div');o.id='forcePwOverlay';
+ o.style.cssText='position:fixed;inset:0;background:#fff;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;font-family:inherit;overflow:auto';
+ o.innerHTML='<div style="max-width:380px;width:100%">'
+  +'<div style="font-size:28px;font-weight:800;margin-bottom:6px">JELLII<span style="color:#f08c00">BEAN</span></div>'
+  +'<h1 style="font-size:22px;margin:0 0 8px">Set your own password</h1>'
+  +'<p style="color:#555;margin:0 0 16px">That was a temporary password from your welcome email. Choose your own now to open your Dealer CRM.</p>'
+  +(tempPw?'':'<input id="forceCurPw" type="password" placeholder="Temporary password from your email" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:10px;border:1px solid #ccc;border-radius:10px;font:inherit">')
+  +'<input id="forceNewPw" type="password" placeholder="Your new password (at least 8 characters)" autocomplete="new-password" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:10px;border:1px solid #ccc;border-radius:10px;font:inherit">'
+  +'<input id="forceNewPw2" type="password" placeholder="Type it again" autocomplete="new-password" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:12px;border:1px solid #ccc;border-radius:10px;font:inherit">'
+  +'<button id="forcePwBtn" type="button" style="width:100%;padding:13px;border:0;border-radius:10px;background:#1a9e4b;color:#fff;font:inherit;font-weight:bold;cursor:pointer">Save my password</button>'
+  +'<p id="forcePwMsg" style="color:#c00;min-height:20px;margin:10px 0 0"></p></div>';
+ document.body.appendChild(o);
+ document.getElementById('forcePwBtn').addEventListener('click',async function(){
+  var msg=document.getElementById('forcePwMsg');
+  var cur=tempPw||(document.getElementById('forceCurPw')||{}).value||'';
+  var nw=document.getElementById('forceNewPw').value;
+  var nw2=document.getElementById('forceNewPw2').value;
+  if(!cur){msg.textContent='Type the temporary password from your welcome email.';return;}
+  if(nw.length<8){msg.textContent='Your new password needs at least 8 characters.';return;}
+  if(nw!==nw2){msg.textContent="Those two don't match. Type the same password twice.";return;}
+  if(/^Bean-/.test(nw)||nw===cur){msg.textContent='Pick your own password, not the temporary one.';return;}
+  msg.style.color='#555';msg.textContent='Saving...';
+  try{var j=await post({action:'dealerChangePassword',dealerToken:token,currentPw:cur,newPw:nw});
+   if(j.ok){try{sessionStorage.removeItem('jb-dealer-must-change');}catch(x){}
+    o.remove();setMsg('loginMsg','Password saved ✓ You are in.',true);
+    showPortal(forcePwDealer);loadQueue();loadDealerCrm();}
+   else{msg.style.color='#c00';msg.textContent=j.error||'Something went wrong. Try again.';}
+  }catch(e){msg.style.color='#c00';msg.textContent='Network error — try again.';}});
+ var f=document.getElementById(tempPw?'forceNewPw':'forceCurPw');if(f)f.focus();}
 function showPortal(d){
  document.getElementById('loginCard').style.display='none';
  document.getElementById('portal').style.display='block';
  if(d){document.getElementById('dealerName').textContent=d.dealerName||'Dealer';
   document.getElementById('dealerMeta').textContent=[d.contactName,d.email,d.plan,d.freeYearEndsAt?('Free until '+new Date(d.freeYearEndsAt).toLocaleDateString()):'',d.billingStartsAt?('Paid plan starts '+new Date(d.billingStartsAt).toLocaleDateString()+' if you continue'):'' ].filter(Boolean).join(' · ');}}
 function logout(){post({action:'dealerLogout',dealerToken:token}).catch(function(){});
- token='';try{sessionStorage.removeItem('jb-dealer-token');}catch(e){}
+ token='';try{sessionStorage.removeItem('jb-dealer-token');sessionStorage.removeItem('jb-dealer-must-change');}catch(e){}
  document.getElementById('portal').style.display='none';
  document.getElementById('loginCard').style.display='block';
  setMsg('loginMsg','Logged out.',true);}
@@ -607,7 +642,8 @@ document.getElementById('sortSel').addEventListener('change',render);
 async function loadQueue(){
  setMsg('queueMsg','Loading your queue…',true);
  try{var j=await post({action:'dealerQueue',dealerToken:token});
-  if(!j.ok){if(j.error==='login'){logout();setMsg('loginMsg','Session expired — log in again.');}
+  if(!j.ok){if(j.error==='mustChangePassword'){showForcePw('',j.dealer);}
+   else if(j.error==='login'){logout();setMsg('loginMsg','Session expired — log in again.');}
    else setMsg('queueMsg',j.error||'Could not load queue.');return;}
   showPortal(j.dealer);leads=j.leads||[];
   document.getElementById('kHot').textContent=j.counts.hot;
@@ -693,7 +729,7 @@ document.getElementById('chgBtn').addEventListener('click',async function(){
   setMsg('chgMsg',j.ok?'Password changed ✓':(j.error||'Change failed.'),!!j.ok);
   if(j.ok){document.getElementById('curPw').value='';document.getElementById('chgPw').value='';}
  }catch(e){setMsg('chgMsg','Network error — try again.');}});
-if(token){showPortal(null);loadQueue();}
+if(token){var _mc='';try{_mc=sessionStorage.getItem('jb-dealer-must-change')||'';}catch(e){} if(_mc==='1'){showForcePw('',null);}else{showPortal(null);loadQueue();}}
 
 function dcrmFill(c){if(!c)return;var m={dcrmType:c.crmType,dcrmSource:c.crmSourceName,dcrmLeadEmail:c.crmLeadEmail,dcrmWebhook:c.crmWebhookUrl,dcrmTerrZips:c.territoryZips,dcrmTerrStates:c.territoryStates,dcrmTerrCities:c.territoryCities,dcrmMakes:c.routingMakes,dcrmModels:c.routingModels,dcrmLeadTypes:c.routingLeadTypes,dcrmMinPrice:c.routingMinPrice,dcrmMaxPrice:c.routingMaxPrice,dcrmFinance:c.routingFinance,dcrmTrade:c.routingTrade};
 Object.keys(m).forEach(function(id){var e=document.getElementById(id);if(e)e.value=(m[id]==null?'':m[id]);});
