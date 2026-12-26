@@ -329,6 +329,7 @@ button.ghost{background:#fff;box-shadow:none}
   <div class="monthlyBox"><span id="dbMonthlyLabel">ESTIMATED PAYMENT</span><b id="dbMonthly">$0/mo</b><span id="dbMonthlyMeta">Add price, down, APR and term.</span></div>
   <p class="small" id="dbDeliverySummary" style="margin-top:14px">🚚 Delivery ETA not set yet.</p>
   <button type="button" class="orange" id="dbSave2">Save this deal</button>
+  <p class="msg" id="dbSaveMsg" aria-live="polite" style="font-weight:700"></p>
  </aside>
 </div>
 </section>
@@ -1112,7 +1113,12 @@ loadQueue=async function(){await _loadQueue();renderPipeline();};
 if(token){showTab('dashboard');loadTeam();}
 
 /* ===== Premium vehicle-retail Deal Builder ===== */
-var dbCurrentId='',dbInventory=[],dbDeals=[],dbLeadMeta=null;
+var dbCurrentId='',dbInventory=[],dbDeals=[],dbLeadMeta=null,dbSaving=false;
+function dbSetSaveMsg(t,ok){setMsg('dbMsg',t,ok);var m=el('dbSaveMsg');if(m)setMsg('dbSaveMsg',t,ok);}
+function dbSaveButtons(state){var a=el('dbSave'),b=el('dbSave2');if(!a||!b)return;
+ var viewer=me&&me.role==='Viewer';a.disabled=viewer||state==='saving';b.disabled=viewer||state==='saving';
+ a.textContent=state==='saving'?'Saving…':(state==='saved'?'Saved ✓':'Save deal');
+ b.textContent=state==='saving'?'Saving…':(state==='saved'?'Saved ✓':(state==='error'?'Try save again':'Save this deal'));}
 var DB_STEPS=[
  ['customer','Customer details','Name + best phone/email'],
  ['vehicle','Vehicle selected','Stock #, VIN and price locked'],
@@ -1193,8 +1199,8 @@ function dbRenderDeal(){
   (dbVal('dbTracking')?'<br>Tracking/reference: '+esc(dbVal('dbTracking')):'')+
   (dbVal('dbDeliveryLocation')?'<br>'+esc(dbVal('dbDeliveryLocation')):'');
  var viewer=me&&me.role==='Viewer';
- el('dbSave').disabled=viewer;el('dbSave2').disabled=viewer;
- if(viewer)setMsg('dbMsg','Viewer role is read-only — ask Owner/Manager to save changes.');
+ el('dbSave').disabled=viewer||dbSaving;el('dbSave2').disabled=viewer||dbSaving;
+ if(viewer)dbSetSaveMsg('Viewer role is read-only — ask Owner/Manager to save changes.');
 }
 function dbBuildChecklists(){
  el('dbSteps').innerHTML=DB_STEPS.map(function(x){
@@ -1202,7 +1208,7 @@ function dbBuildChecklists(){
  el('dbDocs').innerHTML=DB_DOCS.map(function(x){
   return '<label><input type="checkbox" data-key="'+x[0]+'"><span>'+x[1]+'</span></label>';}).join('');
  document.querySelectorAll('#dbSteps input,#dbDocs input').forEach(function(c){
-  c.addEventListener('change',dbRenderDeal);});}
+  c.addEventListener('change',function(){if(!dbSaving)dbSaveButtons('idle');dbRenderDeal();});});}
 function dbPopulateLeads(){
  el('dbLead').innerHTML='<option value="">Manual customer…</option>'+leads.map(function(l,i){
   return '<option value="'+i+'">'+esc(l.name)+' · '+esc(typeLabel(l))+' · '+esc(l.heat)+'</option>';}).join('');}
@@ -1214,17 +1220,17 @@ function dbPopulateSaved(){
  el('dbSaved').innerHTML='<option value="">Saved deals…</option>'+dbDeals.map(function(d,i){
   return '<option value="'+i+'">'+esc(d.customerName||'Customer')+' · '+esc(d.vehicle||'Vehicle')+
    ' · '+esc(d.stage||'')+'</option>';}).join('');}
-async function loadDealBuilder(){
+async function loadDealBuilder(keepMsg){
  dbPopulateLeads();dbRenderDeal();
  try{
   var results=await Promise.all([
    post({action:'dealerDealList',dealerToken:token}),
    post({action:'dealerInventoryList',dealerToken:token})]);
   if(results[0].ok){dbDeals=results[0].deals||[];dbPopulateSaved();
-   setMsg('dbMsg',dbDeals.length?dbDeals.length+' saved deal(s). Pick one or build a new deal.':'No saved deals yet — build your first deal.',true);}
-  else setMsg('dbMsg',results[0].error||'Deal backend not ready yet — you can still build/print, saving needs the DEALER DEALS table.');
+   if(!keepMsg)dbSetSaveMsg(dbDeals.length?dbDeals.length+' saved deal(s). Pick one or build a new deal.':'No saved deals yet — build your first deal.',true);}
+  else if(!keepMsg)dbSetSaveMsg(results[0].error||'Deal backend not ready yet — you can still build/print, saving needs the DEALER DEALS table.');
   if(results[1].ok){dbInventory=results[1].inventory||[];dbPopulateInventory();}
- }catch(e){setMsg('dbMsg','Deal backend not live yet, or network error. You can still build/print.');}
+ }catch(e){if(!keepMsg)dbSetSaveMsg('Deal backend not live yet, or network error. You can still build/print.');}
  dbPopulateLeads();dbRenderDeal();}
 function dbApplyLead(){
  var i=el('dbLead').value;if(i===''){dbLeadMeta=null;return;}
@@ -1266,15 +1272,27 @@ function dbPayload(){
   carrier:dbVal('dbCarrier'),tracking:dbVal('dbTracking'),
   deliveryLocation:dbVal('dbDeliveryLocation'),notes:dbVal('dbNotes')};}
 async function dbSaveDeal(){
- var p=dbPayload();
- if(!p.customerName||!p.vehicle||!p.price){setMsg('dbMsg','Customer, vehicle and vehicle price are required.');return;}
- setMsg('dbMsg','Saving deal…',true);
+ if(dbSaving)return;
+ var p;
+ try{p=dbPayload();}catch(e){dbSetSaveMsg('Could not read the deal fields — check the numbers and try again.');dbSaveButtons('error');return;}
+ var missing=[];
+ if(!p.customerName)missing.push(['dbCustomer','customer name']);
+ if(!p.vehicle)missing.push(['dbVehicle','vehicle']);
+ if(!p.price)missing.push(['dbPrice','vehicle price']);
+ if(missing.length){dbSetSaveMsg('Add '+missing.map(function(x){return x[1];}).join(', ')+' first, then tap Save again.');
+  dbSaveButtons('error');var f=el(missing[0][0]);if(f){f.scrollIntoView({behavior:'smooth',block:'center'});f.focus();}return;}
+ dbSaving=true;dbSaveButtons('saving');dbSetSaveMsg('Saving deal…',true);
+ var outcome='error',msg='';
  try{p.action=dbCurrentId?'dealerDealUpdate':'dealerDealCreate';p.dealerToken=token;
   var j=await post(p);
-  if(!j.ok){setMsg('dbMsg',j.error||'Save failed.');return;}
-  dbCurrentId=j.deal.id;setMsg('dbMsg','Deal saved ✓ '+j.deal.stage+' · '+money(j.deal.monthlyPayment)+'/mo estimate.',true);
-  await loadDealBuilder();
- }catch(e){setMsg('dbMsg','Deal backend not live yet, or network error.');}}
+  if(!j||!j.ok){msg=(j&&j.error)||'Save failed — tap Try save again.';}
+  else if(!j.deal||!j.deal.id){msg='Save did not confirm — tap Try save again.';}
+  else{dbCurrentId=j.deal.id;outcome='saved';
+   msg='Deal saved ✓ '+j.deal.stage+' · '+money(j.deal.monthlyPayment)+'/mo estimate.'+(j.warning?' '+j.warning:'');
+   await loadDealBuilder(true);}
+ }catch(e){msg=(e&&e.name==='AbortError')?'Saving timed out — check connection, then tap Try save again.':'Network error — deal not saved. Tap Try save again.';}
+ dbSaving=false;dbRenderDeal();dbSaveButtons(outcome);dbSetSaveMsg(msg,outcome==='saved');
+ var m=el('dbSaveMsg');if(m)m.scrollIntoView({behavior:'smooth',block:'center'});}
 function dbLoadDeal(d){
  dbCurrentId=d.id;dbLeadMeta=null;
  dbSet('dbCustomer',d.customerName);dbSet('dbPhone',d.customerPhone);dbSet('dbEmail',d.customerEmail);
@@ -1294,7 +1312,7 @@ function dbLoadDeal(d){
  document.querySelectorAll('#dbDocs input').forEach(function(c){
   c.checked=!!(d.documents||{})[c.getAttribute('data-key')];});
  el('dbPhoto').style.display='none';dbRenderDeal();
- setMsg('dbMsg','Loaded saved deal ✓',true);}
+ dbSaveButtons('idle');dbSetSaveMsg('Loaded saved deal ✓',true);}
 function dbNewDeal(){
  dbCurrentId='';dbLeadMeta=null;el('dbSaved').value='';el('dbLead').value='';el('dbVehiclePick').value='';
  ['dbCustomer','dbPhone','dbEmail','dbVehicle','dbStock','dbVin','dbPrice','dbAccessories',
@@ -1305,7 +1323,7 @@ function dbNewDeal(){
  el('dbTitleDate').value='';el('dbDeliveryEta').value='';
  el('dbDeliveryMethod').value='Pickup at dealership';el('dbPhoto').style.display='none';
  document.querySelectorAll('#dbSteps input,#dbDocs input').forEach(function(c){c.checked=false;});
- dbRenderDeal();setMsg('dbMsg','New deal started.',true);}
+ dbRenderDeal();dbSaveButtons('idle');dbSetSaveMsg('New deal started.',true);}
 function dbSummaryText(){
  var c=dbCalc();
  return 'JELLIIBEAN deal update\nCustomer: '+dbVal('dbCustomer')+'\nVehicle: '+dbVal('dbVehicle')+
@@ -1321,7 +1339,8 @@ dbBuildChecklists();
  'dbProtection','dbDealerFees','dbTaxes','dbTradeValue','dbTradePayoff','dbDown','dbApr','dbTerm',
  'dbPaymentMethod','dbStage','dbTitleDate','dbDeliveryEta','dbDeliveryMethod','dbCarrier',
  'dbTracking','dbDeliveryLocation'].forEach(function(id){
-  el(id).addEventListener('input',dbRenderDeal);el(id).addEventListener('change',dbRenderDeal);});
+  el(id).addEventListener('input',function(){if(!dbSaving)dbSaveButtons('idle');dbRenderDeal();});
+  el(id).addEventListener('change',dbRenderDeal);});
 el('dbLead').addEventListener('change',dbApplyLead);
 el('dbVehiclePick').addEventListener('change',dbApplyVehicle);
 el('dbSaved').addEventListener('change',function(){
@@ -1336,10 +1355,13 @@ el('dbCopy').addEventListener('click',async function(){
 el('dbPrint').addEventListener('click',function(){
  var w=window.open('','_blank');
  if(!w){setMsg('dbMsg','Pop-up blocked — allow pop-ups to print, or Copy update.');return;}
- w.document.write('<title>JELLIIBEAN Deal Summary</title><style>body{font-family:system-ui;padding:32px;color:#17211a}h1{color:#14532d}pre{white-space:pre-wrap;font:16px/1.6 system-ui}</style>'+
+ var backUrl=location.href;
+ w.document.write('<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>JELLIIBEAN Deal Summary</title><style>body{font-family:system-ui;margin:0;padding:24px;color:#17211a}h1{color:#14532d}pre{white-space:pre-wrap;font:16px/1.6 system-ui}.jbBar{position:sticky;top:0;display:flex;gap:10px;padding:10px 0 16px;background:#fff}.jbBar button,.jbBar a{font:700 16px system-ui;padding:14px 18px;border-radius:14px;border:0;cursor:pointer;text-decoration:none}.jbBack{background:#14532d;color:#fff}.jbPrint{background:#f59e0b;color:#17211a}@media print{.jbBar{display:none!important}body{padding:0}}</style></head><body>'+
+  '<div class="jbBar"><a class="jbBack" href="'+esc(backUrl)+'" onclick="return jbBack(event)">\u2190 Back</a><button type="button" class="jbPrint" onclick="window.print()">Print</button></div>'+
   '<h1><span style="color:#16a34a">JELLII</span><span style="color:#f59e0b">BEAN</span> Deal Summary</h1><pre>'+
   esc(dbSummaryText())+'</pre><p>Documents: '+esc(DB_DOCS.filter(function(x){
-   return dbChecked('dbDocs')[x[0]];}).map(function(x){return x[1];}).join(', ')||'None checked yet')+'</p>');
+   return dbChecked('dbDocs')[x[0]];}).map(function(x){return x[1];}).join(', ')||'None checked yet')+'</p>'+
+  '<script>function jbBack(e){e.preventDefault();try{if(window.opener&&!window.opener.closed){window.opener.focus();window.close();setTimeout(function(){location.href='+JSON.stringify(backUrl)+';},350);return false;}}catch(err){}if(history.length>1){history.back();}else{location.href='+JSON.stringify(backUrl)+';}return false;}<\/script></body></html>');
  w.document.close();w.focus();w.print();});
 document.querySelectorAll('[data-open-deal]').forEach(function(b){
  b.addEventListener('click',function(){showTab('dealbuilder');});});
