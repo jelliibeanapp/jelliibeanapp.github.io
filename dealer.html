@@ -2570,4 +2570,28 @@ body.jb-in-crm .tabs{display:none!important}
  });
 })();
 </script>
+<style>/*JB-TWEAK1 Dec29 clickable metrics + date*/
+.jbMetrics div{cursor:pointer}.jbMetrics div:active{background:#14532d}
+</style>
+<script>/*JB-TWEAK1*/
+(function(){
+ function byId(id){return document.getElementById(id)}
+ var m=byId('jbMetrics');if(!m)return;
+ var date=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+ var cells=m.querySelectorAll('div');
+ if(cells[0]){var sp=cells[0].querySelector('span');if(sp)sp.textContent=date;}
+ var tabs=['dashboard','leads','leads','appointments','tasks'];
+ cells.forEach(function(cell,i){cell.setAttribute('role','button');cell.title='Tap to open';
+  cell.addEventListener('click',function(){var b=document.querySelector('#crmTabs button[data-tab="'+tabs[i]+'"]')||document.querySelector('#jbMainNav button[data-tab="'+tabs[i]+'"]');
+   if(b)b.click();else if(typeof showTab==='function')showTab(tabs[i]);window.scrollTo({top:0,behavior:'smooth'});});});
+ /* restore subnav Dashboard/Recent/Inbox if missing */
+ var sub=byId('jbSubNav');
+ if(sub&&!sub.querySelector('[data-sub="dashboard"]')){
+  [['dashboard','Dashboard'],['leads','Recent'],['leads','Inbox']].reverse().forEach(function(x){
+   var c=document.createElement('button');c.type='button';c.textContent=x[1];c.setAttribute('data-sub',x[0]);
+   c.addEventListener('click',function(){if(typeof showTab==='function')showTab(x[0]);});
+   sub.insertBefore(c,sub.firstChild);});
+ }
+})();
+</script>
 </body></html>
