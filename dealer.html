@@ -2347,4 +2347,97 @@ body.jb-in-crm .tabs{display:none!important}
  sync();
 })();
 </script>
+<style>/*JB-DEALMANAGER Dec29 screenshots plan, terms 3-96*/
+.jbFunnel{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0}
+.jbFunnel .box{border:1.5px solid #cbd5ce;border-radius:6px;padding:10px 16px;text-align:center;min-width:86px;background:#fff}
+.jbFunnel .box b{display:block;font-size:24px;color:#052e16}.jbFunnel .box span{font-size:12px;color:#5b6b60}
+.jbFunnel .arr{color:#f08c00;font-size:22px;font-weight:900}
+.jbKpiRow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.jbKpiRow .box{border:1.5px solid #cbd5ce;border-radius:6px;padding:12px;text-align:center;background:#fff}
+.jbKpiRow b{display:block;font-size:26px;color:#052e16}.jbKpiRow span{font-size:12px;color:#5b6b60}
+.jbDonut{width:150px;height:150px;border-radius:50%;margin:8px auto;display:flex;align-items:center;justify-content:center}
+.jbDonut i{background:#fff;width:104px;height:104px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-style:normal}
+.jbDonut b{font-size:34px;color:#052e16}.jbDonut span{font-size:11px;color:#5b6b60}
+.jbRail{display:flex;gap:8px;flex-wrap:wrap}.jbRail button{width:auto!important;margin:0!important}
+.jbGridWrap{overflow-x:auto}.jbGrid{border-collapse:collapse;width:100%;min-width:560px}
+.jbGrid th,.jbGrid td{border:1px solid #d9e2db;padding:8px;text-align:center;background:#fff}
+.jbGrid th{background:#14532d;color:#fff}.jbGrid select{width:auto;padding:6px;font-weight:800}
+.jbGrid td button{width:100%!important;margin:0!important;background:#f4faf5!important;color:#052e16!important;border:1px solid #bcd8c0!important;font-weight:850;min-height:48px}
+.jbGrid td button.picked{background:#f08c00!important;color:#fff!important;border-color:#f08c00!important}
+</style>
+<script>/*JB-DEALMANAGER Dec29: funnel/KPI/donut + Deal Manager + 4 payment columns, terms 3-96*/
+(function(){
+ function byId(id){return document.getElementById(id)}
+ function num(id){var f=byId(id);return f?parseFloat(String(f.value).replace(/[^0-9.]/g,''))||0:0}
+ function money2(n){return '$'+n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+ /* Dashboard funnel/KPI/donut */
+ var dash=document.querySelector('[data-pane="dashboard"]');
+ if(dash&&!byId('jbDashVin')){
+  var c=document.createElement('div');c.className='card';c.id='jbDashVin';
+  c.innerHTML='<h3 style="margin-top:0">Sales Funnel</h3><div class="jbFunnel" id="jbFunnel"></div>'+
+  '<h3>Key Performance Indicators</h3><div class="jbKpiRow" id="jbKpis"></div>'+
+  '<h3>Lead Response</h3><div class="jbDonut" id="jbDonut"><i><b id="jbDonutN">0</b><span>Total Leads</span></i></div><p class="small" style="text-align:center" id="jbDonutNote"></p>';
+  var banner=dash.querySelector('.retailBanner');if(banner)banner.after(c);else dash.insertBefore(c,dash.firstChild);
+ }
+ function renderDash(){
+  var list=(typeof leads!=='undefined'&&Array.isArray(leads))?leads:[];
+  function cnt(re){return list.filter(function(l){return re.test(l.status||'')}).length}
+  var stages=[['Customers',list.length],['Contacted',cnt(/contact|appointment|working|sold/i)],['Appts Set',cnt(/appointment/i)],['Appts Shown',cnt(/working|sold/i)],['Sold',cnt(/sold/i)]];
+  var f=byId('jbFunnel');if(f)f.innerHTML=stages.map(function(s,i){return (i?'<span class="arr">→</span>':'')+'<div class="box"><b>'+s[1]+'</b><span>'+s[0]+'</span></div>'}).join('');
+  var k=byId('jbKpis');if(k)k.innerHTML=[['Unanswered Comms',cnt(/new/i)],['Open Showroom Visits',cnt(/appointment|working/i)],['Pending Deals',(typeof dbDeals!=='undefined'?dbDeals.length:0)]].map(function(s){return '<div class="box"><b>'+s[1]+'</b><span>'+s[0]+'</span></div>'}).join('');
+  var d=byId('jbDonut'),n=byId('jbDonutN'),note=byId('jbDonutNote');
+  var answered=list.length-cnt(/new/i),pct=list.length?Math.round(answered/list.length*100):0;
+  if(d)d.style.background='conic-gradient(#2f9e44 0 '+pct+'%, #f08c00 '+pct+'% 100%)';
+  if(n)n.textContent=list.length;
+  if(note)note.textContent=list.length?answered+' contacted · '+cnt(/new/i)+' waiting':'No leads yet — new leads land here.';
+ }
+ /* Deal Manager rail + payment grid in Desking */
+ var pane=document.querySelector('[data-pane="dealbuilder"]');
+ if(pane&&!byId('jbDealMgr')){
+  var rail=document.createElement('div');rail.className='card';rail.id='jbDealMgr';
+  rail.innerHTML='<h2 style="margin:0 0 10px">Deal Manager</h2><div class="jbRail">'+
+  '<button type="button" class="orange" id="jbStartDeal">▶ Start A New Deal</button>'+
+  '<button type="button" class="ghost" id="jbRecentDeals">Recent Deals</button>'+
+  '<button type="button" class="ghost" id="jbDealSearch">Deal Search</button></div>';
+  pane.insertBefore(rail,pane.firstChild);
+  byId('jbStartDeal').addEventListener('click',function(){var b=byId('dbNew');if(b)b.click();var s=byId('jbShowroom');if(s)s.scrollIntoView({behavior:'smooth'});});
+  byId('jbRecentDeals').addEventListener('click',function(){var s=byId('dbSaved');if(s){s.scrollIntoView({behavior:'smooth',block:'center'});s.focus();}});
+  byId('jbDealSearch').addEventListener('click',function(){var s=byId('dbCustomer');if(s){s.scrollIntoView({behavior:'smooth',block:'center'});s.focus();}});
+  var grid=document.createElement('div');grid.className='card';grid.id='jbPayGridCard';
+  grid.innerHTML='<h2 style="margin:0">Payment Options</h2><p class="small"><b>Tap a payment to pick it.</b> Terms 3–96 months — change any column.</p><div class="jbGridWrap"><table class="jbGrid" id="jbPayGrid"></table></div><p class="msg" id="jbGridMsg"></p>';
+  var show=byId('jbShowroom');if(show)show.after(grid);else pane.appendChild(grid);
+ }
+ var terms=[48,60,72,84],downs=[0,1000,2000,5000];
+ function termOptions(sel){var o='';for(var t=3;t<=96;t++)o+='<option value="'+t+'"'+(t===sel?' selected':'')+'>'+t+' mo</option>';return o}
+ function renderGrid(){
+  var tbl=byId('jbPayGrid');if(!tbl)return;
+  var base=0,apr=num('dbApr');
+  if(typeof dbCalc==='function'){try{var c=dbCalc();base=c.financed+c.down;}catch(e){}}
+  var curDown=num('dbDown'),curTerm=Math.round(num('dbTerm'));
+  var html='<tr><th>Down \\ Term</th>'+terms.map(function(t,i){return '<th><select data-term-col="'+i+'" aria-label="Term months">'+termOptions(t)+'</select></th>'}).join('')+'</tr>';
+  downs.forEach(function(down){
+   html+='<tr><th style="background:#e8f5ec;color:#052e16">$'+down.toLocaleString()+' down</th>';
+   terms.forEach(function(term){
+    var fin=Math.max(0,base-down),r=apr/1200,pay=fin>0&&term>0?(r>0?fin*r/(1-Math.pow(1+r,-term)):fin/term):0;
+    var picked=(down===curDown&&term===curTerm)?' picked':'';
+    html+='<td><button type="button" class="'+picked+'" data-down="'+down+'" data-term="'+term+'">'+(pay?money2(pay)+'/mo':'—')+'</button></td>';
+   });html+='</tr>';
+  });
+  tbl.innerHTML=html;
+  tbl.querySelectorAll('[data-term-col]').forEach(function(s){s.addEventListener('change',function(){terms[Number(s.getAttribute('data-term-col'))]=Number(s.value);renderGrid();});});
+  tbl.querySelectorAll('[data-down]').forEach(function(b){b.addEventListener('click',function(){
+   var d=byId('dbDown'),t=byId('dbTerm');
+   if(d){d.value=b.getAttribute('data-down');d.dispatchEvent(new Event('input',{bubbles:true}));d.dispatchEvent(new Event('change',{bubbles:true}));}
+   if(t){t.value=b.getAttribute('data-term');t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));}
+   var m=byId('jbGridMsg');if(m)m.textContent='✓ Picked '+b.textContent+' · $'+Number(b.getAttribute('data-down')).toLocaleString()+' down · '+b.getAttribute('data-term')+' months. Tap Save.';
+   if(typeof dbRenderDeal==='function')dbRenderDeal();renderGrid();
+  });});
+ }
+ function syncAll(){renderDash();renderGrid();}
+ if(typeof render==='function'){var _r3=render;render=function(){var r=_r3.apply(this,arguments);syncAll();return r;};}
+ if(typeof dbRenderDeal==='function'){var _dr=dbRenderDeal;dbRenderDeal=function(){var r=_dr.apply(this,arguments);renderGrid();return r;};}
+ document.addEventListener('input',function(e){if(/dbPrice|dbApr|dbTrade|dbTaxes|dbDealerFees|dbAccessories|dbProtection/.test(e.target.id||''))renderGrid();});
+ syncAll();
+})();
+</script>
 </body></html>
