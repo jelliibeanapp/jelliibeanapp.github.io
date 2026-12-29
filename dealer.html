@@ -476,7 +476,7 @@ body.jb-in-crm .dbStickyBar{background:#14532d!important;border-radius:10px!impo
    </div>
    <div class="grid2">
     <div><label for="dbDown">…or type down payment $</label><input type="text" inputmode="decimal" id="dbDown" placeholder="0"></div>
-    <div><label for="dbPaymentMethod">How are they paying?</label><select id="dbPaymentMethod"><option>Finance</option><option>Cash</option><option>Outside lender</option></select></div>
+    <div><label for="dbPaymentMethod">How are they paying?</label><select id="dbPaymentMethod"><option>Finance</option><option>Lease</option><option>Cash</option><option>Outside lender</option></select></div>
    </div>
    <label>Loan term</label>
    <div class="dbChips" id="dbTermChips">
@@ -1622,7 +1622,7 @@ el('dbPrint').addEventListener('click',function(){
   '<h1><span style="color:#16a34a">JELLII</span><span style="color:#f59e0b">BEAN</span> Deal Summary</h1><pre>'+
   esc(dbSummaryText())+'</pre><p>Documents: '+esc(DB_DOCS.filter(function(x){
    return dbChecked('dbDocs')[x[0]];}).map(function(x){return x[1];}).join(', ')||'None checked yet')+'</p>'+
-  '<script>function jbBack(e){e.preventDefault();try{if(window.opener&&!window.opener.closed){window.opener.focus();window.close();setTimeout(function(){location.href='+JSON.stringify(backUrl)+';},350);return false;}}catch(err){}if(history.length>1){history.back();}else{location.href='+JSON.stringify(backUrl)+';}return false;}<\/script></body></html>');
+  '<script>function jbBack(e){e.preventDefault();try{if(window.opener&&!window.opener.closed){window.opener.focus();window.close();setTimeout(function(){location.href='+JSON.stringify(backUrl)+';},350);return false;}}catch(err){}if(history.length>1){history.back();}else{location.href='+JSON.stringify(backUrl)+';}return false;}<\/script><style>/*JB-LEASEOPT+BACKSMALL*/.dbSticky button:first-child{width:auto!important;flex:0 0 auto!important;padding:12px 16px!important}</style></body></html>');
  w.document.close();w.focus();w.print();});
 document.querySelectorAll('[data-open-deal]').forEach(function(b){
  b.addEventListener('click',function(){showTab('dealbuilder');});});
@@ -2803,4 +2803,4 @@ body.jb-in-crm button{min-height:44px}
 #jbMainNav button:nth-child(5){color:#2f9e44!important}
 #jbMainNav button:nth-child(6){color:#052e16!important}
 </style>
-</body></html>
+<style>/*JB-LEASEOPT+BACKSMALL*/.dbSticky button:first-child{width:auto!important;flex:0 0 auto!important;padding:12px 16px!important}</style></body></html>
