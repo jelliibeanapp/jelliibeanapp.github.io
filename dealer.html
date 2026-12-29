@@ -2299,4 +2299,52 @@ the Deal Builder mid-deal. New deal explicitly clears synced customer fields.*/
  renderFloor();
 })();
 </script>
+<style>/*JB-VIN-LAYOUT Dec29 dealer-grade layout, JELLIIBEAN colors*/
+.jbMetrics{display:flex;gap:0;background:#052e16;color:#fff;border-radius:8px;overflow:hidden;margin:10px 0}
+.jbMetrics div{flex:1;text-align:center;padding:10px 4px;border-right:1px solid rgba(255,255,255,.18)}
+.jbMetrics b{display:block;font-size:22px;color:#fbbf24}.jbMetrics span{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#cfe8d4}
+.jbMainNav{display:flex;gap:4px;flex-wrap:wrap;background:#fff;border:1px solid #d9e2db;border-radius:8px 8px 0 0;padding:6px}
+.jbSubNav{display:flex;gap:4px;flex-wrap:wrap;background:#14532d;padding:6px;border-radius:0 0 8px 8px;margin-bottom:12px}
+.jbMainNav button,.jbSubNav button{width:auto!important;margin:0!important;min-height:44px!important;padding:10px 14px!important;box-shadow:none!important}
+.jbMainNav button{background:#fff!important;color:#14532d!important;border:0!important;border-bottom:3px solid transparent!important;font-weight:850}
+.jbMainNav button.on{background:#e8f5ec!important;border-bottom-color:#f08c00!important;color:#052e16!important}
+.jbSubNav button{background:transparent!important;color:#eaffef!important;border:0!important;font-weight:700}
+.jbSubNav button.on{background:#2f9e44!important;color:#fff!important}
+body.jb-in-crm .tabs{display:none!important}
+@media(max-width:760px){.jbMetrics b{font-size:17px}.jbMainNav button,.jbSubNav button{padding:9px 10px!important;font-size:14px}}
+</style>
+<script>/*JB-VIN-LAYOUT Dec29*/
+(function(){
+ function byId(id){return document.getElementById(id)}
+ var portal=byId('portal');if(!portal||byId('jbMetrics'))return;
+ var metrics=document.createElement('div');metrics.className='jbMetrics';metrics.id='jbMetrics';
+ metrics.innerHTML='<div><b>Today</b><span>Showroom</span></div><div><b id="jbMLeads">0</b><span>Leads</span></div><div><b id="jbMHot">0</b><span>Hot</span></div><div><b id="jbMAppts">—</b><span>Appts</span></div><div><b id="jbMTasks">—</b><span>Tasks</span></div>';
+ var main=document.createElement('nav');main.className='jbMainNav';main.id='jbMainNav';
+ var sub=document.createElement('nav');sub.className='jbSubNav';sub.id='jbSubNav';
+ portal.insertBefore(sub,portal.firstChild);portal.insertBefore(main,portal.firstChild);portal.insertBefore(metrics,portal.firstChild);
+ var more=byId('jbMoreBtn');if(more)more.remove();document.body.classList.remove('jb-more-open');
+ function btn(tab){return document.querySelector('#crmTabs button[data-tab="'+tab+'"]')}
+ var mainMap=[['dashboard','CRM'],['inventory','Inventory'],['dealbuilder','Desking'],['leads','Communications'],['reports','Insights'],['settings','Settings']];
+ var subMap=[['dashboard','Dashboard'],['leads','Recent'],['tasks','Tasks'],['appointments','Calendar'],['leads','Inbox'],['pipeline','Pipeline'],['team','Team']];
+ /* clone for subnav so main buttons keep handlers; clones call showTab via original click */
+ mainMap.forEach(function(m){var b=btn(m[0]);if(b){b.classList.remove('jbMoreTab');b.textContent=m[1];main.appendChild(b);}});
+ subMap.forEach(function(m){var orig=btn(m[0]);if(!orig)return;var c=document.createElement('button');c.type='button';c.textContent=m[1];c.setAttribute('data-sub',m[0]);
+  c.addEventListener('click',function(){var o=btn(m[0]);if(o)o.click();});sub.appendChild(c);});
+ var add=document.createElement('button');add.type='button';add.textContent='＋ Add Customer';
+ add.addEventListener('click',function(){var o=btn('leads');if(o)o.click();setTimeout(function(){var f=byId('alName');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});f.focus();}},150);});
+ sub.appendChild(add);
+ function sync(){
+  var list=(typeof leads!=='undefined'&&Array.isArray(leads))?leads:[];
+  var ml=byId('jbMLeads'),mh=byId('jbMHot');
+  if(ml)ml.textContent=list.length;if(mh)mh.textContent=list.filter(function(l){return /hot/i.test(l.heat||'')}).length;
+  document.querySelectorAll('#jbMainNav button,#jbSubNav button').forEach(function(b){
+   var t=b.getAttribute('data-tab')||b.getAttribute('data-sub');
+   b.classList.toggle('on',typeof crmTab!=='undefined'&&t===crmTab);});
+  document.querySelectorAll('.card h3').forEach(function(h){if(h.textContent.trim()==='Pipeline by stage')h.textContent='Sales Funnel';});
+ }
+ if(typeof render==='function'){var _r2=render;render=function(){var r=_r2.apply(this,arguments);sync();return r;};}
+ document.addEventListener('click',function(){setTimeout(sync,60);});
+ sync();
+})();
+</script>
 </body></html>
