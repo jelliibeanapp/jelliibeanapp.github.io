@@ -2698,4 +2698,29 @@ body.jb-in-crm .tabs{display:none!important}
  });
 })();
 </script>
+<style>/*JB-ADDCUST Dec29 orange Add Customer works*/
+#jbSubNav button:last-child{background:#f08c00!important;color:#fff!important;border-radius:10px!important;padding:12px 16px!important}
+</style>
+<script>/*JB-ADDCUST*/
+(function(){
+ function fix(){
+  var sub=document.getElementById('jbSubNav');if(!sub)return;
+  sub.querySelectorAll('button').forEach(function(b){
+   if(/Add Customer/i.test(b.textContent)&&!b.dataset.jbAddFixed){
+    b.dataset.jbAddFixed='1';b.style.background='#f08c00';b.style.color='#fff';
+    b.addEventListener('click',function(){
+     if(typeof showTab==='function')showTab('leads');
+     setTimeout(function(){
+      var name=document.getElementById('alName');
+      if(name){var d=name.closest('details');if(d)d.open=true;
+       name.scrollIntoView({behavior:'smooth',block:'center'});name.focus();}
+     },250);
+    });
+   }
+  });
+ }
+ document.addEventListener('click',function(){setTimeout(fix,100);});
+ fix();
+})();
+</script>
 </body></html>
