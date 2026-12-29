@@ -2851,4 +2851,24 @@ document.addEventListener('click',function(e){
  ['dbPrice','dbTradeValue'].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener('input',calc);});
 })();
 </script>
+<script>/*JB-FEES Dec29 dealer 499.99 gov 399 prefilled editable*/
+(function(){
+ var fees=document.getElementById('dbDealerFees');if(!fees||document.getElementById('jbGovFee'))return;
+ var wrap=document.createElement('div');
+ wrap.innerHTML='<label for="jbGovFee">Gov / title fee $ (prefilled — tap to change)</label><input id="jbGovFee" inputmode="decimal" value="399">';
+ fees.closest('div').after(wrap);
+ var dealer=document.createElement('div');
+ dealer.innerHTML='<label for="jbDealerFee">Dealer fee $ (prefilled — tap to change)</label><input id="jbDealerFee" inputmode="decimal" value="499.99">';
+ fees.closest('div').before(dealer);
+ fees.closest('div').style.display='none';
+ function sum(){
+  var d=parseFloat(document.getElementById('jbDealerFee').value)||0;
+  var g=parseFloat(document.getElementById('jbGovFee').value)||0;
+  fees.value=(d+g).toFixed(2);fees.dispatchEvent(new Event('input',{bubbles:true}));
+ }
+ document.getElementById('jbDealerFee').addEventListener('input',sum);
+ document.getElementById('jbGovFee').addEventListener('input',sum);
+ sum();
+})();
+</script>
 </body></html>
