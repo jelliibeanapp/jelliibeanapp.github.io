@@ -921,7 +921,7 @@ function render(){
  document.getElementById('queue').innerHTML=rows.length?rows.map(function(l){
   var digits=String(l.phone||'').replace(/[^0-9]/g,'');
   var when=l.createdAt?new Date(l.createdAt).toLocaleString():'';
-  var photos=(l.photoUrls||[]).filter(function(u){return /^https?:\/\//.test(u)});
+  var photos=(l.photoUrls||[]).filter(function(u){return /^(https?:\/\/|data:image\/)/.test(u)});
   return '<div class="lead '+esc(l.heat)+'" data-lead="'+esc(l.id)+'" data-type="'+esc(l.leadType)+'">'
    +'<p style="margin:0;line-height:1.6"><span class="heat '+esc(l.heat)+'" title="'+esc((l.heatReasons||[]).join(' · '))+'">'+heatIcon[l.heat]+' · '+esc(l.heatScore)+'</span> '
    +'<span class="tag">'+esc(typeLabel(l))+'</span> '+(l.code?'<span class="small">'+esc(l.code)+'</span>':'')
@@ -1501,7 +1501,7 @@ function dbApplyVehicle(){
  dbSet('dbVehicle',[x.year,x.make,x.model,x.trim].filter(Boolean).join(' '));
  dbSet('dbPrice',x.price);dbSet('dbStock',x.stockNumber);dbSet('dbVin',x.vin);
  var photo=(x.photoUrls||[])[0],img=el('dbPhoto');
- if(photo&&/^https?:\/\//.test(photo)){img.src=photo;img.style.display='block';}
+ if(photo&&/^(https?:\/\/|data:image\/)/.test(photo)){img.src=photo;img.style.display='block';}
  else img.style.display='none';
  document.querySelector('#dbSteps [data-key=vehicle]').checked=true;
  el('dbAutofillMsg').textContent='✓ Filled from inventory — vehicle, price, stock # and VIN set. Tap Save when ready.';
@@ -2499,6 +2499,75 @@ body.jb-in-crm .tabs{display:none!important}
  if(typeof dbRenderDeal==='function'){var _dr2=dbRenderDeal;dbRenderDeal=function(){var r=_dr2.apply(this,arguments);render();return r;};}
  document.addEventListener('input',function(e){if(/dbPrice|dbTrade|dbTaxes|dbDealerFees|dbAccessories|dbProtection/.test(e.target.id||''))render();});
  render();
+})();
+</script>
+<script>/*JB-IMPORT Dec29 customer CSV import to Showroom Floor*/
+(function(){
+ function byId(id){return document.getElementById(id)}
+ var show=byId('jbShowroom');if(!show||byId('jbImportBox'))return;
+ var box=document.createElement('div');box.id='jbImportBox';box.style.marginTop='14px';
+ box.innerHTML='<h3 style="margin:0 0 6px">Import Customers</h3><p class="small">Dealer brings old list: CSV with name, phone, email, zip, vehicle, budget, source, notes. Imported customers land on Showroom Floor — tap to desk.</p>'+
+ '<input type="file" id="jbCsv" accept=".csv,text/csv"><div class="row" style="margin-top:8px"><button type="button" class="orange" id="jbImportBtn">Import customers</button>'+
+ '<button type="button" class="ghost" id="jbTemplate">Download template</button></div><p class="msg" id="jbImportMsg"></p>';
+ show.appendChild(box);
+ byId('jbTemplate').addEventListener('click',function(){
+  var csv='name,phone,email,zip,vehicle,budget,source,notes\nJane Customer,253-555-0100,jane@email.com,98467,2025 Honda Accord,30000,Walk-in,Ready to buy\n';
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='jelliibean-customers-template.csv';a.click();});
+ function parseCSV(text){
+  var rows=[],row=[],cur='',q=false;
+  for(var i=0;i<text.length;i++){var ch=text[i];
+   if(q){if(ch==='"'){if(text[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=ch;}
+   else if(ch==='"')q=true;else if(ch===','){row.push(cur);cur='';}
+   else if(ch==='\n'){row.push(cur);rows.push(row);row=[];cur='';}
+   else if(ch!=='\r')cur+=ch;}
+  if(cur||row.length){row.push(cur);rows.push(row);}
+  return rows.filter(function(r){return r.some(function(x){return String(x).trim()})});
+ }
+ byId('jbImportBtn').addEventListener('click',async function(){
+  var f=byId('jbCsv').files[0],msg=byId('jbImportMsg');
+  if(!f){msg.textContent='Pick a CSV file first.';return;}
+  if(typeof token==='undefined'||!token){msg.textContent='Log in first, then import.';return;}
+  var rows=parseCSV(await f.text());if(rows.length<2){msg.textContent='No customers in that file.';return;}
+  var head=rows[0].map(function(h){return String(h).trim().toLowerCase()});
+  function idx(names){for(var i=0;i<names.length;i++){var j=head.indexOf(names[i]);if(j>=0)return j;}return -1}
+  var map={name:idx(['name','customer','customer name','full name']),phone:idx(['phone','cell','mobile']),email:idx(['email']),zip:idx(['zip','zipcode','postal']),want:idx(['vehicle','want','car','vehicle wanted']),budget:idx(['budget','price']),source:idx(['source']),notes:idx(['notes','note'])};
+  if(map.name<0){msg.textContent='CSV needs a name column. Download template.';return;}
+  var list=rows.slice(1,101),ok=0,fail=0;
+  for(var i=0;i<list.length;i++){
+   var r=list[i];function v(k){return map[k]>=0?String(r[map[k]]||'').trim():''}
+   if(!v('name')){fail++;continue;}
+   msg.textContent='Importing '+(i+1)+' of '+list.length+'…';
+   try{var j=await post({action:'dealerLeadCreate',dealerToken:token,name:v('name'),phone:v('phone'),email:v('email'),zip:v('zip'),type:'Buy',want:v('want'),budget:v('budget'),source:v('source')||'Import',notes:v('notes')});
+    if(j.ok)ok++;else fail++;}catch(e){fail++;}
+  }
+  msg.textContent='✓ Imported '+ok+' customer(s) to Showroom Floor'+(fail?' · '+fail+' skipped/failed':'')+'. Tap a customer to desk.';
+  if(typeof loadQueue==='function')loadQueue();
+ });
+})();
+</script>
+<script>/*JB-INVPIC Dec29 inventory photo place*/
+(function(){
+ function byId(id){return document.getElementById(id)}
+ var anchor=byId('invPhotos');if(!anchor||byId('jbInvPic'))return;
+ var box=document.createElement('div');box.id='jbInvPic';box.style.margin='10px 0';
+ box.innerHTML='<label><b>📸 Vehicle photos</b> — tap to add pics</label><input type="file" id="jbInvFiles" accept="image/*" multiple><div id="jbInvPreview" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div><p class="small" id="jbInvPicMsg">First pic is cover. Pics save with vehicle.</p>';
+ anchor.after(box);
+ byId('jbInvFiles').addEventListener('change',async function(){
+  var files=[].slice.call(this.files).slice(0,10),urls=[],prev=byId('jbInvPreview'),msg=byId('jbInvPicMsg');
+  prev.innerHTML='';msg.textContent='Shrinking '+files.length+' pic(s)…';
+  for(var i=0;i<files.length;i++){
+   try{
+    var bmp=await createImageBitmap(files[i]);
+    var scale=Math.min(1,1024/Math.max(bmp.width,bmp.height));
+    var cv=document.createElement('canvas');cv.width=Math.round(bmp.width*scale);cv.height=Math.round(bmp.height*scale);
+    cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
+    var url=cv.toDataURL('image/jpeg',0.62);urls.push(url);
+    var img=document.createElement('img');img.src=url;img.style.cssText='width:96px;height:72px;object-fit:cover;border-radius:8px;border:2px solid #2f9e44';prev.appendChild(img);
+   }catch(e){}
+  }
+  anchor.value=urls.join('\n');
+  msg.textContent=urls.length?('✓ '+urls.length+' pic(s) ready — tap Add vehicle.'):'Pics did not load — try again.';
+ });
 })();
 </script>
 </body></html>
