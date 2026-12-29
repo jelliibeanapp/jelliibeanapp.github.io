@@ -2666,7 +2666,7 @@ body.jb-in-crm .tabs{display:none!important}
  var mgr=byId('jbDealMgr');if(!mgr||byId('jbRecent'))return;
  var box=document.createElement('div');box.id='jbRecentBox';
  box.innerHTML='<h3 style="margin:16px 0 0">Recent Deals</h3><div class="jbRecent" id="jbRecent"></div>';
- mgr.appendChild(box);
+ var pane=document.querySelector('[data-pane="dealbuilder"]');if(pane)pane.appendChild(box);else mgr.appendChild(box);
  function render(){
   var deals=(typeof dbDeals!=='undefined'&&Array.isArray(dbDeals))?dbDeals:[];
   var elx=byId('jbRecent');if(!elx)return;
