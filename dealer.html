@@ -2932,4 +2932,25 @@ document.addEventListener('click',function(e){
  ['jbMsrp','jbDiscount'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
 })();
 </script>
+<script>/*JB-IMPORTSETTINGS Dec29 import tab next to Settings*/
+(function(){
+ function move(){
+  var box=document.getElementById('jbImportBox');
+  var settings=document.querySelector('[data-pane="settings"]');
+  if(box&&settings&&box.parentElement!==settings)settings.appendChild(box);
+  var nav=document.getElementById('jbMainNav');
+  if(nav&&!document.getElementById('jbImportTab')){
+   var b=document.createElement('button');b.type='button';b.id='jbImportTab';b.textContent='Import';
+   b.style.color='#f08c00';
+   b.addEventListener('click',function(){
+    if(typeof showTab==='function')showTab('settings');
+    setTimeout(function(){var x=document.getElementById('jbImportBox');if(x)x.scrollIntoView({behavior:'smooth'});},300);
+   });
+   nav.appendChild(b);
+  }
+ }
+ document.addEventListener('click',function(){setTimeout(move,400);});
+ setInterval(move,2000);move();
+})();
+</script>
 </body></html>
