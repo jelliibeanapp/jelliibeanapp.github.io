@@ -3086,4 +3086,14 @@ document.addEventListener('click',function(e){
  setInterval(function(){var sh=document.getElementById('jbShowroom');if(sh&&!window.__jbShowOpen)sh.style.display='none';},800);
 })();
 </script>
+<script>/*JB-SUMMARYBOTTOM Dec29 summary below payment options*/
+(function(){
+ function move(){
+  var pay=document.getElementById('jbPayGrid');var sum=document.getElementById('jbSummary');
+  if(pay&&sum&&sum.parentElement!==pay)pay.appendChild(sum);
+ }
+ document.addEventListener('click',function(){setTimeout(move,500);});
+ setInterval(move,2000);move();
+})();
+</script>
 </body></html>
