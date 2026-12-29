@@ -3039,4 +3039,22 @@ document.addEventListener('click',function(e){
  setInterval(function(){add();var sh=document.getElementById('jbShowroom');if(sh&&!window.__jbShowOpen)sh.style.display='none';},1200);add();
 })();
 </script>
+<script>/*JB-PRICECARD Dec29 MSRP discount rebate in Payment card*/
+(function(){
+ function move(){
+  var msrp=document.getElementById('jbMsrp');if(!msrp)return;
+  var heads=[...document.querySelectorAll('h2,h3')];
+  var payHead=heads.find(function(h){return /2 · Payment/.test(h.textContent);});
+  if(!payHead)return;
+  var wrap=msrp.closest('div');
+  var reb=document.getElementById('jbRebate');
+  var msg=document.getElementById('jbSaleMsg');
+  if(wrap&&payHead.nextElementSibling!==wrap)payHead.after(wrap);
+  if(reb&&wrap&&reb.closest('div').previousElementSibling!==wrap)wrap.after(reb.closest('div'));
+  if(msg&&reb&&msg.previousElementSibling!==reb.closest('div'))reb.closest('div').after(msg);
+ }
+ document.addEventListener('click',function(){setTimeout(move,500);});
+ setInterval(move,2500);move();
+})();
+</script>
 </body></html>
