@@ -2324,7 +2324,7 @@ body.jb-in-crm .tabs{display:none!important}
  portal.insertBefore(sub,portal.firstChild);portal.insertBefore(main,portal.firstChild);portal.insertBefore(metrics,portal.firstChild);
  var more=byId('jbMoreBtn');if(more)more.remove();document.body.classList.remove('jb-more-open');
  function btn(tab){return document.querySelector('#crmTabs button[data-tab="'+tab+'"]')}
- var mainMap=[['dashboard','CRM'],['inventory','Inventory'],['dealbuilder','Desking'],['leads','Communications'],['reports','Insights'],['settings','Settings']];
+ var mainMap=[['dashboard','CRM'],['inventory','Inventory'],['dealbuilder','Deal Manager'],['leads','Communications'],['reports','Insights'],['settings','Settings']];
  var subMap=[['dashboard','Dashboard'],['leads','Recent'],['tasks','Tasks'],['appointments','Calendar'],['leads','Inbox'],['pipeline','Pipeline'],['team','Team']];
  /* clone for subnav so main buttons keep handlers; clones call showTab via original click */
  mainMap.forEach(function(m){var b=btn(m[0]);if(b){b.classList.remove('jbMoreTab');b.textContent=m[1];main.appendChild(b);}});
