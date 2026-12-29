@@ -3024,4 +3024,19 @@ document.addEventListener('click',function(e){
  setInterval(flow,2500);flow();
 })();
 </script>
+<script>/*JB-SHOWTAB Dec29 Showroom tab*/
+(function(){
+ function add(){
+  var nav=document.getElementById('jbSubNav');if(!nav||document.getElementById('jbShowTab'))return;
+  var b=document.createElement('button');b.type='button';b.id='jbShowTab';b.textContent='Showroom';
+  b.addEventListener('click',function(){
+   if(typeof showTab==='function')showTab('dealbuilder');
+   setTimeout(function(){var s=document.getElementById('jbShowroom');if(s)s.scrollIntoView({behavior:'smooth'});},300);
+  });
+  nav.appendChild(b);
+ }
+ document.addEventListener('click',function(){setTimeout(add,400);});
+ setInterval(add,2500);add();
+})();
+</script>
 </body></html>
