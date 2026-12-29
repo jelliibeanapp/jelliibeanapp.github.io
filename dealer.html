@@ -3029,14 +3029,14 @@ document.addEventListener('click',function(e){
  function add(){
   var nav=document.getElementById('jbSubNav');if(!nav||document.getElementById('jbShowTab'))return;
   var b=document.createElement('button');b.type='button';b.id='jbShowTab';b.textContent='Showroom';
-  b.addEventListener('click',function(){
+  b.addEventListener('click',function(){window.__jbShowOpen=true;var sh=document.getElementById('jbShowroom');if(sh)sh.style.display='';
    if(typeof showTab==='function')showTab('dealbuilder');
    setTimeout(function(){var s=document.getElementById('jbShowroom');if(s)s.scrollIntoView({behavior:'smooth'});},300);
   });
   nav.appendChild(b);
  }
  document.addEventListener('click',function(){setTimeout(add,400);});
- setInterval(add,2500);add();
+ setInterval(function(){add();var sh=document.getElementById('jbShowroom');if(sh&&!window.__jbShowOpen)sh.style.display='none';},1200);add();
 })();
 </script>
 </body></html>
