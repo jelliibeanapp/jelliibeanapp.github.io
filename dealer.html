@@ -2937,13 +2937,13 @@ document.addEventListener('click',function(e){
  function move(){
   var box=document.getElementById('jbImportBox');
   var settings=document.querySelector('[data-pane="settings"]');
-  if(box&&settings&&box.parentElement!==settings)settings.appendChild(box);
+  if(box)box.style.display=window.__jbImportOpen?'':'none';
   var nav=document.getElementById('jbMainNav');
   if(nav&&!document.getElementById('jbImportTab')){
    var b=document.createElement('button');b.type='button';b.id='jbImportTab';b.textContent='Import';
    b.style.color='#f08c00';
-   b.addEventListener('click',function(){
-    if(typeof showTab==='function')showTab('settings');
+   b.addEventListener('click',function(){window.__jbImportOpen=true;move();
+    if(typeof showTab==='function')showTab('dealbuilder');
     setTimeout(function(){var x=document.getElementById('jbImportBox');if(x)x.scrollIntoView({behavior:'smooth'});},300);
    });
    nav.appendChild(b);
