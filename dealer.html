@@ -2915,4 +2915,22 @@ document.addEventListener('click',function(e){
  document.getElementById('jbGap').addEventListener('input',sum);sum();
 })();
 </script>
+<script>/*JB-MSRP Dec29 MSRP minus discount = sale price auto*/
+(function(){
+ var price=document.getElementById('dbPrice');if(!price||document.getElementById('jbMsrp'))return;
+ var wrap=document.createElement('div');
+ wrap.innerHTML='<label for="jbMsrp">MSRP $</label><input id="jbMsrp" inputmode="decimal" placeholder="MSRP">'
+ +'<label for="jbDiscount">Discount $ (minus)</label><input id="jbDiscount" inputmode="decimal" placeholder="0">'
+ +'<p class="small" id="jbSaleMsg"></p>';
+ var edit=document.getElementById('jbEditDeal');
+ if(edit)edit.after(wrap);else price.closest('div').before(wrap);
+ function calc(){
+  var msrp=parseFloat(document.getElementById('jbMsrp').value)||0;
+  var disc=parseFloat(document.getElementById('jbDiscount').value)||0;
+  if(msrp>0){var sale=Math.max(msrp-disc,0);price.value=sale;price.dispatchEvent(new Event('input',{bubbles:true}));
+   document.getElementById('jbSaleMsg').textContent='✓ Sale price $'+sale.toLocaleString()+' (MSRP − discount)';}
+ }
+ ['jbMsrp','jbDiscount'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+})();
+</script>
 </body></html>
