@@ -2723,4 +2723,29 @@ body.jb-in-crm .tabs{display:none!important}
  fix();
 })();
 </script>
+<style>/*JB-PIPECLICK Dec29 pipeline stages clickable*/
+#pipeBoard>*{cursor:pointer}#pipeBoard>*:active{background:#e8f5ec}
+</style>
+<script>/*JB-PIPECLICK*/
+(function(){
+ function bind(){
+  var board=document.getElementById('pipeBoard');if(!board)return;
+  board.querySelectorAll(':scope>*').forEach(function(col){
+   if(col.dataset.jbPipe)return;col.dataset.jbPipe='1';col.setAttribute('role','button');
+   col.addEventListener('click',function(e){
+    if(e.target.closest('button,select,a,input'))return;
+    var title=(col.querySelector('h3,h4,b')||col).textContent||'';
+    var stage=['New','Contacted','Appointment','Working','Sold','Dead'].filter(function(s){return title.indexOf(s)>=0})[0];
+    if(typeof showTab==='function')showTab('leads');
+    setTimeout(function(){
+     var sel=document.getElementById('jbLeadStatus');
+     if(sel&&stage){sel.value=stage;sel.dispatchEvent(new Event('change',{bubbles:true}));sel.scrollIntoView({behavior:'smooth',block:'center'});}
+    },250);
+   });
+  });
+ }
+ document.addEventListener('click',function(){setTimeout(bind,300);});
+ bind();
+})();
+</script>
 </body></html>
