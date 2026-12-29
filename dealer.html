@@ -2922,8 +2922,7 @@ document.addEventListener('click',function(e){
  wrap.innerHTML='<label for="jbMsrp">MSRP $</label><input id="jbMsrp" inputmode="decimal" placeholder="MSRP">'
  +'<label for="jbDiscount">Discount $ (minus)</label><input id="jbDiscount" inputmode="decimal" placeholder="0">'
  +'<p class="small" id="jbSaleMsg"></p>';
- var edit=document.getElementById('jbEditDeal');
- if(edit)edit.after(wrap);else price.closest('div').before(wrap);
+ var pay=document.getElementById('jbPayGrid');if(pay)pay.after(wrap);else price.closest('div').before(wrap);
  function calc(){
   var msrp=parseFloat(document.getElementById('jbMsrp').value)||0;
   var disc=parseFloat(document.getElementById('jbDiscount').value)||0;
