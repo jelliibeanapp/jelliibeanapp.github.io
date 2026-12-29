@@ -2904,4 +2904,15 @@ document.addEventListener('click',function(e){
  setInterval(gate,2000);gate();
 })();
 </script>
+<script>/*JB-GAP Dec29 GAP 899 prefilled editable*/
+(function(){
+ var prot=document.getElementById('dbProtection');if(!prot||document.getElementById('jbGap'))return;
+ var wrap=document.createElement('div');
+ wrap.innerHTML='<label for="jbGap">GAP $ (prefilled — tap to change)</label><input id="jbGap" inputmode="decimal" value="899">';
+ prot.closest('div').before(wrap);
+ prot.closest('div').style.display='none';
+ function sum(){prot.value=document.getElementById('jbGap').value||0;prot.dispatchEvent(new Event('input',{bubbles:true}));}
+ document.getElementById('jbGap').addEventListener('input',sum);sum();
+})();
+</script>
 </body></html>
