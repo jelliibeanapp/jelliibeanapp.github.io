@@ -2953,4 +2953,19 @@ document.addEventListener('click',function(e){
  setInterval(move,2000);move();
 })();
 </script>
+<script>/*JB-ORDER Dec29 payment then summary below*/
+(function(){
+ function order(){
+  var pay=document.getElementById('jbPayGrid');
+  var pane=document.querySelector('[data-pane="dealbuilder"]');
+  if(pay&&pane&&pay.parentElement===pane){
+   // move payment card to end-ish: after main desking card, before Recent
+   var recent=document.getElementById('jbRecentBox');
+   if(recent)recent.before(pay);else pane.appendChild(pay);
+  }
+ }
+ document.addEventListener('click',function(){setTimeout(order,500);});
+ setInterval(order,3000);order();
+})();
+</script>
 </body></html>
