@@ -3107,4 +3107,13 @@ document.addEventListener('click',function(e){
  setInterval(hide,2000);hide();
 })();
 </script>
+<script>/*JB-NODUPPRICE Dec29 vehicle price = MSRP one field*/
+(function(){
+ var price=document.getElementById('dbPrice');var msrp=document.getElementById('jbMsrp');
+ if(!price||!msrp)return;
+ var wrap=price.closest('div');if(wrap)wrap.style.display='none';
+ function sync(){if(msrp.value)price.value=msrp.value;else if(price.value)msrp.value=price.value;price.dispatchEvent(new Event('input',{bubbles:true}));}
+ msrp.addEventListener('input',sync);sync();
+})();
+</script>
 </body></html>
