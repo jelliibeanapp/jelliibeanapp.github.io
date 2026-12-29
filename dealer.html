@@ -2376,7 +2376,7 @@ body.jb-in-crm .tabs{display:none!important}
   var c=document.createElement('div');c.className='card';c.id='jbDashVin';
   c.innerHTML='<h3 style="margin-top:0">Sales Funnel</h3><div class="jbFunnel" id="jbFunnel"></div>'+
   '<h3>Key Performance Indicators</h3><div class="jbKpiRow" id="jbKpis"></div>'+
-  '<h3>Lead Response</h3><div class="jbDonut" id="jbDonut"><i><b id="jbDonutN">0</b><span>Total Leads</span></i></div><p class="small" style="text-align:center" id="jbDonutNote"></p>';
+  '';
   var banner=dash.querySelector('.retailBanner');if(banner)banner.after(c);else dash.insertBefore(c,dash.firstChild);
  }
  function renderDash(){
