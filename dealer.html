@@ -2609,4 +2609,43 @@ body.jb-in-crm .tabs{display:none!important}
  add();setInterval(add,60000);
 })();
 </script>
+<style>/*JB-MANAGER Dec29 manager view*/
+.jbMgrGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.jbMgrGrid button{background:#fff!important;color:#052e16!important;border:1.5px solid #cbd5ce!important;border-radius:10px!important;padding:16px!important;text-align:center;min-height:96px}
+.jbMgrGrid button b{display:block;font-size:32px}.jbMgrGrid button span{font-size:13px;color:#5b6b60}
+.jbMgrGrid button.alert{border-color:#dc2626!important;background:#fef2f2!important}.jbMgrGrid button.alert b{color:#dc2626}
+.jbTeamRow{display:flex;justify-content:space-between;gap:10px;padding:10px 4px;border-bottom:1px solid #e3ece4;cursor:pointer}
+</style>
+<script>/*JB-MANAGER Dec29*/
+(function(){
+ function byId(id){return document.getElementById(id)}
+ function esc2(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ var dash=document.querySelector('[data-pane="dashboard"]');if(!dash||byId('jbManager'))return;
+ var card=document.createElement('div');card.className='card';card.id='jbManager';
+ card.innerHTML='<h2 style="margin:0">👔 Manager View</h2><p class="small">Owner/Manager see all. Sales see own. Tap a box.</p><div class="jbMgrGrid" id="jbMgrGrid"></div><h3>Team</h3><div id="jbMgrTeam"><p class="small">Loading team…</p></div>';
+ var banner=dash.querySelector('.retailBanner');if(banner)banner.after(card);else dash.insertBefore(card,dash.firstChild);
+ function go(tab){if(typeof showTab==='function')showTab(tab);window.scrollTo({top:0,behavior:'smooth'});}
+ async function render(){
+  var list=(typeof leads!=='undefined'&&Array.isArray(leads))?leads:[];
+  var unanswered=list.filter(function(l){return /new/i.test(l.status||'')}).length;
+  var pending=(typeof dbDeals!=='undefined'?dbDeals.length:list.filter(function(l){return /working|appointment/i.test(l.status||'')}).length);
+  var overdue='—',appts='—';
+  if(typeof token!=='undefined'&&token&&typeof post==='function'){
+   try{var t=await post({action:'dealerTaskList',dealerToken:token});if(t.ok)overdue=t.counts.overdue;}catch(e){}
+   try{var a=await post({action:'dealerAppointmentList',dealerToken:token});if(a.ok)appts=a.counts.upcoming;}catch(e){}
+  }
+  var boxes=[[overdue,'Overdue Tasks','tasks',overdue>0],[appts,"Today's / Upcoming Appts",'appointments',false],[unanswered,'Unanswered Leads','leads',unanswered>0],[pending,'Pending Deals','dealbuilder',false]];
+  byId('jbMgrGrid').innerHTML=boxes.map(function(b){return '<button type="button" data-go="'+b[2]+'" class="'+(b[3]?'alert':'')+'"><b>'+b[0]+'</b><span>'+b[1]+'</span></button>'}).join('');
+  byId('jbMgrGrid').querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.getAttribute('data-go'))});});
+  var team=(typeof teamUsers!=='undefined'&&Array.isArray(teamUsers))?teamUsers:[];
+  byId('jbMgrTeam').innerHTML=team.length?team.map(function(u){
+   var mine=list.filter(function(l){return l.assignedUserId===u.id||l.assignedUserName===u.name}).length;
+   return '<div class="jbTeamRow" data-team="'+esc2(u.name)+'"><span><b>'+esc2(u.name)+'</b> · '+esc2(u.role||'')+'</span><span>'+mine+' lead(s) →</span></div>'}).join('')
+   :'<p class="small">No team yet — add salespeople in Team. Owner sees all.</p>';
+  byId('jbMgrTeam').querySelectorAll('[data-team]').forEach(function(r){r.addEventListener('click',function(){go('leads')});});
+ }
+ document.addEventListener('click',function(){setTimeout(render,300);});
+ render();
+})();
+</script>
 </body></html>
