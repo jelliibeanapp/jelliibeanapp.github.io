@@ -2830,4 +2830,25 @@ document.addEventListener('click',function(e){
  }
 });
 </script>
+<script>/*JB-ZIPTAX Dec29 ZIP/address calculates taxes*/
+(function(){
+ var tax=document.getElementById('dbTaxes');if(!tax||document.getElementById('jbZip'))return;
+ var wrap=document.createElement('div');
+ wrap.innerHTML='<label for="jbZip">Customer ZIP / address ZIP — taxes calculate</label><input id="jbZip" inputmode="numeric" maxlength="5" placeholder="98467"><p class="small" id="jbZipMsg"></p>';
+ tax.closest('div').before(wrap);
+ async function calc(){
+  var z=document.getElementById('jbZip').value.replace(/\D/g,'').slice(0,5);
+  if(z.length<5)return;
+  var est={'0':6.25,'1':8,'2':6,'3':7,'4':6,'5':6.5,'6':8,'7':8.25,'8':6.5,'9':8.5},rate=est[z[0]]||7;
+  if(z.slice(0,2)==='98'){try{var r=await fetch('https://webgis.dor.wa.gov/webapi/AddressRates.aspx?output=json&addr=&city=&zip='+z);var j=await r.json();if(j.Rate)rate=j.Rate*100;}catch(e){}}
+  var price=parseFloat((document.getElementById('dbPrice')||{}).value)||0;
+  var trade=parseFloat((document.getElementById('dbTradeValue')||{}).value)||0;
+  var amt=Math.max(price-trade,0)*rate/100;
+  tax.value=amt.toFixed(2);tax.dispatchEvent(new Event('input',{bubbles:true}));
+  document.getElementById('jbZipMsg').textContent='✓ Tax '+rate.toFixed(2)+'% = $'+amt.toLocaleString()+' (estimate)';
+ }
+ document.getElementById('jbZip').addEventListener('input',calc);
+ ['dbPrice','dbTradeValue'].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener('input',calc);});
+})();
+</script>
 </body></html>
