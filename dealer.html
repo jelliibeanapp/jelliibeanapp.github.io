@@ -2683,4 +2683,19 @@ body.jb-in-crm .tabs{display:none!important}
  render();
 })();
 </script>
+<style>/*JB-HEATCLICK Dec29 hot warm cold total clickable*/
+.kpis .kpi{cursor:pointer}.kpis .kpi:active{background:#e8f5ec}
+</style>
+<script>/*JB-HEATCLICK*/
+(function(){
+ var map={kHot:'Hot',kWarm:'Warm',kCold:'Cold',kTotal:'All'};
+ Object.keys(map).forEach(function(id){
+  var elx=document.getElementById(id);if(!elx)return;
+  var box=elx.closest('.kpi')||elx;box.setAttribute('role','button');box.title='Tap to filter '+map[id];
+  box.addEventListener('click',function(){
+   var pill=document.querySelector('[data-heat="'+map[id]+'"]');if(pill)pill.click();
+   var q=document.getElementById('queue');if(q)q.scrollIntoView({behavior:'smooth'});});
+ });
+})();
+</script>
 </body></html>
