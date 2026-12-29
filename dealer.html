@@ -2770,4 +2770,24 @@ body.jb-in-crm #jbBackBtn{display:block}
  });
 })();
 </script>
+<style>/*JB-REDALERT Dec29 red overdue alert tabs*/
+.jbRedTab{background:#dc2626!important;color:#fff!important;border-radius:10px!important}
+</style>
+<script>/*JB-REDALERT*/
+(function(){
+ async function paint(){
+  var overdue=0,unanswered=0;
+  if(typeof leads!=='undefined'&&Array.isArray(leads))unanswered=leads.filter(function(l){return /new/i.test(l.status||'')}).length;
+  if(typeof token!=='undefined'&&token&&typeof post==='function'){
+   try{var t=await post({action:'dealerTaskList',dealerToken:token});if(t.ok)overdue=t.counts.overdue||0;}catch(e){}}
+  document.querySelectorAll('#jbSubNav button,#jbMainNav button').forEach(function(b){
+   var txt=b.textContent||'';
+   if(/Tasks/i.test(txt)&&overdue>0)b.classList.add('jbRedTab');else if(/Tasks/i.test(txt))b.classList.remove('jbRedTab');
+   if(/Inbox/i.test(txt)&&unanswered>0)b.classList.add('jbRedTab');else if(/Inbox/i.test(txt))b.classList.remove('jbRedTab');
+  });
+ }
+ document.addEventListener('click',function(){setTimeout(paint,500);});
+ paint();setInterval(paint,60000);
+})();
+</script>
 </body></html>
