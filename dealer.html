@@ -2440,4 +2440,65 @@ body.jb-in-crm .tabs{display:none!important}
  syncAll();
 })();
 </script>
+<style>/*JB-LEASEGRID Dec29 L/P columns D1-D3 summary*/
+.jbGrid input{width:92px;padding:7px;text-align:right;font-weight:800}
+.jbSummary{border:1.5px solid #cbd5ce;border-radius:8px;padding:14px;background:#f8fbf8;margin-top:12px}
+.jbSummary table{width:100%;border-collapse:collapse}.jbSummary td{padding:5px 4px;border-bottom:1px solid #e3ece4}
+.jbSummary td:last-child{text-align:right;font-weight:800}
+</style>
+<script>/*JB-LEASEGRID Dec29*/
+(function(){
+ function byId(id){return document.getElementById(id)}
+ function num(id){var f=byId(id);return f?parseFloat(String(f.value).replace(/[^0-9.]/g,''))||0:0}
+ function m2(n){return '$'+n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+ var card=byId('jbPayGridCard');if(!card||byId('jbSummary'))return;
+ var sum=document.createElement('div');sum.className='jbSummary';sum.id='jbSummary';card.appendChild(sum);
+ var cols=[{type:'L',term:39,rate:0.0038},{type:'P',term:72,rate:7.9},{type:'P',term:48,rate:7.9},{type:'P',term:60,rate:7.9}];
+ var downs=[2000,2500,5000];
+ function termOpts(sel){var o='';for(var t=3;t<=96;t++)o+='<option value="'+t+'"'+(t===sel?' selected':'')+'>'+t+'</option>';return o}
+ function render(){
+  var tbl=byId('jbPayGrid');if(!tbl)return;
+  var base=0;if(typeof dbCalc==='function'){try{var c=dbCalc();base=c.financed+c.down;}catch(e){}}
+  var price=num('dbPrice'),resPct=window.jbResPct||56;
+  var html='<tr><th>Down</th>'+cols.map(function(c,i){
+   return '<th><select data-type="'+i+'" aria-label="Lease or Purchase"><option value="L"'+(c.type==='L'?' selected':'')+'>L Lease</option><option value="P"'+(c.type==='P'?' selected':'')+'>P Purchase</option></select> <select data-term="'+i+'" aria-label="Term 3 to 96 months">'+termOpts(c.term)+'</select> mo</th>'}).join('')+'</tr>';
+  downs.forEach(function(down,di){
+   html+='<tr><th style="background:#e8f5ec;color:#052e16">D'+(di+1)+' $<input data-down-row="'+di+'" inputmode="decimal" value="'+down+'"></th>';
+   cols.forEach(function(c,ci){
+    var adj=Math.max(0,base-down),pay=0;
+    if(c.type==='L'){var residual=price*resPct/100;pay=c.term>0?Math.max(0,(adj-residual)/c.term+(adj+residual)*c.rate):0;}
+    else{var r=c.rate/1200;pay=adj>0&&c.term>0?(r>0?adj*r/(1-Math.pow(1+r,-c.term)):adj/c.term):0;}
+    html+='<td><button type="button" data-pick="'+ci+'" data-down="'+down+'">'+(pay?m2(pay)+'/mo':'—')+'</button></td>';
+   });html+='</tr>';
+  });
+  html+='<tr><th style="background:#e8f5ec;color:#052e16">Rate</th>'+cols.map(function(c,i){
+   return '<td><input data-rate="'+i+'" inputmode="decimal" value="'+c.rate+'"> '+(c.type==='L'?'MF':'% APR')+'</td>'}).join('')+'</tr>';
+  html+='<tr><th style="background:#e8f5ec;color:#052e16">Residual / Miles</th><td colspan="4">Residual <input data-residual inputmode="decimal" value="'+(window.jbResPct||56)+'"> % · Yearly miles <input data-miles inputmode="numeric" value="'+(window.jbMiles||12000)+'"></td></tr>';
+  html+='<tr><th style="background:#e8f5ec;color:#052e16">Term</th>'+cols.map(function(c){return '<td>Monthly ('+c.term+')</td>'}).join('')+'</tr>';
+  tbl.innerHTML=html;
+  tbl.querySelectorAll('[data-type]').forEach(function(s){s.addEventListener('change',function(){var c=cols[Number(s.getAttribute('data-type'))];c.type=s.value;c.rate=c.type==='L'?0.0038:7.9;render();});});
+  tbl.querySelectorAll('[data-term]').forEach(function(s){s.addEventListener('change',function(){cols[Number(s.getAttribute('data-term'))].term=Number(s.value);render();});});
+  tbl.querySelectorAll('[data-rate]').forEach(function(s){s.addEventListener('change',function(){cols[Number(s.getAttribute('data-rate'))].rate=parseFloat(s.value)||0;render();});});
+  tbl.querySelectorAll('[data-down-row]').forEach(function(s){s.addEventListener('change',function(){downs[Number(s.getAttribute('data-down-row'))]=parseFloat(String(s.value).replace(/[^0-9.]/g,''))||0;render();});});
+  var rr=tbl.querySelector('[data-residual]');if(rr)rr.addEventListener('change',function(){window.jbResPct=parseFloat(rr.value)||56;render();});
+  var mm=tbl.querySelector('[data-miles]');if(mm)mm.addEventListener('change',function(){window.jbMiles=parseFloat(mm.value)||12000;render();});
+  tbl.querySelectorAll('[data-pick]').forEach(function(b){b.addEventListener('click',function(){
+   var c=cols[Number(b.getAttribute('data-pick'))],d=byId('dbDown'),t=byId('dbTerm');
+   if(d){d.value=b.getAttribute('data-down');d.dispatchEvent(new Event('input',{bubbles:true}));d.dispatchEvent(new Event('change',{bubbles:true}));}
+   if(t){t.value=c.term;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));}
+   var msg=byId('jbGridMsg');if(msg)msg.textContent='✓ Picked '+(c.type==='L'?'Lease':'Purchase')+' '+b.textContent+' · $'+Number(b.getAttribute('data-down')).toLocaleString()+' down · '+c.term+' months. Tap Save.';
+   if(typeof dbRenderDeal==='function')dbRenderDeal();renderSummary();
+  });});
+  renderSummary();
+ }
+ function renderSummary(){
+  var s=byId('jbSummary');if(!s||typeof dbCalc!=='function')return;var c;try{c=dbCalc()}catch(e){return}
+  var rows=[['Selling Price',c.price],['Add-ons / fees',c.accessories+c.protection+c.dealerFees],['Sub Total',c.subtotal-c.taxes],['Total Taxes',c.taxes],['Trade equity',-c.tradeEquity],['Down payment',-c.down],['Amount Financed / Adj. Cap',c.financed],['Term',c.term+' mo'],['Total Monthly Payment',c.monthly]];
+  s.innerHTML='<h3 style="margin:0 0 8px">Summary</h3><table>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+(typeof r[1]==='number'?m2(r[1]):r[1])+'</td></tr>'}).join('')+'</table><p class="small">Estimate only — lender/lessor sets final rate, residual, taxes and fees.</p>';
+ }
+ if(typeof dbRenderDeal==='function'){var _dr2=dbRenderDeal;dbRenderDeal=function(){var r=_dr2.apply(this,arguments);render();return r;};}
+ document.addEventListener('input',function(e){if(/dbPrice|dbTrade|dbTaxes|dbDealerFees|dbAccessories|dbProtection/.test(e.target.id||''))render();});
+ render();
+})();
+</script>
 </body></html>
