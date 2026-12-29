@@ -1905,8 +1905,8 @@ function pacificParts(){
 var pac=pacificParts(),hourLocal=new Date().getHours();
 var REGIONS={WA:'west',OR:'west',CA:'west',NV:'west',ID:'west',MT:'west',WY:'west',UT:'west',CO:'west',AZ:'west',NM:'west',AK:'west',HI:'west',ND:'midwest',SD:'midwest',NE:'midwest',KS:'midwest',MN:'midwest',IA:'midwest',MO:'midwest',WI:'midwest',IL:'midwest',MI:'midwest',IN:'midwest',OH:'midwest',TX:'south',OK:'south',AR:'south',LA:'south',MS:'south',AL:'south',GA:'south',FL:'south',SC:'south',NC:'south',TN:'south',KY:'south',VA:'south',WV:'south',MD:'south',DE:'south',DC:'south',ME:'northeast',NH:'northeast',VT:'northeast',MA:'northeast',RI:'northeast',CT:'northeast',NY:'northeast',NJ:'northeast',PA:'northeast'};
 var METROS=['tacoma','seattle','portland','spokane','vancouver','bellevue','kent','everett','olympia','lakewood','puyallup','federal-way','renton','auburn','beaverton','salem','eugene','boise','phoenix','los-angeles','san-diego','san-francisco','sacramento','las-vegas','dallas','houston','chicago','new-york','miami','atlanta','denver'];
-function hit(key){try{fetch('https://abacus.jasoncameron.dev/hit/jelliibean-perf/'+key,{keepalive:true}).catch(function(){})}catch(e){}}
-function hitNs(ns){try{fetch('https://abacus.jasoncameron.dev/hit/'+ns+'/views',{keepalive:true}).catch(function(){})}catch(e){}}
+function hit(key){if(window.jbOwner&&jbOwner())return;try{fetch('https://abacus.jasoncameron.dev/hit/jelliibean-perf/'+key,{keepalive:true}).catch(function(){})}catch(e){}}
+function hitNs(ns){if(window.jbOwner&&jbOwner())return;try{fetch('https://abacus.jasoncameron.dev/hit/'+ns+'/views',{keepalive:true}).catch(function(){})}catch(e){}}
 var legacyPerf={home:'home',calculator:'calc',cars:'cars',list:'list'};
 if(legacyPerf[page]){hit(legacyPerf[page]+'-'+pac.month);hit(legacyPerf[page]+'-'+pac.year)}
 else hit(page+'-'+pac.month),hit(page+'-'+pac.year);
