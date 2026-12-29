@@ -2594,4 +2594,19 @@ body.jb-in-crm .tabs{display:none!important}
  }
 })();
 </script>
+<script>/*JB-TIMESTAMP Dec29 every deal dated + time stamped*/
+(function(){
+ function stamp(){return new Date().toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})}
+ function add(){
+  var sum=document.getElementById('jbSummary');
+  if(sum&&!document.getElementById('jbDealStamp')){
+   var p=document.createElement('p');p.id='jbDealStamp';p.className='small';p.innerHTML='<b>Deal date / time:</b> '+stamp();sum.appendChild(p);}
+  var mgr=document.getElementById('jbDealMgr');
+  if(mgr&&!document.getElementById('jbMgrStamp')){
+   var q=document.createElement('p');q.id='jbMgrStamp';q.className='small';q.innerHTML='<b>'+stamp()+'</b>';mgr.appendChild(q);}
+ }
+ document.addEventListener('click',function(){setTimeout(add,80);});
+ add();setInterval(add,60000);
+})();
+</script>
 </body></html>
