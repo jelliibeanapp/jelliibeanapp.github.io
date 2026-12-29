@@ -3057,4 +3057,24 @@ document.addEventListener('click',function(e){
  setInterval(move,2500);move();
 })();
 </script>
+<script>/*JB-WARRANTY Dec29 extended warranty term miles price cost*/
+(function(){
+ var gap=document.getElementById('jbGap');if(!gap||document.getElementById('jbWarrantyPrice'))return;
+ var wrap=document.createElement('div');
+ wrap.innerHTML='<label>Extended warranty</label>'
+ +'<input id="jbWarrantyTerm" placeholder="Term (months/years)">'
+ +'<input id="jbWarrantyMiles" placeholder="Miles">'
+ +'<input id="jbWarrantyPrice" inputmode="decimal" placeholder="Price $">'
+ +'<input id="jbWarrantyCost" inputmode="decimal" placeholder="Cost $ (dealer only)">';
+ gap.closest('div').after(wrap);
+ function calc(){
+  var prot=document.getElementById('dbProtection');
+  var g=parseFloat(gap.value)||0;
+  var w=parseFloat(document.getElementById('jbWarrantyPrice').value)||0;
+  prot.value=g+w;prot.dispatchEvent(new Event('input',{bubbles:true}));
+ }
+ gap.addEventListener('input',calc);
+ document.getElementById('jbWarrantyPrice').addEventListener('input',calc);
+})();
+</script>
 </body></html>
