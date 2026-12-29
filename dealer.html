@@ -2819,4 +2819,15 @@ body.jb-in-crm button{min-height:44px}
  });
 })();
 </script>
+<script>/*JB-NEWDEALFIRST Dec29 start new deal goes step 1 first*/
+document.addEventListener('click',function(e){
+ if(e.target.closest('#jbStartDeal')||/Start A New Deal/i.test(e.target.textContent||'')){
+  setTimeout(function(){
+   var first=document.querySelector('[data-pane="dealbuilder"] .card,[data-pane="dealbuilder"] h2,[data-pane="dealbuilder"]');
+   if(first)first.scrollIntoView({behavior:'smooth',block:'start'});
+   var lead=document.getElementById('dbLead');if(lead)setTimeout(function(){lead.focus();},400);
+  },350);
+ }
+});
+</script>
 </body></html>
