@@ -2493,7 +2493,7 @@ body.jb-in-crm .tabs{display:none!important}
  }
  function renderSummary(){
   var s=byId('jbSummary');if(!s||typeof dbCalc!=='function')return;var c;try{c=dbCalc()}catch(e){return}
-  var rows=[['Selling Price',c.price],['Dealer fee',parseFloat((document.getElementById('jbDealerFee')||{}).value)||499.99],['Government fee',parseFloat((document.getElementById('jbGovFee')||{}).value)||399],['GAP',c.protection],['Add-ons (dealer installed)',c.accessories],['Sub Total',c.subtotal-c.taxes],['Total Taxes',c.taxes],['Trade equity',-c.tradeEquity],['Down payment',-c.down],['Amount Financed / Adj. Cap',c.financed],['Term',c.term+' mo'],['Total Monthly Payment',c.monthly]];
+  var rows=[['Selling Price',c.price],['Dealer fee',parseFloat((document.getElementById('jbDealerFee')||{}).value)||499.99],['Government fee',parseFloat((document.getElementById('jbGovFee')||{}).value)||399],['GAP',parseFloat((document.getElementById('jbGap')||{}).value)||899],['Extended warranty',parseFloat((document.getElementById('jbWarrantyPrice')||{}).value)||0],['Add-ons (dealer installed)',c.accessories],['Sub Total',c.subtotal-c.taxes],['Total Taxes',c.taxes],['Trade equity',-c.tradeEquity],['Down payment',-c.down],['Amount Financed / Adj. Cap',c.financed],['Term',c.term+' mo'],['Total Monthly Payment',c.monthly]];
   s.innerHTML='<h3 style="margin:0 0 8px">Summary</h3><table>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+(typeof r[1]==='number'?m2(r[1]):r[1])+'</td></tr>'}).join('')+'</table><p class="small">Estimate only — lender/lessor sets final rate, residual, taxes and fees.</p>';
  }
  if(typeof dbRenderDeal==='function'){var _dr2=dbRenderDeal;dbRenderDeal=function(){var r=_dr2.apply(this,arguments);render();return r;};}
