@@ -2991,4 +2991,22 @@ document.addEventListener('click',function(e){
  setInterval(add,3000);add();
 })();
 </script>
+<script>/*JB-REBATE Dec29 rebate field*/
+(function(){
+ var disc=document.getElementById('jbDiscount');if(!disc||document.getElementById('jbRebate'))return;
+ var wrap=document.createElement('div');
+ wrap.innerHTML='<label for="jbRebate">Rebate $ (minus)</label><input id="jbRebate" inputmode="decimal" placeholder="0">';
+ disc.closest('div').after(wrap);
+ function calc(){
+  var msrp=parseFloat(document.getElementById('jbMsrp').value)||0;
+  var d=parseFloat(disc.value)||0;
+  var r=parseFloat(document.getElementById('jbRebate').value)||0;
+  if(msrp>0){var sale=Math.max(msrp-d-r,0);var price=document.getElementById('dbPrice');
+   price.value=sale;price.dispatchEvent(new Event('input',{bubbles:true}));
+   document.getElementById('jbSaleMsg').textContent='✓ Sale price $'+sale.toLocaleString()+' (MSRP − discount − rebate)';}
+ }
+ document.getElementById('jbRebate').addEventListener('input',calc);
+ disc.addEventListener('input',calc);
+})();
+</script>
 </body></html>
