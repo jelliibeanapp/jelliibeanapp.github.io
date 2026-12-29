@@ -2748,4 +2748,26 @@ body.jb-in-crm .tabs{display:none!important}
  bind();
 })();
 </script>
+<style>/*JB-BACK Dec29 back button everywhere*/
+#jbBackBtn{position:fixed;left:14px;bottom:92px;z-index:9999;background:#052e16!important;color:#fff!important;border:2px solid #f08c00!important;border-radius:999px!important;padding:12px 18px!important;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.25);display:none}
+body.jb-in-crm #jbBackBtn{display:block}
+</style>
+<script>/*JB-BACK*/
+(function(){
+ if(document.getElementById('jbBackBtn'))return;
+ var b=document.createElement('button');b.type='button';b.id='jbBackBtn';b.textContent='← Back';
+ document.body.appendChild(b);
+ var stack=[];
+ document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-tab],[data-go],[data-sub]');
+  if(t){var cur=(typeof crmTab!=='undefined'?crmTab:'dashboard');if(stack[stack.length-1]!==cur)stack.push(cur);}
+ },true);
+ b.addEventListener('click',function(){
+  var prev=stack.pop();
+  if(prev&&typeof showTab==='function'){showTab(prev);window.scrollTo({top:0,behavior:'smooth'});}
+  else if(history.length>1)history.back();
+  else if(typeof showTab==='function')showTab('dashboard');
+ });
+})();
+</script>
 </body></html>
