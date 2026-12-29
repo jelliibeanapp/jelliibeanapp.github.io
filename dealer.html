@@ -3100,7 +3100,7 @@ document.addEventListener('click',function(e){
 (function(){
  function hide(){
   var heads=[...document.querySelectorAll('h2,h3')];
-  var h=heads.find(function(x){return /Desking — build a deal/.test(x.textContent);});
+  var h=heads.find(function(x){return /Desking/.test(x.textContent);});
   if(h){var card=h.closest('.card')||h.parentElement;if(card)card.style.display='none';}
  }
  document.addEventListener('click',function(){setTimeout(hide,400);});
