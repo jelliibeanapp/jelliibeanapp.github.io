@@ -2894,7 +2894,7 @@ document.addEventListener('click',function(e){
 (function(){
  function gate(){
   var line=(document.getElementById('meLine')||{}).textContent||'';
-  var owner=/Owner|Manager/i.test(line);
+  var owner=/Owner|Manager|Admin/i.test(line);
   ['jbHoldback','jbIncentive','jbTrueCost'].forEach(function(id){
    var e=document.getElementById(id);if(!e)return;
    var w=e.closest('div')||e;w.style.display=owner?'':'none';
