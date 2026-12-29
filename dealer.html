@@ -2803,4 +2803,20 @@ body.jb-in-crm button{min-height:44px}
 #jbMainNav button:nth-child(5){color:#2f9e44!important}
 #jbMainNav button:nth-child(6){color:#052e16!important}
 </style>
-<style>/*JB-LEASEOPT+BACKSMALL*/.dbSticky button:first-child{width:auto!important;flex:0 0 auto!important;padding:12px 16px!important}</style></body></html>
+<style>/*JB-LEASEOPT+BACKSMALL*/.dbSticky button:first-child{width:auto!important;flex:0 0 auto!important;padding:12px 16px!important}</style><script>/*JB-DEDUP Dec29 redundant fields hidden, Edit opens*/
+(function(){
+ var ids=['dbCustomer','dbVehicle','dbPrice'];
+ var wraps=ids.map(function(id){var e=document.getElementById(id);return e?e.closest('div'):null}).filter(Boolean);
+ if(!wraps.length||document.getElementById('jbEditDeal'))return;
+ var btn=document.createElement('button');btn.type='button';btn.id='jbEditDeal';btn.className='ghost';
+ btn.textContent='✏️ Edit customer / vehicle / price';
+ wraps[0].before(btn);
+ function set(open){wraps.forEach(function(w){w.style.display=open?'':'none'});btn.textContent=open?'✓ Done editing':'✏️ Edit customer / vehicle / price';}
+ set(false);
+ btn.addEventListener('click',function(){set(wraps[0].style.display==='none');});
+ document.addEventListener('change',function(e){
+  if(e.target.id==='dbLead'||e.target.id==='dbVehiclePick')set(false);
+ });
+})();
+</script>
+</body></html>
