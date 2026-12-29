@@ -2252,4 +2252,51 @@ the Deal Builder mid-deal. New deal explicitly clears synced customer fields.*/
  window.jbNameSync={syncFrom:syncFrom,syncAllFromDeal:syncAllFromDeal,clearSyncedCustomer:clearSyncedCustomer,rememberCustomer:rememberCustomer,applyManualCustomer:applyManualCustomer,rebuildPickList:rebuildPickList,manualCustomers:manualCustomers};
 })();
 </script>
+<style>/*JB-SHOWROOM Dec29 simple nav + showroom floor*/
+.jbFloor{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px}
+.jbFloor button{background:#fff!important;color:#17211a!important;border:1.5px solid #bcd8c0!important;border-left:6px solid #2f9e44!important;border-radius:10px!important;text-align:left;padding:14px!important;box-shadow:0 2px 8px rgba(5,46,22,.06)!important;min-height:76px}
+.jbFloor button.hot{border-left-color:#ea580c!important}
+.jbFloor b{display:block;font-size:17px;color:#0b3d20}.jbFloor span{display:block;color:#5b6b60;font-size:13px;margin-top:3px}
+.jbMoreTab{display:none!important}body.jb-more-open .jbMoreTab{display:block!important}
+#jbMoreBtn{background:#fff7ed!important;color:#9a3412!important;border:1.5px solid #f08c00!important}
+</style>
+<script>/*JB-SHOWROOM Dec29: tap customer on showroom floor, deal fills itself. Simple nav.*/
+(function(){
+ function byId(id){return document.getElementById(id)}
+ function esc2(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ /* simple nav: Home Desking Leads Inventory More */
+ var moreTabs=['pipeline','tasks','appointments','reports','team','settings'];
+ moreTabs.forEach(function(t){var b=document.querySelector('#crmTabs button[data-tab="'+t+'"]');if(b)b.classList.add('jbMoreTab')});
+ var inv=document.querySelector('#crmTabs button[data-tab="inventory"]');
+ if(inv&&!byId('jbMoreBtn')){var mb=document.createElement('button');mb.type='button';mb.id='jbMoreBtn';mb.textContent='☰ More';
+  mb.addEventListener('click',function(){document.body.classList.toggle('jb-more-open');mb.textContent=document.body.classList.contains('jb-more-open')?'☰ Less':'☰ More';});
+  inv.after(mb);}
+ /* showroom floor card at top of Desking */
+ var pane=document.querySelector('[data-pane="dealbuilder"]');
+ if(pane&&!byId('jbShowroom')){
+  var card=document.createElement('div');card.className='card';card.id='jbShowroom';
+  card.innerHTML='<h2 style="margin:0">🏬 Showroom Floor</h2><p class="small" style="margin:5px 0 0"><b>Tap the customer.</b> Their info is already imported — the deal fills itself. No typing.</p><div class="jbFloor" id="jbFloor"></div><p class="msg" id="jbFloorMsg"></p>';
+  pane.insertBefore(card,pane.firstChild);
+ }
+ function renderFloor(){
+  var box=byId('jbFloor');if(!box)return;
+  var list=(typeof leads!=='undefined'&&Array.isArray(leads))?leads:[];
+  if(!list.length){box.innerHTML='<p class="small">No customers yet. New leads land here automatically — or add one in Leads.</p>';return;}
+  box.innerHTML=list.map(function(l,i){
+   var car=l.car||l.want||l.vehicle||'';var heat=l.heat||'';
+   return '<button type="button" data-floor="'+i+'" class="'+(/hot/i.test(heat)?'hot':'')+'"><b>'+esc2(l.name||'Customer')+'</b><span>'+esc2(car||'Vehicle to pick')+(heat?' · '+esc2(heat):'')+'</span><span>Tap to desk this deal →</span></button>';
+  }).join('');
+  box.querySelectorAll('[data-floor]').forEach(function(b){b.addEventListener('click',function(){
+   var i=b.getAttribute('data-floor');var pick=byId('dbLead');
+   if(typeof dbPopulateLeads==='function')dbPopulateLeads();
+   if(pick){pick.value=String(i);pick.dispatchEvent(new Event('change',{bubbles:true}));}
+   var m=byId('jbFloorMsg');if(m)m.textContent='✓ Customer selected — deal filled. Tap payment, then Save.';
+   var pay=byId('dbDown');if(pay)pay.scrollIntoView({behavior:'smooth',block:'center'});
+  });});
+ }
+ if(typeof loadDealBuilder==='function'){var _ldb=loadDealBuilder;loadDealBuilder=async function(){var r=await _ldb.apply(this,arguments);renderFloor();return r;};}
+ if(typeof render==='function'){var _r=render;render=function(){var r=_r.apply(this,arguments);renderFloor();return r;};}
+ renderFloor();
+})();
+</script>
 </body></html>
