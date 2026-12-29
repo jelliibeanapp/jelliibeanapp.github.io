@@ -2756,7 +2756,7 @@ body.jb-in-crm #jbBackBtn.jbShow{display:block}
 (function(){
  if(document.getElementById('jbBackBtn'))return;
  var b=document.createElement('button');b.type='button';b.id='jbBackBtn';b.textContent='← Back';
- var crm=document.getElementById('crmApp')||document.body;crm.appendChild(b);
+ var metrics=document.getElementById('jbMetrics');if(metrics)metrics.after(b);else document.body.prepend(b);
  var stack=[];
  document.addEventListener('click',function(e){
   var t=e.target.closest('[data-tab],[data-go],[data-sub]');
