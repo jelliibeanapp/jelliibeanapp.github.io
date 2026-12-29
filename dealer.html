@@ -2825,7 +2825,7 @@ document.addEventListener('click',function(e){
   setTimeout(function(){
    var first=document.querySelector('[data-pane="dealbuilder"] .card,[data-pane="dealbuilder"] h2,[data-pane="dealbuilder"]');
    if(first)first.scrollIntoView({behavior:'smooth',block:'start'});
-   var lead=document.getElementById('dbLead');if(lead)setTimeout(function(){lead.focus();},400);
+   var cust=document.getElementById('dbCustomer');if(cust&&cust.value){var pay=document.getElementById('jbPayGrid')||document.querySelector('[data-pane="dealbuilder"]');if(pay)pay.scrollIntoView({behavior:'smooth'});}else{var lead=document.getElementById('dbLead');if(lead)setTimeout(function(){lead.focus();},400);}
   },350);
  }
 });
