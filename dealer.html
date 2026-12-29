@@ -2968,4 +2968,27 @@ document.addEventListener('click',function(e){
  setInterval(order,3000);order();
 })();
 </script>
+<script>/*JB-PRINTSHARE Dec29 print share after payment options before summary*/
+(function(){
+ function add(){
+  var pay=document.getElementById('jbPayGrid');if(!pay||document.getElementById('jbPrintShare'))return;
+  var bar=document.createElement('div');bar.id='jbPrintShare';
+  bar.innerHTML='<button type="button" id="jbPrintDeal" style="background:#2f9e44;color:#fff">🖨 Print deal</button> <button type="button" id="jbShareDeal" style="background:#f08c00;color:#fff">📤 Share deal</button>';
+  var summary=pay.querySelector('#jbSummary');
+  if(summary)summary.before(bar);else pay.appendChild(bar);
+  document.getElementById('jbPrintDeal').addEventListener('click',function(){
+   var p=document.getElementById('dbPrint');if(p)p.click();else window.print();
+  });
+  document.getElementById('jbShareDeal').addEventListener('click',async function(){
+   var cust=(document.getElementById('dbCustomer')||{}).value||'Customer';
+   var veh=(document.getElementById('dbVehicle')||{}).value||'Vehicle';
+   var text='JELLIIBEAN deal: '+cust+' · '+veh+' · '+(document.getElementById('jbSaleMsg')||{}).textContent;
+   if(navigator.share){try{await navigator.share({title:'JELLIIBEAN Deal',text:text});}catch(e){}}
+   else{try{await navigator.clipboard.writeText(text);alert('Copied — paste to share');}catch(e){alert(text);}}
+  });
+ }
+ document.addEventListener('click',function(){setTimeout(add,500);});
+ setInterval(add,3000);add();
+})();
+</script>
 </body></html>
