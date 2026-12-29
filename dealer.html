@@ -2875,8 +2875,8 @@ document.addEventListener('click',function(e){
 (function(){
  var fees=document.getElementById('jbGovFee');if(!fees||document.getElementById('jbHoldback'))return;
  var wrap=document.createElement('div');
- wrap.innerHTML='<label for="jbHoldback">Holdback $ (dealer only)</label><input id="jbHoldback" inputmode="decimal" placeholder="0">'
- +'<label for="jbIncentive">Incentive $ (dealer only)</label><input id="jbIncentive" inputmode="decimal" placeholder="0">'
+ wrap.innerHTML='<label for="jbHoldback">Holdback $ (Owner/Manager only)</label><input id="jbHoldback" inputmode="decimal" placeholder="0">'
+ +'<label for="jbIncentive">Incentive $ (Owner/Manager only)</label><input id="jbIncentive" inputmode="decimal" placeholder="0">'
  +'<p class="small" id="jbTrueCost"><b>True cost: —</b></p>';
  fees.closest('div').after(wrap);
  function calc(){
@@ -2894,7 +2894,7 @@ document.addEventListener('click',function(e){
 (function(){
  function gate(){
   var line=(document.getElementById('meLine')||{}).textContent||'';
-  var owner=/Owner/i.test(line);
+  var owner=/Owner|Manager/i.test(line);
   ['jbHoldback','jbIncentive','jbTrueCost'].forEach(function(id){
    var e=document.getElementById(id);if(!e)return;
    var w=e.closest('div')||e;w.style.display=owner?'':'none';
