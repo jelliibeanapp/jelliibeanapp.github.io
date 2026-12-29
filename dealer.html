@@ -3009,4 +3009,19 @@ document.addEventListener('click',function(e){
  disc.addEventListener('input',calc);
 })();
 </script>
+<script>/*JB-FLOW Dec29 rearrange flow*/
+(function(){
+ function flow(){
+  var pane=document.querySelector('[data-pane="dealbuilder"]');if(!pane)return;
+  var pay=document.getElementById('jbPayGrid');
+  var recent=document.getElementById('jbRecentBox');
+  if(pay&&recent&&pay.nextElementSibling!==recent)recent.before(pay);
+  // sale price line after rebate
+  var msg=document.getElementById('jbSaleMsg'),reb=document.getElementById('jbRebate');
+  if(msg&&reb&&msg.previousElementSibling!==reb.closest('div'))reb.closest('div').after(msg);
+ }
+ document.addEventListener('click',function(){setTimeout(flow,500);});
+ setInterval(flow,2500);flow();
+})();
+</script>
 </body></html>
