@@ -2890,4 +2890,18 @@ document.addEventListener('click',function(e){
  calc();
 })();
 </script>
+<script>/*JB-OWNERONLY Dec29 holdback incentive true cost owner only*/
+(function(){
+ function gate(){
+  var line=(document.getElementById('meLine')||{}).textContent||'';
+  var owner=/Owner/i.test(line);
+  ['jbHoldback','jbIncentive','jbTrueCost'].forEach(function(id){
+   var e=document.getElementById(id);if(!e)return;
+   var w=e.closest('div')||e;w.style.display=owner?'':'none';
+  });
+ }
+ document.addEventListener('click',function(){setTimeout(gate,400);});
+ setInterval(gate,2000);gate();
+})();
+</script>
 </body></html>
