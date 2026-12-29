@@ -3077,4 +3077,13 @@ document.addEventListener('click',function(e){
  document.getElementById('jbWarrantyPrice').addEventListener('input',calc);
 })();
 </script>
+<script>/*JB-SHOWHIDE Dec29 hide showroom in deal*/
+(function(){
+ document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-tab="dealbuilder"],[data-sub]');
+  if(t&&t.id!=='jbShowTab'){window.__jbShowOpen=false;var sh=document.getElementById('jbShowroom');if(sh)sh.style.display='none';}
+ },true);
+ setInterval(function(){var sh=document.getElementById('jbShowroom');if(sh&&!window.__jbShowOpen)sh.style.display='none';},800);
+})();
+</script>
 </body></html>
