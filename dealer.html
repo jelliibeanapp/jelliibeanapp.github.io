@@ -3161,4 +3161,18 @@ document.addEventListener('click',function(e){
  },1500);
 })();
 </script>
+<script>/*JB-SUMTAB Dec29 summary tab print share after pick*/
+(function(){
+ function add(){
+  var tabs=document.getElementById('jbPipeTabs');
+  if(tabs&&!document.getElementById('jbSumTab')){
+   var b=document.createElement('button');b.id='jbSumTab';b.type='button';b.textContent='Summary';
+   b.onclick=function(){var s=document.getElementById('jbSummary');if(s)s.scrollIntoView({behavior:'smooth'});};
+   tabs.appendChild(b);
+  }
+ }
+ document.addEventListener('click',function(){setTimeout(add,400);});
+ setInterval(add,2000);add();
+})();
+</script>
 </body></html>
