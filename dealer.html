@@ -3143,4 +3143,22 @@ document.addEventListener('click',function(e){
  setInterval(build,2500);build();
 })();
 </script>
+<style>.jbPicked{background:#f08c00!important;color:#fff!important;border:3px solid #052e16!important}</style>
+<script>/*JB-PICKSTAY Dec29 payment pick stays*/
+(function(){
+ document.addEventListener('click',function(e){
+  var cell=e.target.closest('#jbPayGrid td button,#jbPayGrid td');
+  if(!cell||!/mo/.test(cell.textContent))return;
+  document.querySelectorAll('.jbPicked').forEach(function(x){x.classList.remove('jbPicked');});
+  cell.classList.add('jbPicked');window.__jbPicked=cell.textContent.trim();
+  localStorage.setItem('jb-picked-payment',window.__jbPicked);
+ },true);
+ setInterval(function(){
+  var picked=localStorage.getItem('jb-picked-payment');if(!picked)return;
+  document.querySelectorAll('#jbPayGrid td button,#jbPayGrid td').forEach(function(c){
+   if(c.textContent.trim()===picked)c.classList.add('jbPicked');
+  });
+ },1500);
+})();
+</script>
 </body></html>
