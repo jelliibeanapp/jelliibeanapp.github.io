@@ -3096,17 +3096,6 @@ document.addEventListener('click',function(e){
  setInterval(move,2000);move();
 })();
 </script>
-<script>/*JB-ONLYDEALMGR Dec29 remove Desking header card*/
-(function(){
- function hide(){
-  var heads=[...document.querySelectorAll('h2,h3')];
-  var h=heads.find(function(x){return /Desking/.test(x.textContent);});
-  if(h){var card=h.closest('.card')||h.parentElement;if(card)card.style.display='none';}
- }
- document.addEventListener('click',function(){setTimeout(hide,400);});
- setInterval(hide,2000);hide();
-})();
-</script>
 <script>/*JB-NODUPPRICE Dec29 vehicle price = MSRP one field*/
 (function(){
  var price=document.getElementById('dbPrice');var msrp=document.getElementById('jbMsrp');
