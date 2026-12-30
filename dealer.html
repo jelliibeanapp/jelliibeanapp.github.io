@@ -3105,4 +3105,42 @@ document.addEventListener('click',function(e){
  msrp.addEventListener('input',sync);sync();
 })();
 </script>
+<style>/*JB-PIPEFLOW*/
+.jbPipeTabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.jbPipeTabs button{flex:1;padding:12px;border-radius:12px;border:2px solid #2f9e44;background:#fff;color:#052e16;font-weight:800}
+.jbPriceLine{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+</style>
+<script>/*JB-PIPEFLOW Dec29 pipeline flow tabs price line*/
+(function(){
+ function build(){
+  var pay=document.querySelector('[data-pane="dealbuilder"]');if(!pay||document.getElementById('jbPipeTabs'))return;
+  var tabs=document.createElement('div');tabs.id='jbPipeTabs';tabs.className='jbPipeTabs';
+  tabs.innerHTML=['Vehicle','Customer','Desking','Lease','Payment Options'].map(function(t){return '<button type="button">'+t+'</button>';}).join('');
+  pay.prepend(tabs);
+  tabs.addEventListener('click',function(e){
+   var t=e.target.textContent;
+   var target=t==='Payment Options'?document.getElementById('jbPayGrid'):t==='Lease'?document.getElementById('jbLeaseCalc'):document.getElementById('jbMsrp');
+   if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  var msrp=document.getElementById('jbMsrp');
+  if(msrp&&!document.getElementById('jbSalePrice')){
+   var sale=document.createElement('div');
+   sale.innerHTML='<label>Sale Price $</label><input id="jbSalePrice" inputmode="decimal" placeholder="Sale Price">';
+   msrp.closest('div').after(sale);
+   var line=document.createElement('div');line.className='jbPriceLine';
+   msrp.closest('div').before(line);
+   line.appendChild(msrp.closest('div'));line.appendChild(sale);
+   var rebate=document.getElementById('jbRebate');if(rebate)line.appendChild(rebate.closest('div'));
+   function calc(){
+    var m=parseFloat(msrp.value)||0,d=parseFloat((document.getElementById('jbDiscount')||{}).value)||0,r=parseFloat((rebate||{}).value)||0;
+    document.getElementById('jbSalePrice').value=m-d-r||'';
+    var price=document.getElementById('dbPrice');if(price){price.value=m-d-r;price.dispatchEvent(new Event('input',{bubbles:true}));}
+   }
+   [msrp,document.getElementById('jbDiscount'),rebate].forEach(function(x){if(x)x.addEventListener('input',calc);});calc();
+  }
+ }
+ document.addEventListener('click',function(){setTimeout(build,500);});
+ setInterval(build,2500);build();
+})();
+</script>
 </body></html>
